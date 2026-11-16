@@ -171,13 +171,6 @@ const projects = [
 
 const reviews = [
   {
-    id: "best-furniture",
-    name: "Best Furniture",
-    product: "Furniture Showcase & Catalog",
-    quote:
-      "We wanted a clean way to showcase our furniture collections online. The platform Alaiya Technologies delivered presents our pieces beautifully, loads fast, and makes it easy for customers to explore what we offer.",
-  },
-  {
     id: "khusbu-cosmetics",
     name: "Khusbu Cosmetics",
     product: "Cosmetics & Skincare E-Commerce Platform",
