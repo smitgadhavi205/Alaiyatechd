@@ -42,6 +42,8 @@ import harshilReviewImage from "@/assets/harshil-salon-crm.png";
 import khusbuReviewImage from "@/assets/khusbu-cosmetics.jpg";
 import saiReviewImage from "@/assets/sai-computers.png";
 import alaiyaHubReviewImage from "@/assets/alaiyahub.png";
+import keepaliveImage from "@/assets/keepalive.jpg";
+import mypicImage from "@/assets/mypic.jpg";
 import udyamBadgeImage from "@/assets/udyam-badge-2x.png";
 
 export const Route = createFileRoute("/")({
@@ -166,6 +168,24 @@ const projects = [
     description:
       "A CRM product that brings bookings, revenue, customers, and staff information into one place for growing businesses.",
     image: alaiyaHubReviewImage,
+  },
+  {
+    id: "keepalive",
+    name: "KeepAlive",
+    product: "Connection testing & uptime platform",
+    category: "Website",
+    description:
+      "A developer-focused connection monitoring and keep-alive platform featuring instant pulse checks, public-key testing, and zero-drama setup.",
+    image: keepaliveImage,
+  },
+  {
+    id: "mypic",
+    name: "Mypic",
+    product: "Event photo sharing & guest access platform",
+    category: "Website",
+    description:
+      "An event photo discovery and sharing platform where guests can find their moments in one place with quick guest access.",
+    image: mypicImage,
   },
 ];
 
