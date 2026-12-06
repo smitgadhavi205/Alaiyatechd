@@ -138,7 +138,7 @@ type ProjectItem = {
   product: string;
   category: string;
   description: string;
-  image: string;
+  image?: string;
   url?: string;
 };
 
@@ -201,6 +201,24 @@ const projects: ProjectItem[] = [
       "An event photo discovery and sharing platform where guests can find their moments in one place with quick guest access.",
     image: mypicImage,
     url: "https://ngpp.vercel.app/",
+  },
+  {
+    id: "book4me",
+    name: "Book4Me",
+    product: "Online salon booking platform",
+    category: "Website",
+    description:
+      "Book the best salons, beauty parlours, barbers, and spas in Bardoli and Surat online with confirmed slots, zero wait time, and flexible shop or UPI payment.",
+    url: "https://www.book4me.bond/",
+  },
+  {
+    id: "auth-vault",
+    name: "Auth Vault",
+    product: "2FA web authenticator & security dashboard",
+    category: "Software",
+    description:
+      "Secure, client-side 2FA web authenticator dashboard with a standard RFC 6238 TOTP engine, cross-device sync, and credentials authentication.",
+    url: "https://cauthvault.vercel.app/",
   },
 ];
 
