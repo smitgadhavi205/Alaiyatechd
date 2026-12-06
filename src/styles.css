@@ -272,7 +272,8 @@
 .laptop-screen { position: relative; aspect-ratio: 16 / 10; padding: 12px 10px 10px; background: #161618; border: 2px solid #52525b; border-bottom-width: 4px; border-radius: 14px 14px 4px 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%); overflow: hidden; }
 .laptop-camera { position: absolute; top: 4px; left: 50%; width: 5px; height: 5px; background: #6b7280; border-radius: 50%; transform: translateX(-50%); }
 .laptop-viewport { position: relative; width: 100%; height: 100%; border-radius: 3px; background: #fff; overflow: hidden; }
-.laptop-viewport iframe { width: 100%; height: 100%; display: block; border: 0; background: #fff; }
+.laptop-viewport iframe { width: 250%; height: 250%; display: block; border: 0; background: #fff; transform: scale(0.4); transform-origin: top left; }
+@media (max-width: 768px) { .laptop-viewport iframe { width: 333.33%; height: 333.33%; transform: scale(0.3); } }
 .project-preview-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .laptop-base { position: relative; width: 100%; height: 14px; background: linear-gradient(180deg, #e4e4e7 0%, #b4b4bc 55%, #7c7c85 100%); border-radius: 2px 2px 16px 16px; box-shadow: 0 8px 18px oklch(0.1 0.015 255 / 16%); }
 .laptop-notch { width: 18%; height: 4px; margin: 0 auto; background: #8e8e96; border-radius: 0 0 8px 8px; }

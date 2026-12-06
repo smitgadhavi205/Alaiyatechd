@@ -169,6 +169,7 @@ const projects: ProjectItem[] = [
     description:
       "A professional online presence for technology products, services, and essential business information.",
     image: saiReviewImage,
+    url: "https://saicomputer.vercel.app/",
   },
   {
     id: "alaiyahub",
@@ -178,6 +179,7 @@ const projects: ProjectItem[] = [
     description:
       "A CRM product that brings bookings, revenue, customers, and staff information into one place for growing businesses.",
     image: alaiyaHubReviewImage,
+    url: "https://alaiyahub.vercel.app/",
   },
   {
     id: "keepalive",
@@ -196,6 +198,7 @@ const projects: ProjectItem[] = [
     description:
       "An event photo discovery and sharing platform where guests can find their moments in one place with quick guest access.",
     image: mypicImage,
+    url: "https://ngpp.vercel.app/",
   },
 ];
 
