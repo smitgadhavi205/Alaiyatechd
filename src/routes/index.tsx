@@ -132,7 +132,17 @@ const services = [
   },
 ];
 
-const projects = [
+type ProjectItem = {
+  id: string;
+  name: string;
+  product: string;
+  category: string;
+  description: string;
+  image: string;
+  url?: string;
+};
+
+const projects: ProjectItem[] = [
   {
     id: "salon-crm",
     name: "Harshil Salon",
@@ -791,7 +801,14 @@ function HomePage() {
               <h2 id="project-dialog-title">{selectedProject.name}</h2>
               <h3>{selectedProject.product}</h3>
               <p>{selectedProject.description}</p>
-              <Button variant="outline" onClick={() => setSelectedProject(null)}>Close preview <ArrowRight aria-hidden="true" /></Button>
+              <div className="dialog-actions">
+                {selectedProject.url && (
+                  <a className="button-link" href={selectedProject.url} target="_blank" rel="noopener noreferrer">
+                    Open full website <ArrowUpRight aria-hidden="true" />
+                  </a>
+                )}
+                <Button variant="outline" onClick={() => setSelectedProject(null)}>Close preview <ArrowRight aria-hidden="true" /></Button>
+              </div>
             </div>
           </section>
         </div>
@@ -800,25 +817,53 @@ function HomePage() {
   );
 }
 
-function ProjectCard({ project, index, onOpen }: { project: (typeof projects)[number]; index: number; onOpen: () => void }) {
+function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: number; onOpen: () => void }) {
   return (
     <article className="project-card">
-      <button className="project-preview-button" type="button" onClick={onOpen} aria-label={`View ${project.name} — ${project.product}`}>
+      {project.url ? (
         <ProjectPreview project={project} />
-        <span className="preview-overlay"><span>VIEW PROJECT</span><ArrowUpRight aria-hidden="true" /></span>
-      </button>
+      ) : (
+        <button className="project-preview-button" type="button" onClick={onOpen} aria-label={`View ${project.name} — ${project.product}`}>
+          <ProjectPreview project={project} />
+          <span className="preview-overlay"><span>VIEW PROJECT</span><ArrowUpRight aria-hidden="true" /></span>
+        </button>
+      )}
       <div className="project-info">
         <div><span className="project-category">{project.category} <span>·</span> SELECTED WORK</span><h3>{project.name}</h3><p>{project.product}</p></div>
-        <Button size="icon" variant="ghost" onClick={onOpen} aria-label={`View ${project.name} project details`}><ArrowUpRight /></Button>
+        {project.url ? (
+          <a className="project-external-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website`}>
+            <ArrowUpRight />
+          </a>
+        ) : (
+          <Button size="icon" variant="ghost" onClick={onOpen} aria-label={`View ${project.name} project details`}><ArrowUpRight /></Button>
+        )}
       </div>
     </article>
   );
 }
 
-function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
+function ProjectPreview({ project }: { project: ProjectItem }) {
   return (
-    <div className="project-preview">
-      <img className="project-preview-image" src={project.image} alt="" loading="lazy" />
+    <div className="laptop">
+      <div className="laptop-lid">
+        <div className="laptop-screen">
+          <div className="laptop-camera" aria-hidden="true" />
+          <div className="laptop-viewport">
+            {project.url ? (
+              <iframe
+                src={project.url}
+                title={`${project.name} website preview`}
+                loading="lazy"
+              />
+            ) : (
+              <img className="project-preview-image" src={project.image} alt={`${project.name} preview`} loading="lazy" />
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="laptop-base" aria-hidden="true">
+        <div className="laptop-notch" />
+      </div>
     </div>
   );
 }
