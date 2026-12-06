@@ -203,15 +203,6 @@ const projects: ProjectItem[] = [
     url: "https://ngpp.vercel.app/",
   },
   {
-    id: "book4me",
-    name: "Book4Me",
-    product: "Online salon booking platform",
-    category: "Website",
-    description:
-      "Book the best salons, beauty parlours, barbers, and spas in Bardoli and Surat online with confirmed slots, zero wait time, and flexible shop or UPI payment.",
-    url: "https://book4mern.vercel.app/",
-  },
-  {
     id: "auth-vault",
     name: "Auth Vault",
     product: "2FA web authenticator & security dashboard",
