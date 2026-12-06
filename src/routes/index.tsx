@@ -160,6 +160,7 @@ const projects: ProjectItem[] = [
     description:
       "A modern, high-conversion e-commerce storefront for science-backed skincare collections, featuring rich product storytelling, ingredient highlights, and seamless checkout.",
     image: khusbuReviewImage,
+    url: "https://khusbubags.vercel.app/",
   },
   {
     id: "sai-computers",
@@ -189,6 +190,7 @@ const projects: ProjectItem[] = [
     description:
       "A developer-focused connection monitoring and keep-alive platform featuring instant pulse checks, public-key testing, and zero-drama setup.",
     image: keepaliveImage,
+    url: "https://supaactive.vercel.app/",
   },
   {
     id: "mypic",
@@ -255,9 +257,11 @@ const faqs = [
   { question: "What happens after launch?", answer: "We can discuss ongoing support, fixes, and future improvements as part of the project scope. Share your maintenance needs early so responsibilities and the level of support are clear before handover." },
 ];
 type ProjectFilter = (typeof filters)[number];
+type DeviceView = "laptop" | "mobile";
 
 function HomePage() {
   const [filter, setFilter] = useState<ProjectFilter>("All projects");
+  const [deviceView, setDeviceView] = useState<DeviceView>("laptop");
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState("");
@@ -469,24 +473,46 @@ function HomePage() {
           </div>
           <div className="work-toolbar">
             <div className="project-count" aria-live="polite">{String(filteredProjects.length).padStart(2, "0")} PROJECTS</div>
-            <div className="filter-list" aria-label="Filter projects">
-              {filters.map((choice) => (
-                <Button
-                  key={choice}
-                  size="sm"
-                  variant={filter === choice ? "default" : "ghost"}
-                  className={filter === choice ? "filter-active" : "filter-button"}
-                  aria-pressed={filter === choice}
-                  onClick={() => setFilter(choice)}
+            <div className="work-controls">
+              <div className="device-toggle" role="group" aria-label="Preview device">
+                <button
+                  type="button"
+                  className={deviceView === "laptop" ? "device-toggle-btn is-active" : "device-toggle-btn"}
+                  aria-pressed={deviceView === "laptop"}
+                  onClick={() => setDeviceView("laptop")}
                 >
-                  {choice}
-                </Button>
-              ))}
+                  <Monitor aria-hidden="true" />
+                  <span>Laptop</span>
+                </button>
+                <button
+                  type="button"
+                  className={deviceView === "mobile" ? "device-toggle-btn is-active" : "device-toggle-btn"}
+                  aria-pressed={deviceView === "mobile"}
+                  onClick={() => setDeviceView("mobile")}
+                >
+                  <Smartphone aria-hidden="true" />
+                  <span>Mobile</span>
+                </button>
+              </div>
+              <div className="filter-list" aria-label="Filter projects">
+                {filters.map((choice) => (
+                  <Button
+                    key={choice}
+                    size="sm"
+                    variant={filter === choice ? "default" : "ghost"}
+                    className={filter === choice ? "filter-active" : "filter-button"}
+                    aria-pressed={filter === choice}
+                    onClick={() => setFilter(choice)}
+                  >
+                    {choice}
+                  </Button>
+                ))}
+              </div>
             </div>
           </div>
           <div className="project-grid" aria-live="polite">
             {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} onOpen={() => setSelectedProject(project)} />
+              <ProjectCard key={project.id} project={project} index={index} device={deviceView} onOpen={() => setSelectedProject(project)} />
             ))}
           </div>
         </div>
@@ -798,7 +824,7 @@ function HomePage() {
         <div className="project-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}>
           <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
             <Button className="dialog-close" size="icon" variant="ghost" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></Button>
-            <ProjectPreview project={selectedProject} />
+            <ProjectPreview project={selectedProject} device={deviceView} />
             <div className="dialog-copy">
               <p className="eyebrow">{selectedProject.category} <span>·</span> REAL PROJECT</p>
               <h2 id="project-dialog-title">{selectedProject.name}</h2>
@@ -820,14 +846,14 @@ function HomePage() {
   );
 }
 
-function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: number; onOpen: () => void }) {
+function ProjectCard({ project, index, device, onOpen }: { project: ProjectItem; index: number; device: DeviceView; onOpen: () => void }) {
   return (
     <article className="project-card">
       {project.url ? (
-        <ProjectPreview project={project} />
+        <ProjectPreview project={project} device={device} />
       ) : (
         <button className="project-preview-button" type="button" onClick={onOpen} aria-label={`View ${project.name} — ${project.product}`}>
-          <ProjectPreview project={project} />
+          <ProjectPreview project={project} device={device} />
           <span className="preview-overlay"><span>VIEW PROJECT</span><ArrowUpRight aria-hidden="true" /></span>
         </button>
       )}
@@ -845,27 +871,53 @@ function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: 
   );
 }
 
-function ProjectPreview({ project }: { project: ProjectItem }) {
-  return (
-    <div className="laptop">
-      <div className="laptop-lid">
-        <div className="laptop-screen">
-          <div className="laptop-camera" aria-hidden="true" />
-          <div className="laptop-viewport">
+function ProjectPreview({ project, device = "laptop" }: { project: ProjectItem; device?: DeviceView }) {
+  if (device === "mobile") {
+    return (
+      <div className="device-stage device-stage-mobile">
+        <div className="phone">
+          <div className="phone-island" aria-hidden="true" />
+          <div className="phone-viewport">
             {project.url ? (
               <iframe
                 src={project.url}
-                title={`${project.name} website preview`}
+                title={`${project.name} mobile website preview`}
                 loading="lazy"
               />
             ) : (
-              <img className="project-preview-image" src={project.image} alt={`${project.name} preview`} loading="lazy" />
+              <img className="project-preview-image" src={project.image} alt={`${project.name} mobile preview`} loading="lazy" />
             )}
           </div>
+          <div className="phone-home-bar" aria-hidden="true" />
         </div>
       </div>
-      <div className="laptop-base" aria-hidden="true">
-        <div className="laptop-notch" />
+    );
+  }
+
+  return (
+    <div className="device-stage">
+      <div className="laptop">
+        <div className="laptop-lid">
+          <div className="laptop-screen">
+            <div className="laptop-notch-top" aria-hidden="true">
+              <span className="laptop-camera" />
+            </div>
+            <div className="laptop-viewport">
+              {project.url ? (
+                <iframe
+                  src={project.url}
+                  title={`${project.name} website preview`}
+                  loading="lazy"
+                />
+              ) : (
+                <img className="project-preview-image" src={project.image} alt={`${project.name} preview`} loading="lazy" />
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="laptop-base" aria-hidden="true">
+          <div className="laptop-hinge" />
+        </div>
       </div>
     </div>
   );
