@@ -209,7 +209,7 @@ const projects: ProjectItem[] = [
     category: "Website",
     description:
       "Book the best salons, beauty parlours, barbers, and spas in Bardoli and Surat online with confirmed slots, zero wait time, and flexible shop or UPI payment.",
-    url: "https://www.book4me.bond/",
+    url: "https://book4mern.vercel.app/",
   },
   {
     id: "auth-vault",
