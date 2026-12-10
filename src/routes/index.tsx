@@ -211,6 +211,15 @@ const projects: ProjectItem[] = [
       "Secure, client-side 2FA web authenticator dashboard with a standard RFC 6238 TOTP engine, cross-device sync, and credentials authentication.",
     url: "https://cauthvault.vercel.app/",
   },
+  {
+    id: "iconic-unisex-salon",
+    name: "Iconic Unisex Salon",
+    product: "Salon & beauty services website",
+    category: "Website",
+    description:
+      "A modern salon website showcasing haircuts, styling, colour, hair care, and beauty rituals so clients can explore services and book a look that feels like them.",
+    url: "https://iconicunisexsalon.vercel.app/",
+  },
 ];
 
 const reviews = [
