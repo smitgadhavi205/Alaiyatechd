@@ -38,8 +38,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { submitInquiry } from "@/lib/contact.functions";
 import workArtwork from "@/assets/alaiya-digital-work.jpg";
-import harshilReviewImage from "@/assets/harshil-salon-crm.png";
-import khusbuReviewImage from "@/assets/khusbu-cosmetics.jpg";
 import saiReviewImage from "@/assets/sai-computers.png";
 import alaiyaHubReviewImage from "@/assets/alaiyahub.png";
 import keepaliveImage from "@/assets/keepalive.jpg";
@@ -143,25 +141,6 @@ type ProjectItem = {
 };
 
 const projects: ProjectItem[] = [
-  {
-    id: "salon-crm",
-    name: "Harshil Salon",
-    product: "Salon CRM software",
-    category: "Software",
-    description:
-      "A salon management solution for organizing customer records, appointments, services, and the daily details of running the business.",
-    image: harshilReviewImage,
-  },
-  {
-    id: "khusbu-cosmetics",
-    name: "Khusbu Cosmetics",
-    product: "Cosmetics & skincare e-commerce website",
-    category: "Website",
-    description:
-      "A modern, high-conversion e-commerce storefront for science-backed skincare collections, featuring rich product storytelling, ingredient highlights, and seamless checkout.",
-    image: khusbuReviewImage,
-    url: "https://khusbubags.vercel.app/",
-  },
   {
     id: "sai-computers",
     name: "Sai Computers Bardoli",
@@ -345,7 +324,7 @@ function HomePage() {
 
   const filteredProjects = projects.filter((project) => {
     if (filter === "All projects") return true;
-    if (filter === "Products") return project.category === "Software" || project.id === "alaiyahub" || project.id === "salon-crm";
+    if (filter === "Products") return project.category === "Software" || project.id === "alaiyahub";
     if (filter === "Websites") return project.category === "Website";
     return project.category === filter;
   });
