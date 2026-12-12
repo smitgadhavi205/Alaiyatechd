@@ -26,6 +26,8 @@ import {
   MessageSquareCode,
   Monitor,
   MousePointer2,
+  Pause,
+  Play,
   Settings,
   ShieldCheck,
   Smartphone,
@@ -36,6 +38,11 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  KineticShowcaseCarousel,
+  type ShowcaseProject,
+} from "@/components/KineticShowcaseCarousel";
+import { StudioTickerBand } from "@/components/StudioTickerBand";
 import { submitInquiry } from "@/lib/contact.functions";
 import workArtwork from "@/assets/alaiya-digital-work.jpg";
 import saiReviewImage from "@/assets/sai-computers.png";
@@ -130,15 +137,7 @@ const services = [
   },
 ];
 
-type ProjectItem = {
-  id: string;
-  name: string;
-  product: string;
-  category: string;
-  description: string;
-  image?: string;
-  url?: string;
-};
+type ProjectItem = ShowcaseProject;
 
 const projects: ProjectItem[] = [
   {
@@ -209,8 +208,8 @@ const projects: ProjectItem[] = [
     url: "https://lifefitnesss.vercel.app/",
   },
   {
-    id: "khodiyar-jewels",
-    name: "Khodiyar Jewels",
+    id: "maxx-fine-jewellery",
+    name: "Maxx Fine Jewellery",
     product: "Heritage gold & diamond jewellery website",
     category: "Website",
     description:
@@ -283,6 +282,8 @@ function HomePage() {
   const [isSending, setIsSending] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
   const [isMobileReviews, setIsMobileReviews] = useState(false);
+  const [autoPlayReviews, setAutoPlayReviews] = useState(true);
+  const [reviewsPausedByHover, setReviewsPausedByHover] = useState(false);
   const sendInquiry = useServerFn(submitInquiry);
 
   useEffect(() => {
@@ -295,6 +296,20 @@ function HomePage() {
   }, []);
 
   const maxReviewIndex = isMobileReviews ? reviews.length - 1 : Math.max(0, reviews.length - 2);
+
+  useEffect(() => {
+    if (!autoPlayReviews || reviewsPausedByHover) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setReviewIndex((prev) => (prev >= maxReviewIndex ? 0 : prev + 1));
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [autoPlayReviews, reviewsPausedByHover, maxReviewIndex]);
 
   const handlePrevReview = () => {
     setReviewIndex((prev) => (prev <= 0 ? maxReviewIndex : prev - 1));
@@ -422,14 +437,7 @@ function HomePage() {
         </div>
       </section>
 
-      <div className="studio-band">
-        <div className="page-width studio-band-inner">
-          <span className="studio-band-label">BUILT AROUND YOUR BUSINESS</span>
-          <span><Check aria-hidden="true" /> Thoughtful design</span>
-          <span><Check aria-hidden="true" /> Practical development</span>
-          <span><Check aria-hidden="true" /> Room to grow</span>
-        </div>
-      </div>
+      <StudioTickerBand />
 
       <section className="services-section section-padding reveal-on-scroll" id="services">
         <div className="page-width">
@@ -476,6 +484,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <KineticShowcaseCarousel projects={projects} onSelectProject={setSelectedProject} />
 
       <section className="work-section section-padding reveal-on-scroll" id="work">
         <div className="page-width">
@@ -541,6 +551,18 @@ function HomePage() {
               <h2>Built with trust. <span>Backed by relationships.</span></h2>
             </div>
             <div className="carousel-controls">
+              <button
+                type="button"
+                className={autoPlayReviews ? "carousel-auto-btn is-active" : "carousel-auto-btn"}
+                aria-pressed={autoPlayReviews}
+                aria-label={
+                  autoPlayReviews ? "Pause automatic review glide" : "Play automatic review glide"
+                }
+                onClick={() => setAutoPlayReviews((prev) => !prev)}
+              >
+                {autoPlayReviews ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                <span>{autoPlayReviews ? "Auto" : "Paused"}</span>
+              </button>
               <span className="carousel-counter">
                 {String(reviewIndex + 1).padStart(2, "0")} / {String(maxReviewIndex + 1).padStart(2, "0")}
               </span>
@@ -565,7 +587,14 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="review-carousel-container" aria-live="polite">
+          <div
+            className="review-carousel-container"
+            aria-live="polite"
+            onMouseEnter={() => setReviewsPausedByHover(true)}
+            onMouseLeave={() => setReviewsPausedByHover(false)}
+            onFocusCapture={() => setReviewsPausedByHover(true)}
+            onBlurCapture={() => setReviewsPausedByHover(false)}
+          >
             <div
               className="review-carousel-track"
               style={{
