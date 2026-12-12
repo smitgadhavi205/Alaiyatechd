@@ -208,6 +208,15 @@ const projects: ProjectItem[] = [
       "An interactive gym and fitness website where visitors can explore the training floor, choose their fitness focus, and plan their first visit.",
     url: "https://lifefitnesss.vercel.app/",
   },
+  {
+    id: "khodiyar-jewels",
+    name: "Khodiyar Jewels",
+    product: "Heritage gold & diamond jewellery website",
+    category: "Website",
+    description:
+      "A luxury jewellery storefront showcasing handcrafted 22K gold and certified diamond collections for weddings, festivals, and everyday elegance.",
+    url: "https://khodiyarjewels.vercel.app/",
+  },
 ];
 
 const reviews = [
