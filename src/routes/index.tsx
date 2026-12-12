@@ -220,6 +220,15 @@ const projects: ProjectItem[] = [
       "A modern salon website showcasing haircuts, styling, colour, hair care, and beauty rituals so clients can explore services and book a look that feels like them.",
     url: "https://iconicunisexsalon.vercel.app/",
   },
+  {
+    id: "life-fitness",
+    name: "Life Fitness",
+    product: "Gym & fitness studio website",
+    category: "Website",
+    description:
+      "An interactive gym and fitness website where visitors can explore the training floor, choose their fitness focus, and plan their first visit.",
+    url: "https://lifefitnesss.vercel.app/",
+  },
 ];
 
 const reviews = [
