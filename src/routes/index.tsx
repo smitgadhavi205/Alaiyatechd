@@ -38,10 +38,11 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { KineticShowcaseCarousel } from "@/components/KineticShowcaseCarousel";
-import { ProjectCard, ProjectPreview, type DeviceView } from "@/components/ProjectPreview";
+import {
+  KineticShowcaseCarousel,
+  type ShowcaseProject,
+} from "@/components/KineticShowcaseCarousel";
 import { StudioTickerBand } from "@/components/StudioTickerBand";
-import type { ShowcaseProject } from "@/lib/project-previews";
 import { submitInquiry } from "@/lib/contact.functions";
 import workArtwork from "@/assets/alaiya-digital-work.jpg";
 import saiReviewImage from "@/assets/sai-computers.png";
@@ -214,8 +215,6 @@ const projects: ProjectItem[] = [
     description:
       "A luxury jewellery storefront showcasing handcrafted 22K gold and certified diamond collections for weddings, festivals, and everyday elegance.",
     url: "https://khodiyarjewels.vercel.app/",
-    // khodiyarjewels.vercel.app sends X-Frame-Options: DENY, so render static preview + external link.
-    frameBlocked: true,
   },
 ];
 
@@ -272,11 +271,11 @@ const faqs = [
   { question: "What happens after launch?", answer: "We can discuss ongoing support, fixes, and future improvements as part of the project scope. Share your maintenance needs early so responsibilities and the level of support are clear before handover." },
 ];
 type ProjectFilter = (typeof filters)[number];
+type DeviceView = "laptop" | "mobile";
 
 function HomePage() {
   const [filter, setFilter] = useState<ProjectFilter>("All projects");
   const [deviceView, setDeviceView] = useState<DeviceView>("laptop");
-  const [livePreviewIds, setLivePreviewIds] = useState<Record<string, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState("");
@@ -330,7 +329,6 @@ function HomePage() {
   }, [selectedProject]);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -347,19 +345,6 @@ function HomePage() {
 
     return () => observer.disconnect();
   }, []);
-
-  function enableLivePreview(projectId: string) {
-    setLivePreviewIds((prev) => (prev[projectId] ? prev : { ...prev, [projectId]: true }));
-  }
-
-  function disableLivePreview(projectId: string) {
-    setLivePreviewIds((prev) => {
-      if (!prev[projectId]) return prev;
-      const next = { ...prev };
-      delete next[projectId];
-      return next;
-    });
-  }
 
   const filteredProjects = projects.filter((project) => {
     if (filter === "All projects") return true;
@@ -551,16 +536,8 @@ function HomePage() {
             </div>
           </div>
           <div className="project-grid" aria-live="polite">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                device={deviceView}
-                isLive={Boolean(livePreviewIds[project.id])}
-                onLoadLive={() => enableLivePreview(project.id)}
-                onStopLive={() => disableLivePreview(project.id)}
-                onOpen={() => setSelectedProject(project)}
-              />
+            {filteredProjects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} device={deviceView} onOpen={() => setSelectedProject(project)} />
             ))}
           </div>
         </div>
@@ -891,21 +868,12 @@ function HomePage() {
         <div className="project-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}>
           <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
             <Button className="dialog-close" size="icon" variant="ghost" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></Button>
-            <ProjectPreview
-              project={selectedProject}
-              device={deviceView}
-              showLiveIframe={!selectedProject.frameBlocked && Boolean(selectedProject.url)}
-            />
+            <ProjectPreview project={selectedProject} device={deviceView} />
             <div className="dialog-copy">
               <p className="eyebrow">{selectedProject.category} <span>·</span> REAL PROJECT</p>
               <h2 id="project-dialog-title">{selectedProject.name}</h2>
               <h3>{selectedProject.product}</h3>
               <p>{selectedProject.description}</p>
-              {selectedProject.frameBlocked && (
-                <p className="dialog-disclaimer">
-                  This live storefront restricts inline framing. Use “Open full website” below to explore it directly.
-                </p>
-              )}
               <div className="dialog-actions">
                 {selectedProject.url && (
                   <a className="button-link" href={selectedProject.url} target="_blank" rel="noopener noreferrer">
@@ -919,5 +887,82 @@ function HomePage() {
         </div>
       )}
     </main>
+  );
+}
+
+function ProjectCard({ project, index, device, onOpen }: { project: ProjectItem; index: number; device: DeviceView; onOpen: () => void }) {
+  return (
+    <article className="project-card">
+      {project.url ? (
+        <ProjectPreview project={project} device={device} />
+      ) : (
+        <button className="project-preview-button" type="button" onClick={onOpen} aria-label={`View ${project.name} — ${project.product}`}>
+          <ProjectPreview project={project} device={device} />
+          <span className="preview-overlay"><span>VIEW PROJECT</span><ArrowUpRight aria-hidden="true" /></span>
+        </button>
+      )}
+      <div className="project-info">
+        <div><span className="project-category">{project.category} <span>·</span> SELECTED WORK</span><h3>{project.name}</h3><p>{project.product}</p></div>
+        {project.url ? (
+          <a className="project-external-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website`}>
+            <ArrowUpRight />
+          </a>
+        ) : (
+          <Button size="icon" variant="ghost" onClick={onOpen} aria-label={`View ${project.name} project details`}><ArrowUpRight /></Button>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function ProjectPreview({ project, device = "laptop" }: { project: ProjectItem; device?: DeviceView }) {
+  if (device === "mobile") {
+    return (
+      <div className="device-stage device-stage-mobile">
+        <div className="phone">
+          <div className="phone-island" aria-hidden="true" />
+          <div className="phone-viewport">
+            {project.url ? (
+              <iframe
+                src={project.url}
+                title={`${project.name} mobile website preview`}
+                loading="lazy"
+              />
+            ) : (
+              <img className="project-preview-image" src={project.image} alt={`${project.name} mobile preview`} loading="lazy" />
+            )}
+          </div>
+          <div className="phone-home-bar" aria-hidden="true" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="device-stage">
+      <div className="laptop">
+        <div className="laptop-lid">
+          <div className="laptop-screen">
+            <div className="laptop-notch-top" aria-hidden="true">
+              <span className="laptop-camera" />
+            </div>
+            <div className="laptop-viewport">
+              {project.url ? (
+                <iframe
+                  src={project.url}
+                  title={`${project.name} website preview`}
+                  loading="lazy"
+                />
+              ) : (
+                <img className="project-preview-image" src={project.image} alt={`${project.name} preview`} loading="lazy" />
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="laptop-base" aria-hidden="true">
+          <div className="laptop-hinge" />
+        </div>
+      </div>
+    </div>
   );
 }
