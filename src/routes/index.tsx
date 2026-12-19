@@ -38,18 +38,17 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  KineticShowcaseCarousel,
-  type ShowcaseProject,
-} from "@/components/KineticShowcaseCarousel";
+import { KineticShowcaseCarousel } from "@/components/KineticShowcaseCarousel";
+import { ProjectCard, ProjectPreview, type DeviceView } from "@/components/ProjectPreview";
 import { StudioTickerBand } from "@/components/StudioTickerBand";
+import { canEmbedLivePreview, type ShowcaseProject } from "@/lib/project-previews";
 import { submitInquiry } from "@/lib/contact.functions";
-import workArtwork from "@/assets/alaiya-digital-work.jpg";
-import saiReviewImage from "@/assets/sai-computers.png";
-import alaiyaHubReviewImage from "@/assets/alaiyahub.png";
-import keepaliveImage from "@/assets/keepalive.jpg";
-import mypicImage from "@/assets/mypic.jpg";
-import udyamBadgeImage from "@/assets/udyam-badge-2x.png";
+import workArtwork from "@/assets/alaiya-digital-work.webp";
+import saiReviewImage from "@/assets/sai-computers.webp";
+import alaiyaHubReviewImage from "@/assets/alaiyahub.webp";
+import keepaliveImage from "@/assets/keepalive.webp";
+import mypicImage from "@/assets/mypic.webp";
+import udyamBadgeImage from "@/assets/udyam-badge-2x.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -215,6 +214,7 @@ const projects: ProjectItem[] = [
     description:
       "A luxury jewellery storefront showcasing handcrafted 22K gold and certified diamond collections for weddings, festivals, and everyday elegance.",
     url: "https://khodiyarjewels.vercel.app/",
+    frameBlocked: true,
   },
 ];
 
@@ -253,29 +253,71 @@ const process = [
   { number: "01", title: "Discover", text: "Understand your business, challenges, and goals." },
   { number: "02", title: "Design", text: "Plan a clear, considered experience around your needs." },
   { number: "03", title: "Develop", text: "Build and test a reliable solution, together." },
-  { number: "04", title: "Launch & support", text: "Get your product out there and help it keep growing." },
+  {
+    number: "04",
+    title: "Launch & support",
+    text: "Get your product out there and help it keep growing.",
+  },
 ];
 
 const filters = ["All projects", "Products", "Websites", "Software"] as const;
 const solutions = [
-  { icon: Monitor, title: "Turn browsing into an inquiry.", audience: "FOR SHOPS & SERVICE BUSINESSES", text: "Give customers a clear place to explore your products, understand your services, and get in touch.", tags: ["Product catalogs", "Service pages", "Inquiry flows"] },
-  { icon: Workflow, title: "Bring the daily details together.", audience: "FOR TEAMS & GROWING OPERATIONS", text: "Replace scattered spreadsheets with connected customer records, bookings, and workflows built around your team.", tags: ["Customer management", "Appointments", "Business dashboards"] },
-  { icon: Layers3, title: "Make your next idea tangible.", audience: "FOR FOUNDERS & PRODUCT TEAMS", text: "Start with the essential user journey, shape a focused first release, and build a foundation you can develop further.", tags: ["Product discovery", "Interactive design", "Web applications"] },
+  {
+    icon: Monitor,
+    title: "Turn browsing into an inquiry.",
+    audience: "FOR SHOPS & SERVICE BUSINESSES",
+    text: "Give customers a clear place to explore your products, understand your services, and get in touch.",
+    tags: ["Product catalogs", "Service pages", "Inquiry flows"],
+  },
+  {
+    icon: Workflow,
+    title: "Bring the daily details together.",
+    audience: "FOR TEAMS & GROWING OPERATIONS",
+    text: "Replace scattered spreadsheets with connected customer records, bookings, and workflows built around your team.",
+    tags: ["Customer management", "Appointments", "Business dashboards"],
+  },
+  {
+    icon: Layers3,
+    title: "Make your next idea tangible.",
+    audience: "FOR FOUNDERS & PRODUCT TEAMS",
+    text: "Start with the essential user journey, shape a focused first release, and build a foundation you can develop further.",
+    tags: ["Product discovery", "Interactive design", "Web applications"],
+  },
 ];
 
 const faqs = [
-  { question: "What should I have ready before we talk?", answer: "A short description of your business, the problem you want to solve, and any websites or tools you like is a useful starting point. If you already have a logo, content, or an existing system, tell us about those too. You do not need a finished technical brief." },
-  { question: "How are the scope and cost decided?", answer: "The scope depends on the pages, features, integrations, and content your project needs. We start by discussing those requirements so the proposed work, priorities, and costs can be agreed before development begins." },
-  { question: "Can you improve an existing website or workflow?", answer: "Yes. Share what you currently use and where it falls short. We can review the experience and discuss whether targeted improvements or a new build would better address your goals." },
-  { question: "How long will my project take?", answer: "Timing depends on the size of the project, the readiness of your content, and the complexity of the features. We discuss milestones after discovery, including time for your feedback and testing before launch." },
-  { question: "What happens after launch?", answer: "We can discuss ongoing support, fixes, and future improvements as part of the project scope. Share your maintenance needs early so responsibilities and the level of support are clear before handover." },
+  {
+    question: "What should I have ready before we talk?",
+    answer:
+      "A short description of your business, the problem you want to solve, and any websites or tools you like is a useful starting point. If you already have a logo, content, or an existing system, tell us about those too. You do not need a finished technical brief.",
+  },
+  {
+    question: "How are the scope and cost decided?",
+    answer:
+      "The scope depends on the pages, features, integrations, and content your project needs. We start by discussing those requirements so the proposed work, priorities, and costs can be agreed before development begins.",
+  },
+  {
+    question: "Can you improve an existing website or workflow?",
+    answer:
+      "Yes. Share what you currently use and where it falls short. We can review the experience and discuss whether targeted improvements or a new build would better address your goals.",
+  },
+  {
+    question: "How long will my project take?",
+    answer:
+      "Timing depends on the size of the project, the readiness of your content, and the complexity of the features. We discuss milestones after discovery, including time for your feedback and testing before launch.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "We can discuss ongoing support, fixes, and future improvements as part of the project scope. Share your maintenance needs early so responsibilities and the level of support are clear before handover.",
+  },
 ];
 type ProjectFilter = (typeof filters)[number];
-type DeviceView = "laptop" | "mobile";
 
 function HomePage() {
   const [filter, setFilter] = useState<ProjectFilter>("All projects");
   const [deviceView, setDeviceView] = useState<DeviceView>("laptop");
+  const [livePreviewIds, setLivePreviewIds] = useState<Record<string, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState("");
@@ -287,12 +329,11 @@ function HomePage() {
   const sendInquiry = useServerFn(submitInquiry);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobileReviews(window.innerWidth < 768);
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    const media = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobileReviews(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
   }, []);
 
   const maxReviewIndex = isMobileReviews ? reviews.length - 1 : Math.max(0, reviews.length - 2);
@@ -329,15 +370,17 @@ function HomePage() {
   }, [selectedProject]);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
     );
 
     const elements = document.querySelectorAll(".reveal-on-scroll");
@@ -345,6 +388,19 @@ function HomePage() {
 
     return () => observer.disconnect();
   }, []);
+
+  function enableLivePreview(projectId: string) {
+    setLivePreviewIds((prev) => (prev[projectId] ? prev : { ...prev, [projectId]: true }));
+  }
+
+  function disableLivePreview(projectId: string) {
+    setLivePreviewIds((prev) => {
+      if (!prev[projectId]) return prev;
+      const next = { ...prev };
+      delete next[projectId];
+      return next;
+    });
+  }
 
   const filteredProjects = projects.filter((project) => {
     if (filter === "All projects") return true;
@@ -383,19 +439,26 @@ function HomePage() {
             </span>
           </a>
 
-          <nav className={`main-navigation${mobileMenuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          <nav
+            className={`main-navigation${mobileMenuOpen ? " is-open" : ""}`}
+            aria-label="Main navigation"
+          >
             {navigation.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}>
                 {item.label}
               </a>
             ))}
             <Button asChild className="nav-mobile-cta" size="sm">
-              <a href="#contact">Let’s talk <ArrowUpRight aria-hidden="true" /></a>
+              <a href="#contact">
+                Let’s talk <ArrowUpRight aria-hidden="true" />
+              </a>
             </Button>
           </nav>
 
           <Button asChild className="nav-cta" size="sm">
-            <a href="#contact">Let’s talk <ArrowUpRight aria-hidden="true" /></a>
+            <a href="#contact">
+              Let’s talk <ArrowUpRight aria-hidden="true" />
+            </a>
           </Button>
           <Button
             className="menu-toggle"
@@ -411,21 +474,38 @@ function HomePage() {
       </header>
 
       <section className="hero-section" id="home">
-        <img className="hero-artwork" src={workArtwork} alt="Conceptual software, booking, and product website interface studies" width={1536} height={1024} fetchPriority="high" />
+        <img
+          className="hero-artwork"
+          src={workArtwork}
+          alt="Conceptual software, booking, and product website interface studies"
+          width={1440}
+          height={960}
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="hero-wash" />
         <div className="hero-inner page-width">
           <div className="hero-copy">
-            <div className="eyebrow eyebrow-light"><span className="status-dot" /> DESIGN <span>·</span> DEVELOP <span>·</span> INNOVATE</div>
-            <h1>Digital experiences that <span>move business forward.</span></h1>
+            <div className="eyebrow eyebrow-light">
+              <span className="status-dot" /> DESIGN <span>·</span> DEVELOP <span>·</span> INNOVATE
+            </div>
+            <h1>
+              Digital experiences that <span>move business forward.</span>
+            </h1>
             <p>
-              From memorable websites to intelligent business software, we turn ideas into useful digital products.
+              From memorable websites to intelligent business software, we turn ideas into useful
+              digital products.
             </p>
             <div className="hero-actions">
               <Button asChild size="lg" className="button-electric">
-                <a href="#work">Explore our work <ArrowDownRight aria-hidden="true" /></a>
+                <a href="#work">
+                  Explore our work <ArrowDownRight aria-hidden="true" />
+                </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="button-quiet">
-                <a href="#contact">Start a project <ArrowUpRight aria-hidden="true" /></a>
+                <a href="#contact">
+                  Start a project <ArrowUpRight aria-hidden="true" />
+                </a>
               </Button>
             </div>
           </div>
@@ -433,7 +513,10 @@ function HomePage() {
             <span className="caption-line" />
             <span>Ideas, shaped into useful things.</span>
           </div>
-          <a className="hero-scroll" href="#services" aria-label="Scroll to services"><span>SCROLL TO EXPLORE</span><ArrowDownRight aria-hidden="true" /></a>
+          <a className="hero-scroll" href="#services" aria-label="Scroll to services">
+            <span>SCROLL TO EXPLORE</span>
+            <ArrowDownRight aria-hidden="true" />
+          </a>
         </div>
       </section>
 
@@ -443,20 +526,33 @@ function HomePage() {
         <div className="page-width">
           <div className="section-heading services-heading">
             <div>
-              <p className="eyebrow"><span>01</span> WHAT WE DO</p>
-              <h2>Everything your business needs <span>to go digital.</span></h2>
+              <p className="eyebrow">
+                <span>01</span> WHAT WE DO
+              </p>
+              <h2>
+                Everything your business needs <span>to go digital.</span>
+              </h2>
             </div>
-            <p className="heading-aside">Good technology should make the everyday feel easier. We build around the way your business really works.</p>
+            <p className="heading-aside">
+              Good technology should make the everyday feel easier. We build around the way your
+              business really works.
+            </p>
           </div>
           <div className="services-grid">
             {services.map((service) => {
               const Icon = service.icon;
               return (
                 <article className="service-item" key={service.number}>
-                  <div className="service-topline"><span>{service.number}</span><Icon aria-hidden="true" /></div>
+                  <div className="service-topline">
+                    <span>{service.number}</span>
+                    <Icon aria-hidden="true" />
+                  </div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-                  <span className="service-detail">{service.detail}<ArrowUpRight aria-hidden="true" /></span>
+                  <span className="service-detail">
+                    {service.detail}
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
                 </article>
               );
             })}
@@ -467,19 +563,40 @@ function HomePage() {
       <section className="solutions-section section-padding reveal-on-scroll" id="solutions">
         <div className="page-width">
           <div className="section-heading">
-            <div><p className="eyebrow">A BETTER EVERYDAY</p><h2>Start with a challenge.<br /><span>Build toward a possibility.</span></h2></div>
-            <p className="heading-aside">A beautiful interface is only the beginning. The real value is in what it helps your customers and your team do next.</p>
+            <div>
+              <p className="eyebrow">A BETTER EVERYDAY</p>
+              <h2>
+                Start with a challenge.
+                <br />
+                <span>Build toward a possibility.</span>
+              </h2>
+            </div>
+            <p className="heading-aside">
+              A beautiful interface is only the beginning. The real value is in what it helps your
+              customers and your team do next.
+            </p>
           </div>
           <div className="solutions-grid">
             {solutions.map((solution) => {
               const Icon = solution.icon;
-              return <article className="solution-card" key={solution.title}>
-                <div className="solution-icon"><Icon aria-hidden="true" /></div>
-                <p className="solution-audience">{solution.audience}</p>
-                <h3>{solution.title}</h3><p>{solution.text}</p>
-                <ul>{solution.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-                <a href="#contact">Talk through your idea <ArrowUpRight aria-hidden="true" /></a>
-              </article>;
+              return (
+                <article className="solution-card" key={solution.title}>
+                  <div className="solution-icon">
+                    <Icon aria-hidden="true" />
+                  </div>
+                  <p className="solution-audience">{solution.audience}</p>
+                  <h3>{solution.title}</h3>
+                  <p>{solution.text}</p>
+                  <ul>
+                    {solution.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <a href="#contact">
+                    Talk through your idea <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </article>
+              );
             })}
           </div>
         </div>
@@ -491,18 +608,29 @@ function HomePage() {
         <div className="page-width">
           <div className="section-heading work-heading">
             <div>
-              <p className="eyebrow"><span>02</span> SELECTED WORK</p>
-              <h2>Real projects. <span>Real business solutions.</span></h2>
+              <p className="eyebrow">
+                <span>02</span> SELECTED WORK
+              </p>
+              <h2>
+                Real projects. <span>Real business solutions.</span>
+              </h2>
             </div>
-            <p className="heading-aside">Real websites and software, built around the day-to-day needs of the businesses behind them.</p>
+            <p className="heading-aside">
+              Real websites and software, built around the day-to-day needs of the businesses behind
+              them.
+            </p>
           </div>
           <div className="work-toolbar">
-            <div className="project-count" aria-live="polite">{String(filteredProjects.length).padStart(2, "0")} PROJECTS</div>
+            <div className="project-count" aria-live="polite">
+              {String(filteredProjects.length).padStart(2, "0")} PROJECTS
+            </div>
             <div className="work-controls">
               <div className="device-toggle" role="group" aria-label="Preview device">
                 <button
                   type="button"
-                  className={deviceView === "laptop" ? "device-toggle-btn is-active" : "device-toggle-btn"}
+                  className={
+                    deviceView === "laptop" ? "device-toggle-btn is-active" : "device-toggle-btn"
+                  }
                   aria-pressed={deviceView === "laptop"}
                   onClick={() => setDeviceView("laptop")}
                 >
@@ -511,7 +639,9 @@ function HomePage() {
                 </button>
                 <button
                   type="button"
-                  className={deviceView === "mobile" ? "device-toggle-btn is-active" : "device-toggle-btn"}
+                  className={
+                    deviceView === "mobile" ? "device-toggle-btn is-active" : "device-toggle-btn"
+                  }
                   aria-pressed={deviceView === "mobile"}
                   onClick={() => setDeviceView("mobile")}
                 >
@@ -536,8 +666,16 @@ function HomePage() {
             </div>
           </div>
           <div className="project-grid" aria-live="polite">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} device={deviceView} onOpen={() => setSelectedProject(project)} />
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                device={deviceView}
+                isLive={Boolean(livePreviewIds[project.id])}
+                onLoadLive={() => enableLivePreview(project.id)}
+                onStopLive={() => disableLivePreview(project.id)}
+                onOpen={() => setSelectedProject(project)}
+              />
             ))}
           </div>
         </div>
@@ -547,8 +685,12 @@ function HomePage() {
         <div className="page-width">
           <div className="section-heading reviews-heading">
             <div>
-              <p className="eyebrow"><span>03</span> CLIENT RELATIONSHIPS</p>
-              <h2>Built with trust. <span>Backed by relationships.</span></h2>
+              <p className="eyebrow">
+                <span>03</span> CLIENT RELATIONSHIPS
+              </p>
+              <h2>
+                Built with trust. <span>Backed by relationships.</span>
+              </h2>
             </div>
             <div className="carousel-controls">
               <button
@@ -564,7 +706,8 @@ function HomePage() {
                 <span>{autoPlayReviews ? "Auto" : "Paused"}</span>
               </button>
               <span className="carousel-counter">
-                {String(reviewIndex + 1).padStart(2, "0")} / {String(maxReviewIndex + 1).padStart(2, "0")}
+                {String(reviewIndex + 1).padStart(2, "0")} /{" "}
+                {String(maxReviewIndex + 1).padStart(2, "0")}
               </span>
               <Button
                 variant="outline"
@@ -645,22 +788,57 @@ function HomePage() {
       <section className="about-section section-padding reveal-on-scroll" id="about">
         <div className="page-width about-layout">
           <div className="about-copy">
-            <p className="eyebrow"><span>04</span> A LITTLE ABOUT US</p>
-            <h2>Technology should make <span>business simpler.</span></h2>
+            <p className="eyebrow">
+              <span>04</span> A LITTLE ABOUT US
+            </p>
+            <h2>
+              Technology should make <span>business simpler.</span>
+            </h2>
             <p className="about-description">
-              At Alaiya Technologies, we believe every business deserves technology that works for them. We combine thoughtful design, practical development, and a deep understanding of business needs to create solutions that are useful, intuitive, and built for growth.
+              At Alaiya Technologies, we believe every business deserves technology that works for
+              them. We combine thoughtful design, practical development, and a deep understanding of
+              business needs to create solutions that are useful, intuitive, and built for growth.
             </p>
             <div className="expertise-list">
-              {["Modern web development", "Business software", "UI/UX design", "Workflow automation", "UDYAM / MSME Certified"].map((item) => (
-                <span key={item}><Check aria-hidden="true" />{item}</span>
+              {[
+                "Modern web development",
+                "Business software",
+                "UI/UX design",
+                "Workflow automation",
+                "UDYAM / MSME Certified",
+              ].map((item) => (
+                <span key={item}>
+                  <Check aria-hidden="true" />
+                  {item}
+                </span>
               ))}
             </div>
           </div>
           <div className="about-visual">
-            <img src={workArtwork} alt="Conceptual digital product screens composed for Alaiya Technologies" width={1536} height={1024} loading="lazy" />
-            <div className="visual-index"><span>ALAIYA / STUDIO</span><span>DESIGN × TECHNOLOGY</span></div>
-            <div className="visual-stamp"><MousePointer2 aria-hidden="true" /><span>MADE TO<br />MAKE SENSE</span></div>
-            <div className="visual-footer"><span>THOUGHTFUL BY DESIGN</span><ArrowDownRight aria-hidden="true" /></div>
+            <img
+              src={workArtwork}
+              alt="Conceptual digital product screens composed for Alaiya Technologies"
+              width={1440}
+              height={960}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="visual-index">
+              <span>ALAIYA / STUDIO</span>
+              <span>DESIGN × TECHNOLOGY</span>
+            </div>
+            <div className="visual-stamp">
+              <MousePointer2 aria-hidden="true" />
+              <span>
+                MADE TO
+                <br />
+                MAKE SENSE
+              </span>
+            </div>
+            <div className="visual-footer">
+              <span>THOUGHTFUL BY DESIGN</span>
+              <ArrowDownRight aria-hidden="true" />
+            </div>
           </div>
         </div>
       </section>
@@ -669,15 +847,25 @@ function HomePage() {
         <div className="page-width">
           <div className="section-heading process-heading">
             <div>
-              <p className="eyebrow"><span>05</span> HOW WE WORK</p>
-              <h2>From your idea <span>to a working product.</span></h2>
+              <p className="eyebrow">
+                <span>05</span> HOW WE WORK
+              </p>
+              <h2>
+                From your idea <span>to a working product.</span>
+              </h2>
             </div>
-            <p className="heading-aside">Good work happens when everyone knows what comes next. Here’s how we get there, together.</p>
+            <p className="heading-aside">
+              Good work happens when everyone knows what comes next. Here’s how we get there,
+              together.
+            </p>
           </div>
           <div className="process-grid">
             {process.map((step) => (
               <article className="process-step" key={step.number}>
-                <div className="process-marker"><span>{step.number}</span><span className="process-node" /></div>
+                <div className="process-marker">
+                  <span>{step.number}</span>
+                  <span className="process-node" />
+                </div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </article>
@@ -688,52 +876,181 @@ function HomePage() {
 
       <section className="delivery-section reveal-on-scroll">
         <div className="page-width delivery-layout">
-          <div><p className="eyebrow eyebrow-light">THE DETAILS MATTER</p><h2>A considered build.<br /><span>From first click to handover.</span></h2><a href="#contact">Let’s define your project <ArrowUpRight aria-hidden="true" /></a></div>
+          <div>
+            <p className="eyebrow eyebrow-light">THE DETAILS MATTER</p>
+            <h2>
+              A considered build.
+              <br />
+              <span>From first click to handover.</span>
+            </h2>
+            <a href="#contact">
+              Let’s define your project <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
           <div className="delivery-grid">
             {[
-              ["01", "Designed for real screens", "Layouts that adapt across mobile, tablet, and desktop, with clear navigation and readable content."],
-              ["02", "Built around your priorities", "A focused scope that connects design decisions and product features to your business goals."],
-              ["03", "Reviewed together", "Milestones for feedback, practical testing, and refinement before your product goes live."],
-              ["04", "Ready for the next step", "A clear handover and a conversation about the support and improvements you may need next."],
-            ].map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}
+              [
+                "01",
+                "Designed for real screens",
+                "Layouts that adapt across mobile, tablet, and desktop, with clear navigation and readable content.",
+              ],
+              [
+                "02",
+                "Built around your priorities",
+                "A focused scope that connects design decisions and product features to your business goals.",
+              ],
+              [
+                "03",
+                "Reviewed together",
+                "Milestones for feedback, practical testing, and refinement before your product goes live.",
+              ],
+              [
+                "04",
+                "Ready for the next step",
+                "A clear handover and a conversation about the support and improvements you may need next.",
+              ],
+            ].map(([number, title, text]) => (
+              <article key={number}>
+                <span>{number}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="faq-section section-padding reveal-on-scroll" id="faq">
         <div className="page-width faq-layout">
-          <div><p className="eyebrow">BEFORE WE BEGIN</p><h2>Good questions.<br /><span>Clear answers.</span></h2><p className="heading-aside">Every project starts with a conversation. Here are a few things you might be wondering about.</p><a className="faq-contact" href="#contact">Have a different question? <ArrowUpRight aria-hidden="true" /></a></div>
-          <div className="faq-list">{faqs.map((faq, index) => <details key={faq.question}><summary><span className="faq-number">{String(index + 1).padStart(2, "0")}</span><span>{faq.question}</span><span className="faq-toggle" aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div>
+          <div>
+            <p className="eyebrow">BEFORE WE BEGIN</p>
+            <h2>
+              Good questions.
+              <br />
+              <span>Clear answers.</span>
+            </h2>
+            <p className="heading-aside">
+              Every project starts with a conversation. Here are a few things you might be wondering
+              about.
+            </p>
+            <a className="faq-contact" href="#contact">
+              Have a different question? <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <div className="faq-list">
+            {faqs.map((faq, index) => (
+              <details key={faq.question}>
+                <summary>
+                  <span className="faq-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{faq.question}</span>
+                  <span className="faq-toggle" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="contact-section reveal-on-scroll" id="contact">
         <div className="page-width contact-layout">
           <div className="contact-copy">
-            <p className="eyebrow eyebrow-light"><span>06</span> YOUR NEXT CHAPTER</p>
-            <h2>Have an idea?<br /><span>Let’s build something great.</span></h2>
-            <p>Whether you need a business website, a custom CRM, or a completely new software product, we’re ready to hear what you have in mind.</p>
-            
-            <div className="contact-channels" style={{ marginTop: "20px", display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "6px", background: "rgba(255, 255, 255, 0.05)", border: "1px solid rgba(255, 255, 255, 0.1)", fontSize: "12px" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
+            <p className="eyebrow eyebrow-light">
+              <span>06</span> YOUR NEXT CHAPTER
+            </p>
+            <h2>
+              Have an idea?
+              <br />
+              <span>Let’s build something great.</span>
+            </h2>
+            <p>
+              Whether you need a business website, a custom CRM, or a completely new software
+              product, we’re ready to hear what you have in mind.
+            </p>
+
+            <div
+              className="contact-channels"
+              style={{
+                marginTop: "20px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "10px",
+                padding: "16px",
+                borderRadius: "6px",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                fontSize: "12px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  flexWrap: "wrap",
+                }}
+              >
                 <span style={{ color: "rgba(255, 255, 255, 0.65)" }}>Email Inquiries:</span>
-                <a href="mailto:smit44787@gmail.com" style={{ color: "#34d399", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                <a
+                  href="mailto:smit44787@gmail.com"
+                  style={{
+                    color: "#34d399",
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                    textUnderlineOffset: "4px",
+                  }}
+                >
                   smit44787@gmail.com
                 </a>
               </div>
             </div>
 
-            <div className="contact-signoff"><span className="status-dot" /> GOOD THINGS START WITH A CONVERSATION</div>
+            <div className="contact-signoff">
+              <span className="status-dot" /> GOOD THINGS START WITH A CONVERSATION
+            </div>
           </div>
-          <form className="inquiry-form" onSubmit={handleInquiry} onChange={() => setFormMessage("")}>
-            <div className="form-heading"><span>PROJECT INQUIRY</span><span>TAKES A FEW MINUTES</span></div>
+          <form
+            className="inquiry-form"
+            onSubmit={handleInquiry}
+            onChange={() => setFormMessage("")}
+          >
+            <div className="form-heading">
+              <span>PROJECT INQUIRY</span>
+              <span>TAKES A FEW MINUTES</span>
+            </div>
             <div className="form-fields">
-              <label>Full name<input autoComplete="name" name="name" placeholder="Your name" required /></label>
-              <label>Email address<input autoComplete="email" name="email" type="email" placeholder="you@company.com" required /></label>
-              <label>Business name<input autoComplete="organization" name="business" placeholder="Your business" required /></label>
-              <label>What can we help with?
+              <label>
+                Full name
+                <input autoComplete="name" name="name" placeholder="Your name" required />
+              </label>
+              <label>
+                Email address
+                <input
+                  autoComplete="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@company.com"
+                  required
+                />
+              </label>
+              <label>
+                Business name
+                <input
+                  autoComplete="organization"
+                  name="business"
+                  placeholder="Your business"
+                  required
+                />
+              </label>
+              <label>
+                What can we help with?
                 <select name="service" defaultValue="" required>
-                  <option value="" disabled>Select a service</option>
+                  <option value="" disabled>
+                    Select a service
+                  </option>
                   <option>Website design & development</option>
                   <option>Custom software development</option>
                   <option>CRM & business automation</option>
@@ -741,7 +1058,15 @@ function HomePage() {
                   <option>Something else</option>
                 </select>
               </label>
-              <label className="form-description">Tell us a little about your project<textarea name="description" placeholder="What are you hoping to build?" rows={3} required /></label>
+              <label className="form-description">
+                Tell us a little about your project
+                <textarea
+                  name="description"
+                  placeholder="What are you hoping to build?"
+                  rows={3}
+                  required
+                />
+              </label>
             </div>
             <div className="form-submit-row">
               <Button type="submit" className="button-electric" size="lg" disabled={isSending}>
@@ -749,7 +1074,11 @@ function HomePage() {
               </Button>
               <span>YOUR PROJECT STARTS HERE</span>
             </div>
-            {formMessage && <p className="form-status" role="status">{formMessage}</p>}
+            {formMessage && (
+              <p className="form-status" role="status">
+                {formMessage}
+              </p>
+            )}
           </form>
         </div>
       </section>
@@ -760,13 +1089,25 @@ function HomePage() {
             {/* Left Column: Brand & Tagline + Contact Pills */}
             <div className="footer-left-col">
               <div className="footer-brand-lockup">
-                <a className="brand footer-brand" href="#home" aria-label="Alaiya Technologies home">
-                  <span className="brand-symbol" aria-hidden="true"><span /><span /><span /></span>
-                  <span className="brand-name">ALAIYA <span>TECHNOLOGIES</span></span>
+                <a
+                  className="brand footer-brand"
+                  href="#home"
+                  aria-label="Alaiya Technologies home"
+                >
+                  <span className="brand-symbol" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="brand-name">
+                    ALAIYA <span>TECHNOLOGIES</span>
+                  </span>
                 </a>
                 <div className="footer-tagline-block">
                   <span>Building digital solutions</span>
-                  <span>for <strong className="glow-emerald">tomorrow.</strong></span>
+                  <span>
+                    for <strong className="glow-emerald">tomorrow.</strong>
+                  </span>
                 </div>
               </div>
 
@@ -792,6 +1133,7 @@ function HomePage() {
                   width="180"
                   height="180"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -841,7 +1183,9 @@ function HomePage() {
             <div className="bottom-bar-sep" aria-hidden="true" />
 
             <div className="bottom-bar-segment cert-segment">
-              <span className="cert-badge-icon" aria-hidden="true"><Check className="cert-check-svg" strokeWidth={3} /></span>
+              <span className="cert-badge-icon" aria-hidden="true">
+                <Check className="cert-check-svg" strokeWidth={3} />
+              </span>
               <span className="cert-text">UDYAM / MSME MICRO ENTERPRISE</span>
             </div>
 
@@ -865,104 +1209,58 @@ function HomePage() {
       </footer>
 
       {selectedProject && (
-        <div className="project-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}>
-          <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
-            <Button className="dialog-close" size="icon" variant="ghost" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X /></Button>
-            <ProjectPreview project={selectedProject} device={deviceView} />
+        <div
+          className="project-dialog-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedProject(null);
+          }}
+        >
+          <section
+            className="project-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-dialog-title"
+          >
+            <Button
+              className="dialog-close"
+              size="icon"
+              variant="ghost"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
+            >
+              <X />
+            </Button>
+            <ProjectPreview
+              project={selectedProject}
+              device={deviceView}
+              showLiveIframe={canEmbedLivePreview(selectedProject)}
+            />
             <div className="dialog-copy">
-              <p className="eyebrow">{selectedProject.category} <span>·</span> REAL PROJECT</p>
+              <p className="eyebrow">
+                {selectedProject.category} <span>·</span> REAL PROJECT
+              </p>
               <h2 id="project-dialog-title">{selectedProject.name}</h2>
               <h3>{selectedProject.product}</h3>
               <p>{selectedProject.description}</p>
               <div className="dialog-actions">
                 {selectedProject.url && (
-                  <a className="button-link" href={selectedProject.url} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="button-link"
+                    href={selectedProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     Open full website <ArrowUpRight aria-hidden="true" />
                   </a>
                 )}
-                <Button variant="outline" onClick={() => setSelectedProject(null)}>Close preview <ArrowRight aria-hidden="true" /></Button>
+                <Button variant="outline" onClick={() => setSelectedProject(null)}>
+                  Close preview <ArrowRight aria-hidden="true" />
+                </Button>
               </div>
             </div>
           </section>
         </div>
       )}
     </main>
-  );
-}
-
-function ProjectCard({ project, index, device, onOpen }: { project: ProjectItem; index: number; device: DeviceView; onOpen: () => void }) {
-  return (
-    <article className="project-card">
-      {project.url ? (
-        <ProjectPreview project={project} device={device} />
-      ) : (
-        <button className="project-preview-button" type="button" onClick={onOpen} aria-label={`View ${project.name} — ${project.product}`}>
-          <ProjectPreview project={project} device={device} />
-          <span className="preview-overlay"><span>VIEW PROJECT</span><ArrowUpRight aria-hidden="true" /></span>
-        </button>
-      )}
-      <div className="project-info">
-        <div><span className="project-category">{project.category} <span>·</span> SELECTED WORK</span><h3>{project.name}</h3><p>{project.product}</p></div>
-        {project.url ? (
-          <a className="project-external-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website`}>
-            <ArrowUpRight />
-          </a>
-        ) : (
-          <Button size="icon" variant="ghost" onClick={onOpen} aria-label={`View ${project.name} project details`}><ArrowUpRight /></Button>
-        )}
-      </div>
-    </article>
-  );
-}
-
-function ProjectPreview({ project, device = "laptop" }: { project: ProjectItem; device?: DeviceView }) {
-  if (device === "mobile") {
-    return (
-      <div className="device-stage device-stage-mobile">
-        <div className="phone">
-          <div className="phone-island" aria-hidden="true" />
-          <div className="phone-viewport">
-            {project.url ? (
-              <iframe
-                src={project.url}
-                title={`${project.name} mobile website preview`}
-                loading="lazy"
-              />
-            ) : (
-              <img className="project-preview-image" src={project.image} alt={`${project.name} mobile preview`} loading="lazy" />
-            )}
-          </div>
-          <div className="phone-home-bar" aria-hidden="true" />
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="device-stage">
-      <div className="laptop">
-        <div className="laptop-lid">
-          <div className="laptop-screen">
-            <div className="laptop-notch-top" aria-hidden="true">
-              <span className="laptop-camera" />
-            </div>
-            <div className="laptop-viewport">
-              {project.url ? (
-                <iframe
-                  src={project.url}
-                  title={`${project.name} website preview`}
-                  loading="lazy"
-                />
-              ) : (
-                <img className="project-preview-image" src={project.image} alt={`${project.name} preview`} loading="lazy" />
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="laptop-base" aria-hidden="true">
-          <div className="laptop-hinge" />
-        </div>
-      </div>
-    </div>
   );
 }

@@ -1,4 +1,7 @@
+import { useRef } from "react";
 import { Check, Sparkles } from "lucide-react";
+
+import { useInViewport } from "@/hooks/useInViewport";
 
 const tickerItems = [
   { label: "BUILT AROUND YOUR BUSINESS", accent: true },
@@ -11,8 +14,15 @@ const tickerItems = [
 ];
 
 export function StudioTickerBand() {
+  const bandRef = useRef<HTMLDivElement>(null);
+  const isInView = useInViewport(bandRef);
+
   return (
-    <div className="studio-band studio-ticker-band" aria-label="Studio principles">
+    <div
+      ref={bandRef}
+      className={`studio-band studio-ticker-band${isInView ? "" : " is-offscreen"}`}
+      aria-label="Studio principles"
+    >
       <div className="studio-ticker-viewport">
         <div className="studio-ticker-track">
           {[0, 1].map((groupIndex) => (

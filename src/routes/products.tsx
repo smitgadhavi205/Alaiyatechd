@@ -26,7 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import udyamBadgeImage from "@/assets/udyam-badge-2x.png";
+import udyamBadgeImage from "@/assets/udyam-badge-2x.webp";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -226,7 +226,10 @@ function ProductsPage() {
             </span>
           </Link>
 
-          <nav className={`main-navigation${mobileMenuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          <nav
+            className={`main-navigation${mobileMenuOpen ? " is-open" : ""}`}
+            aria-label="Main navigation"
+          >
             {navigation.map((item) => (
               <a
                 key={item.href}
@@ -238,12 +241,16 @@ function ProductsPage() {
               </a>
             ))}
             <Button asChild className="nav-mobile-cta" size="sm">
-              <a href="/#contact">Let’s talk <ArrowUpRight aria-hidden="true" /></a>
+              <a href="/#contact">
+                Let’s talk <ArrowUpRight aria-hidden="true" />
+              </a>
             </Button>
           </nav>
 
           <Button asChild className="nav-cta" size="sm">
-            <a href="/#contact">Let’s talk <ArrowUpRight aria-hidden="true" /></a>
+            <a href="/#contact">
+              Let’s talk <ArrowUpRight aria-hidden="true" />
+            </a>
           </Button>
 
           <Button
@@ -266,11 +273,13 @@ function ProductsPage() {
             <div className="suite-hero-copy">
               <p className="suite-eyebrow">— ALAIYA PRODUCT SUITE</p>
               <h1 className="suite-hero-title">
-                Specialized software products<br />
+                Specialized software products
+                <br />
                 built for <span className="suite-accent-word">your industry.</span>
               </h1>
               <p className="suite-hero-desc">
-                Pre-built, customizable digital platforms engineered by Alaiya Technologies to solve everyday operations, client communication, and growth.
+                Pre-built, customizable digital platforms engineered by Alaiya Technologies to solve
+                everyday operations, client communication, and growth.
               </p>
             </div>
 
@@ -298,14 +307,21 @@ function ProductsPage() {
             <div className="suite-divider-row">
               <div className="suite-divider-left">
                 <h2 className="suite-divider-heading">Our Products</h2>
-                <span className="suite-divider-pipe" aria-hidden="true">|</span>
+                <span className="suite-divider-pipe" aria-hidden="true">
+                  |
+                </span>
                 <span className="suite-divider-desc">
-                  {String(filteredProducts.length).padStart(2, "0")} specialized solutions for operations, client management, and industry workflows.
+                  {String(filteredProducts.length).padStart(2, "0")} specialized solutions for
+                  operations, client management, and industry workflows.
                 </span>
               </div>
 
               {/* Category Filter Pills Placed Directly in the Body Section */}
-              <div className="suite-pills-list body-pills-list" role="tablist" aria-label="Filter products by category">
+              <div
+                className="suite-pills-list body-pills-list"
+                role="tablist"
+                aria-label="Filter products by category"
+              >
                 {productCategories.map((cat) => (
                   <button
                     key={cat}
@@ -342,7 +358,9 @@ function ProductsPage() {
                     <ul className="suite-card-checklist" aria-label={`${prod.name} capabilities`}>
                       {prod.checklist.map((point) => (
                         <li key={point}>
-                          <span className="suite-check-sym" aria-hidden="true">✓</span>
+                          <span className="suite-check-sym" aria-hidden="true">
+                            ✓
+                          </span>
                           <span>{point}</span>
                         </li>
                       ))}
@@ -354,7 +372,9 @@ function ProductsPage() {
                         className={`suite-card-btn${prod.isPrimary ? " btn-primary" : " btn-outline"}`}
                       >
                         <span>{prod.buttonText}</span>
-                        <span className="suite-btn-arrow" aria-hidden="true">→</span>
+                        <span className="suite-btn-arrow" aria-hidden="true">
+                          →
+                        </span>
                       </a>
                     </div>
                   </article>
@@ -370,9 +390,12 @@ function ProductsPage() {
                 </div>
               </div>
               <div className="suite-banner-text-col">
-                <h4 className="suite-banner-title">Need a custom product or a tailored workflow?</h4>
+                <h4 className="suite-banner-title">
+                  Need a custom product or a tailored workflow?
+                </h4>
                 <p className="suite-banner-desc">
-                  We can customize any Alaiya product for your exact business process or build a completely bespoke platform from discovery to launch.
+                  We can customize any Alaiya product for your exact business process or build a
+                  completely bespoke platform from discovery to launch.
                 </p>
               </div>
               <div className="suite-banner-btn-col">
@@ -394,12 +417,20 @@ function ProductsPage() {
             <div className="footer-left-col">
               <div className="footer-brand-lockup">
                 <Link to="/" className="brand footer-brand" aria-label="Alaiya Technologies home">
-                  <span className="brand-symbol" aria-hidden="true"><span /><span /><span /></span>
-                  <span className="brand-name">ALAIYA <span>TECHNOLOGIES</span></span>
+                  <span className="brand-symbol" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className="brand-name">
+                    ALAIYA <span>TECHNOLOGIES</span>
+                  </span>
                 </Link>
                 <div className="footer-tagline-block">
                   <span>Building digital solutions</span>
-                  <span>for <strong className="glow-emerald">tomorrow.</strong></span>
+                  <span>
+                    for <strong className="glow-emerald">tomorrow.</strong>
+                  </span>
                 </div>
               </div>
 
@@ -425,6 +456,7 @@ function ProductsPage() {
                   width="180"
                   height="180"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -474,7 +506,9 @@ function ProductsPage() {
             <div className="bottom-bar-sep" aria-hidden="true" />
 
             <div className="bottom-bar-segment cert-segment">
-              <span className="cert-badge-icon" aria-hidden="true"><Check className="cert-check-svg" strokeWidth={3} /></span>
+              <span className="cert-badge-icon" aria-hidden="true">
+                <Check className="cert-check-svg" strokeWidth={3} />
+              </span>
               <span className="cert-text">UDYAM / MSME MICRO ENTERPRISE</span>
             </div>
 
@@ -488,7 +522,11 @@ function ProductsPage() {
             <div className="bottom-bar-sep" aria-hidden="true" />
 
             <div className="bottom-bar-segment backtop-segment">
-              <a href="#" className="back-to-top-btn" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+              <a
+                href="#"
+                className="back-to-top-btn"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              >
                 <span>BACK TO TOP</span>
                 <span className="arrow-sym">↑</span>
               </a>
