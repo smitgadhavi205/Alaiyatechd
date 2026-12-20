@@ -191,7 +191,7 @@ const footerExplore = [
   { label: "Reviews", href: "/#reviews", icon: Users },
   { label: "About", href: "/#about", icon: Info },
   { label: "FAQs", href: "/#faq", icon: FileText },
-  { label: "Help & Support", href: "mailto:smit44787@gmail.com", icon: Headphones },
+  { label: "Help & Support", href: "mailto:support@gadhavi.me", icon: Headphones },
 ];
 
 const footerServices = [
@@ -437,6 +437,14 @@ function ProductsPage() {
               <div className="footer-contact-pills">
                 <div className="contact-pill-item">
                   <span className="contact-pill-label">Customer Support</span>
+                  <a className="contact-pill-box" href="mailto:support@gadhavi.me">
+                    <Mail className="pill-icon" aria-hidden="true" />
+                    <span className="pill-text">support@gadhavi.me</span>
+                    <ArrowUpRight className="pill-arrow" aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="contact-pill-item">
+                  <span className="contact-pill-label">Direct Inquiries</span>
                   <a className="contact-pill-box" href="mailto:smit44787@gmail.com">
                     <Mail className="pill-icon" aria-hidden="true" />
                     <span className="pill-text">smit44787@gmail.com</span>
