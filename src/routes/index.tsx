@@ -216,6 +216,15 @@ const projects: ProjectItem[] = [
     url: "https://khodiyarjewels.vercel.app/",
     frameBlocked: true,
   },
+  {
+    id: "book4me",
+    name: "Book4Me",
+    product: "Booking & appointment platform",
+    category: "Website",
+    description:
+      "An online booking and appointment scheduling platform built for seamless reservations and customer management.",
+    url: "https://book4me.bond/",
+  },
 ];
 
 const reviews = [
