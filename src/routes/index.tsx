@@ -225,6 +225,15 @@ const projects: ProjectItem[] = [
       "An online booking and appointment scheduling platform built for seamless reservations and customer management.",
     url: "https://book4me.bond/",
   },
+  {
+    id: "trackthings",
+    name: "TrackThings",
+    product: "Tracking & organization platform",
+    category: "Website",
+    description:
+      "A tracking and organization platform designed to help users monitor items, tasks, and activities in one place.",
+    url: "https://trackthings.vercel.app/",
+  },
 ];
 
 const reviews = [
