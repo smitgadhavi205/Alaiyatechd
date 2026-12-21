@@ -49,6 +49,7 @@ import alaiyaHubReviewImage from "@/assets/alaiyahub.webp";
 import keepaliveImage from "@/assets/keepalive.webp";
 import mypicImage from "@/assets/mypic.webp";
 import udyamBadgeImage from "@/assets/udyam-badge-2x.webp";
+import xnoteRecallImage from "@/assets/xnote-recall.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -187,6 +188,15 @@ const projects: ProjectItem[] = [
     description:
       "Secure, client-side 2FA web authenticator dashboard with a standard RFC 6238 TOTP engine, cross-device sync, and credentials authentication.",
     url: "https://cauthvault.vercel.app/",
+  },
+  {
+    id: "xnote-recall",
+    name: "xNote (Recall)",
+    product: "Chrome Extension & Personal Knowledge Library",
+    category: "Software",
+    description:
+      "A lightweight Manifest V3 Chrome Extension and searchable Next.js + FastAPI Personal Knowledge Library for smart text capture, dual-mode screenshots, and exact Web Annotation & multi-step SPA location restoration.",
+    image: xnoteRecallImage,
   },
   {
     id: "iconic-unisex-salon",
