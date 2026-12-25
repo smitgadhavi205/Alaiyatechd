@@ -38,8 +38,8 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { KineticShowcaseCarousel } from "@/components/KineticShowcaseCarousel";
 import { ProjectCard, ProjectPreview, type DeviceView } from "@/components/ProjectPreview";
+import { ServiceCardDiagram, ServicesHeroDiagram, SolutionCardDiagram } from "@/components/ServicesEditorialDiagrams";
 import { StudioTickerBand } from "@/components/StudioTickerBand";
 import { canEmbedLivePreview, type ShowcaseProject } from "@/lib/project-previews";
 import { submitInquiry } from "@/lib/contact.functions";
@@ -78,6 +78,7 @@ export const Route = createFileRoute("/")({
 
 const navigation = [
   { label: "Services", href: "#services" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Products", href: "/products" },
   { label: "Our work", href: "#work" },
   { label: "Reviews", href: "#reviews" },
@@ -140,6 +141,16 @@ const services = [
 type ProjectItem = ShowcaseProject;
 
 const projects: ProjectItem[] = [
+  {
+    id: "xhom",
+    name: "Xhom",
+    product: "Modern web application",
+    category: "Website",
+    description:
+      "A sleek digital platform and interactive web experience built for modern performance and clarity.",
+    image: workArtwork,
+    url: "https://xhom.vercel.app/",
+  },
   {
     id: "sai-computers",
     name: "Sai Computers Bardoli",
@@ -342,6 +353,81 @@ const faqs = [
 ];
 type ProjectFilter = (typeof filters)[number];
 
+const pricingPlans = [
+  {
+    id: "starter",
+    name: "Starter Plan",
+    price: "₹3,999",
+    period: "/ month",
+    badge: "Best Value",
+    goal: "Look active and trusted on Google and Instagram.",
+    featured: false,
+    features: [
+      "Google Business Profile (Setup + weekly posts)",
+      "Google Reviews system (QR code & review replies)",
+      "Social Media Posts (8 posts / month with captions)",
+      "Reels editing / AI videos",
+      "Instagram & Facebook Ads management (ad budget separate)",
+      "Google Ads management (ad budget separate)",
+      "Website care (updates & fixes)",
+      "Monthly performance report",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth Plan",
+    price: "₹7,999",
+    period: "/ month",
+    badge: "Most Popular",
+    goal: "Get found, get noticed, and bring in new customer enquiries using targeted ads.",
+    featured: true,
+    features: [
+      "Everything in Starter Plan, upgraded",
+      "12 Social Media Posts / month with captions",
+      "2+ Reels / month (short-form video editing & AI tools)",
+      "Comprehensive Google Business Profile & local SEO",
+      "Active Meta (Instagram & Facebook) Ads management",
+      "Active Google Ads campaign management",
+      "Continuous website maintenance & security care",
+      "Detailed monthly growth & enquiry report",
+    ],
+  },
+];
+
+const aLaCarteModules = [
+  {
+    category: "Google Services",
+    items: [
+      { id: "gbp-setup", label: "Google Business Profile Setup", type: "One-time", price: 1499, note: "Create or fix your Google Maps listing" },
+      { id: "gbp-posts", label: "Google Business Profile Posts", type: "Monthly", price: 999, note: "Weekly posts and photo updates" },
+      { id: "google-reviews", label: "Google Reviews System", type: "Monthly", price: 999, note: "Custom review QR code & systematic replies" },
+      { id: "seo-geo", label: "SEO & AI Search (GEO / AEO)", type: "Monthly", price: 2499, note: "Rank on Google, ChatGPT, Gemini & Perplexity" },
+    ],
+  },
+  {
+    category: "Social Media",
+    items: [
+      { id: "social-setup", label: "Instagram & Facebook Profile Setup", type: "One-time", price: 1499, note: "Bio optimization, highlights & brand alignment" },
+      { id: "social-posts", label: "Social Media Posts (8–16 / mo)", type: "Monthly", price: 1999, note: "Professionally designed posts with captions" },
+      { id: "reels", label: "Reels (2–4 / mo)", type: "Monthly", price: 1999, note: "Short-form video editing or AI video tools" },
+    ],
+  },
+  {
+    category: "Paid Ads",
+    items: [
+      { id: "meta-ads", label: "Instagram & Facebook Ads Management", type: "Monthly", price: 2499, note: "AI ad concepts, creatives & copy (ad spend separate)" },
+      { id: "google-ads", label: "Google Ads Management", type: "Monthly", price: 2499, note: "Campaign setup & active management (ad spend separate)" },
+    ],
+  },
+  {
+    category: "Website & Landing Pages",
+    items: [
+      { id: "new-website", label: "New Website / Landing Page", type: "One-time", price: 4999, note: "Fast, mobile-friendly with WhatsApp booking" },
+      { id: "website-care", label: "Website Care", type: "Monthly", price: 999, note: "Security updates, bug fixes & backups" },
+    ],
+  },
+];
+
 function HomePage() {
   const [filter, setFilter] = useState<ProjectFilter>("All projects");
   const [deviceView, setDeviceView] = useState<DeviceView>("laptop");
@@ -452,6 +538,22 @@ function HomePage() {
     }
   }
 
+  const [selectedModules, setSelectedModules] = useState<string[]>(["gbp-posts", "social-posts"]);
+
+  const toggleModule = (id: string) => {
+    setSelectedModules((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const allModules = aLaCarteModules.flatMap((group) => group.items);
+  const customMonthlyTotal = allModules
+    .filter((m) => m.type === "Monthly" && selectedModules.includes(m.id))
+    .reduce((sum, m) => sum + m.price, 0);
+  const customOneTimeTotal = allModules
+    .filter((m) => m.type === "One-time" && selectedModules.includes(m.id))
+    .reduce((sum, m) => sum + m.price, 0);
+
   return (
     <main>
       <header className="site-header">
@@ -552,38 +654,44 @@ function HomePage() {
 
       <section className="services-section section-padding reveal-on-scroll" id="services">
         <div className="page-width">
-          <div className="section-heading services-heading">
-            <div>
-              <p className="eyebrow">
-                <span>01</span> WHAT WE DO
-              </p>
-              <h2>
-                Everything your business needs <span>to go digital.</span>
-              </h2>
+          <div className="section-heading services-heading services-heading--editorial">
+            <div className="services-hero-grid">
+              <div>
+                <p className="eyebrow">
+                  <span>01</span> WHAT WE DO
+                </p>
+                <h2>
+                  Everything your business needs <br />
+                  <span>to go digital.</span>
+                </h2>
+                <div className="services-divider" aria-hidden="true" />
+              </div>
+              <ServicesHeroDiagram />
             </div>
-            <p className="heading-aside">
-              Good technology should make the everyday feel easier. We build around the way your
-              business really works.
-            </p>
           </div>
           <div className="services-grid">
-            {services.map((service) => {
-              const Icon = service.icon;
-              return (
-                <article className="service-item" key={service.number}>
-                  <div className="service-topline">
-                    <span>{service.number}</span>
-                    <Icon aria-hidden="true" />
+            {services.map((service) => (
+              <article className="service-item" key={service.number}>
+                <div className="service-card-glow" aria-hidden="true" />
+                <div className="service-topline">
+                  <span className="service-num">{service.number}</span>
+                  <span className="service-num-line" aria-hidden="true" />
+                </div>
+                <div className="service-card-body">
+                  <div className="service-card-copy">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
                   </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <span className="service-detail">
-                    {service.detail}
-                    <ArrowUpRight aria-hidden="true" />
+                  <ServiceCardDiagram index={service.number} />
+                </div>
+                <a className="service-footer" href="#contact">
+                  <span className="service-detail">{service.detail}</span>
+                  <span className="service-arrow-circle" aria-hidden="true">
+                    <ArrowRight />
                   </span>
-                </article>
-              );
-            })}
+                </a>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -605,7 +713,7 @@ function HomePage() {
             </p>
           </div>
           <div className="solutions-grid">
-            {solutions.map((solution) => {
+            {solutions.map((solution, idx) => {
               const Icon = solution.icon;
               return (
                 <article className="solution-card" key={solution.title}>
@@ -615,6 +723,7 @@ function HomePage() {
                   <p className="solution-audience">{solution.audience}</p>
                   <h3>{solution.title}</h3>
                   <p>{solution.text}</p>
+                  <SolutionCardDiagram index={idx} />
                   <ul>
                     {solution.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
@@ -630,7 +739,6 @@ function HomePage() {
         </div>
       </section>
 
-      <KineticShowcaseCarousel projects={projects} onSelectProject={setSelectedProject} />
 
       <section className="work-section section-padding reveal-on-scroll" id="work">
         <div className="page-width">
@@ -887,63 +995,130 @@ function HomePage() {
               together.
             </p>
           </div>
-          <div className="process-grid">
-            {process.map((step) => (
-              <article className="process-step" key={step.number}>
-                <div className="process-marker">
-                  <span>{step.number}</span>
-                  <span className="process-node" />
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
-            ))}
+          <div className="process-modern-grid">
+            {process.map((step, idx) => {
+              const tags = ["Discovery", "Architecture", "Engineering", "Launch & Care"];
+              return (
+                <article className="process-modern-card" key={step.number}>
+                  <div className="process-modern-top">
+                    <span className="process-modern-num">{step.number}</span>
+                    <span className="process-modern-tag">{tags[idx] ?? "Phase"}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  <div className="process-modern-bar" aria-hidden="true">
+                    <span />
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="delivery-section reveal-on-scroll">
-        <div className="page-width delivery-layout">
-          <div>
-            <p className="eyebrow eyebrow-light">THE DETAILS MATTER</p>
-            <h2>
-              A considered build.
-              <br />
-              <span>From first click to handover.</span>
-            </h2>
-            <a href="#contact">
-              Let’s define your project <ArrowUpRight aria-hidden="true" />
-            </a>
+
+
+      <section className="pricing-section section-padding reveal-on-scroll" id="pricing">
+        <div className="page-width">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">
+                <span>06</span> TRANSPARENT PRICING
+              </p>
+              <h2>
+                Simple plans, <span>or build your own.</span>
+              </h2>
+            </div>
+            <p className="heading-aside">
+              Founding-client pricing with no GST and no hidden fees. Ad budgets are paid directly
+              to Google or Meta.
+            </p>
           </div>
-          <div className="delivery-grid">
-            {[
-              [
-                "01",
-                "Designed for real screens",
-                "Layouts that adapt across mobile, tablet, and desktop, with clear navigation and readable content.",
-              ],
-              [
-                "02",
-                "Built around your priorities",
-                "A focused scope that connects design decisions and product features to your business goals.",
-              ],
-              [
-                "03",
-                "Reviewed together",
-                "Milestones for feedback, practical testing, and refinement before your product goes live.",
-              ],
-              [
-                "04",
-                "Ready for the next step",
-                "A clear handover and a conversation about the support and improvements you may need next.",
-              ],
-            ].map(([number, title, text]) => (
-              <article key={number}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
+
+          <div className="pricing-plans-grid">
+            {pricingPlans.map((plan) => (
+              <article
+                key={plan.id}
+                className={`pricing-plan-card ${plan.featured ? "is-featured" : ""}`}
+              >
+                <div className="pricing-plan-top">
+                  <span className="pricing-plan-badge">{plan.badge}</span>
+                  <h3>{plan.name}</h3>
+                  <div className="pricing-plan-price">
+                    <strong>{plan.price}</strong>
+                    <span>{plan.period}</span>
+                  </div>
+                  <p className="pricing-plan-goal">{plan.goal}</p>
+                </div>
+                <ul className="pricing-plan-features">
+                  {plan.features.map((feat) => (
+                    <li key={feat}>
+                      <CheckCircle2 aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a className="pricing-plan-cta" href="#contact">
+                  Choose {plan.name} <ArrowUpRight aria-hidden="true" />
+                </a>
               </article>
             ))}
+          </div>
+
+          <div className="pricing-builder">
+            <div className="pricing-builder-head">
+              <div>
+                <p className="eyebrow">A LA CARTE</p>
+                <h3>Build Your Own Plan</h3>
+                <p>Pick only the services you need to fit your exact budget.</p>
+              </div>
+              <div className="pricing-builder-summary">
+                <div>
+                  <span>Monthly</span>
+                  <strong>₹{customMonthlyTotal.toLocaleString("en-IN")}</strong>
+                </div>
+                <div>
+                  <span>One-time</span>
+                  <strong>₹{customOneTimeTotal.toLocaleString("en-IN")}</strong>
+                </div>
+                <a className="pricing-builder-cta" href="#contact">
+                  Get Custom Quote <ArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="pricing-builder-groups">
+              {aLaCarteModules.map((group) => (
+                <div className="pricing-builder-group" key={group.category}>
+                  <h4>{group.category}</h4>
+                  <div className="pricing-module-list">
+                    {group.items.map((item) => {
+                      const active = selectedModules.includes(item.id);
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className={`pricing-module-item ${active ? "is-selected" : ""}`}
+                          onClick={() => toggleModule(item.id)}
+                        >
+                          <div className="pricing-module-check" aria-hidden="true">
+                            {active && <Check />}
+                          </div>
+                          <div className="pricing-module-info">
+                            <strong>{item.label}</strong>
+                            <span>{item.note}</span>
+                          </div>
+                          <div className="pricing-module-price">
+                            <strong>₹{item.price.toLocaleString("en-IN")}</strong>
+                            <small>{item.type}</small>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
