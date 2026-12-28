@@ -81,7 +81,7 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
     {
       id: 1,
       sender: "bot",
-      text: "Hi! I'm Alaiya Assistant. How can we help grow your business today?",
+      text: "Hi! I'm Rani. How can we help grow your business today?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -116,7 +116,7 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
       {
         id: 1,
         sender: "bot",
-        text: "Hi! I'm Alaiya Assistant. How can we help grow your business today?",
+        text: "Hi! I'm Rani. How can we help grow your business today?",
       },
     ]);
     setIsTyping(false);
@@ -167,7 +167,7 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
       )}
       <button
         type="button"
-        aria-label={open ? "Close Alaiya Assistant" : "Open Alaiya Assistant"}
+        aria-label={open ? "Close Rani" : "Open Rani"}
         onClick={handleToggle}
         style={{
           width: "3rem",
@@ -205,7 +205,7 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
             border: "1px solid #e2e8f0",
           }}
           role="dialog"
-          aria-label="Alaiya Assistant Chatbot"
+          aria-label="Rani Chatbot"
         >
       <div
         className="flex items-center justify-between bg-black px-4 py-3.5 text-white"
@@ -221,7 +221,7 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
             />
           </div>
           <div>
-            <p className="text-sm font-semibold leading-tight text-white">Alaiya Assistant</p>
+            <p className="text-sm font-semibold leading-tight text-white">Rani</p>
             <p className="text-xs text-zinc-400" style={{ color: "#a1a1aa" }}>Typically replies instantly</p>
           </div>
         </div>
