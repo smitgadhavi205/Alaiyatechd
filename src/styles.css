@@ -79,25 +79,25 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.98 0.004 245);
-  --foreground: oklch(0.2 0.025 250);
-  --card: oklch(0.995 0.002 250);
-  --card-foreground: oklch(0.2 0.025 250);
-  --popover: oklch(0.995 0.002 250);
-  --popover-foreground: oklch(0.2 0.025 250);
-  --primary: oklch(0.61 0.22 265);
-  --primary-foreground: oklch(0.99 0.004 250);
-  --secondary: oklch(0.94 0.012 246);
-  --secondary-foreground: oklch(0.24 0.025 250);
-  --muted: oklch(0.95 0.01 245);
-  --muted-foreground: oklch(0.49 0.025 250);
-  --accent: oklch(0.93 0.055 170);
-  --accent-foreground: oklch(0.24 0.025 250);
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.16 0.025 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.025 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.025 260);
+  --primary: oklch(0.52 0.24 272);
+  --primary-foreground: oklch(0.99 0.004 260);
+  --secondary: oklch(0.94 0.015 265);
+  --secondary-foreground: oklch(0.2 0.03 260);
+  --muted: oklch(0.95 0.01 260);
+  --muted-foreground: oklch(0.46 0.025 260);
+  --accent: oklch(0.68 0.19 35);
+  --accent-foreground: oklch(0.99 0.004 35);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.012 248);
-  --input: oklch(0.88 0.012 248);
+  --border: oklch(0.89 0.012 260);
+  --input: oklch(0.89 0.012 260);
   --ring: oklch(0.61 0.22 265);
   --chart-1: oklch(0.61 0.22 265);
   --chart-2: oklch(0.69 0.14 165);
@@ -2956,8 +2956,10 @@ html {
 .studio-ticker-band {
   overflow: hidden;
   padding-block: 16px;
-  border-top: 1px solid oklch(0.16 0.018 255 / 12%);
-  border-bottom: 1px solid oklch(0.16 0.018 255 / 14%);
+  background: var(--electric);
+  color: var(--primary-foreground);
+  border-top: 1px solid oklch(1 0 0 / 16%);
+  border-bottom: 1px solid oklch(0.16 0.018 255 / 18%);
 }
 
 .studio-ticker-viewport {
@@ -2993,7 +2995,7 @@ html {
   gap: 9px;
   font-size: 12px;
   font-weight: 650;
-  color: var(--ink);
+  color: var(--primary-foreground);
   white-space: nowrap;
 }
 
@@ -3015,7 +3017,7 @@ html {
   height: 13px;
   margin-left: 14px;
   border-radius: 1px;
-  background: oklch(0.16 0.018 255 / 26%);
+  background: oklch(1 0 0 / 32%);
   transform: skew(-20deg);
 }
 
@@ -4359,5 +4361,74 @@ html {
   .pricing-plans-grid,
   .pricing-builder-groups {
     grid-template-columns: 1fr;
+  }
+}
+
+@keyframes sphere-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(-10px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sphere-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.sphere-header-orb {
+  animation:
+    sphere-pop-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    sphere-float 3.2s ease-in-out 0.42s infinite;
+}
+
+/* Sample Reels 5-column desktop / horizontal scroll tablet & mobile */
+.sample-reels-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 16px) / 2);
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+
+.sample-reel-card {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 9 / 16;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .sample-reels-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 36px) / 3);
+    gap: 18px;
+    overflow-x: auto;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sample-reels-grid {
+    grid-auto-flow: initial;
+    grid-auto-columns: initial;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    overflow-x: visible;
+    padding-bottom: 0;
   }
 }

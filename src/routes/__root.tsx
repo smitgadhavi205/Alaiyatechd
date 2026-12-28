@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { SphereChatbot } from "@/components/SphereChatbot";
 import {
   Outlet,
   Link,
@@ -131,6 +132,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <SphereChatbot />
     </QueryClientProvider>
   );
 }

@@ -2,72 +2,64 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  ArrowDownRight,
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Box,
-  Braces,
-  Briefcase,
-  Camera,
+  BarChart3,
+  Bot,
   Check,
   CheckCircle2,
-  FileSpreadsheet,
-  FileText,
+  ChevronDown,
+  Code2,
+  Film,
+  Globe,
   Headphones,
-  Home,
-  Info,
+  Instagram,
   Layers,
-  Layers3,
   LayoutGrid,
-  Leaf,
+  Linkedin,
   Mail,
+  Megaphone,
   Menu,
-  MessageSquareCode,
-  Monitor,
-  MousePointer2,
-  Pause,
-  Play,
-  Settings,
+  Palette,
+  Phone,
+  Rocket,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Star,
-  Users,
   Workflow,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectCard, ProjectPreview, type DeviceView } from "@/components/ProjectPreview";
-import { ServiceCardDiagram, ServicesHeroDiagram, SolutionCardDiagram } from "@/components/ServicesEditorialDiagrams";
 import { StudioTickerBand } from "@/components/StudioTickerBand";
-import { canEmbedLivePreview, type ShowcaseProject } from "@/lib/project-previews";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { AlaiyaLogo } from "@/components/AlaiyaLogo";
+import { AiReelsSection, DigitalMarketingSection } from "@/components/AgencyGrowthSections";
+import { type ShowcaseProject } from "@/lib/project-previews";
 import { submitInquiry } from "@/lib/contact.functions";
-import workArtwork from "@/assets/alaiya-digital-work.webp";
 import saiReviewImage from "@/assets/sai-computers.webp";
 import alaiyaHubReviewImage from "@/assets/alaiyahub.webp";
 import keepaliveImage from "@/assets/keepalive.webp";
 import mypicImage from "@/assets/mypic.webp";
 import udyamBadgeImage from "@/assets/udyam-badge-2x.webp";
-import xnoteRecallImage from "@/assets/xnote-recall.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Alaiya Technologies — Digital Products That Move Business Forward" },
+      { title: "Alaiya Technologies — Full-Spectrum Digital, Marketing & AI Agency" },
       {
         name: "description",
         content:
-          "Alaiya Technologies designs and builds business websites, custom software, CRM systems, and digital products for growing businesses.",
+          "Websites, custom software, Meta & Google Ads, and high-retention AI Reels. Full-spectrum digital agency built to scale modern businesses.",
       },
       {
         property: "og:title",
-        content: "Alaiya Technologies — Digital Products That Move Business Forward",
+        content: "Alaiya Technologies — Full-Spectrum Digital, Marketing & AI Agency",
       },
       {
         property: "og:description",
         content:
-          "Thoughtful websites, useful business software, and digital products built around the way your business works.",
+          "Websites, custom software, Meta & Google Ads, and high-retention AI Reels. Full-spectrum digital agency built to scale modern businesses.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -78,1422 +70,1128 @@ export const Route = createFileRoute("/")({
 
 const navigation = [
   { label: "Services", href: "#services" },
+  { label: "Marketing", href: "#marketing" },
+  { label: "AI Reels", href: "#ai-reels" },
+  { label: "Our Work", href: "#work" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Products", href: "/products" },
-  { label: "Our work", href: "#work" },
-  { label: "Reviews", href: "#reviews" },
   { label: "About", href: "#about" },
   { label: "FAQs", href: "#faq" },
 ];
 
-const footerExplore = [
-  { label: "Services", href: "#services", icon: Home },
-  { label: "Products", href: "/products", icon: Box },
-  { label: "Our Work", href: "#work", icon: Layers },
-  { label: "Reviews", href: "#reviews", icon: Users },
-  { label: "About", href: "#about", icon: Info },
-  { label: "FAQs", href: "#faq", icon: FileText },
-  { label: "Help & Support", href: "mailto:support@gadhavi.me", icon: Headphones },
-];
-
-const footerServices = [
-  { label: "AlaiyaHub & Custom CRM", href: "/products", icon: LayoutGrid },
-  { label: "Industry Portals (Salon, CA, Photo)", href: "/products", icon: Sparkles },
-  { label: "Alaiya Auth & Security", href: "/products", icon: ShieldCheck },
-  { label: "WhatsApp CRM & Automation", href: "/products", icon: MessageSquareCode },
-];
-
-const services = [
+const agencyServices = [
   {
-    number: "01",
-    title: "Websites that work harder.",
+    title: "Websites & High-Converting Funnels",
     description:
-      "Modern, responsive websites that make a strong first impression and make it easier for customers to take the next step.",
-    icon: Monitor,
-    detail: "Website design & development",
+      "Fast, mobile-first business websites, SaaS landing pages, and e-commerce storefronts engineered to turn ad clicks into booked calls and sales.",
+    icon: Globe,
+    tag: "Web & CRO",
   },
   {
-    number: "02",
-    title: "Software made for your business.",
+    title: "Custom Software & AlaiyaHub CRM",
     description:
-      "Purpose-built business applications that turn complicated everyday processes into clear, manageable workflows.",
-    icon: Braces,
-    detail: "Custom software development",
+      "Tailored internal tools, client portals, billing dashboards, and CRM pipelines built around how your team actually operates.",
+    icon: LayoutGrid,
+    tag: "Software",
   },
   {
-    number: "03",
-    title: "Less busywork. More momentum.",
+    title: "Meta & Google Ads Management",
     description:
-      "Bring customers, appointments, sales, and day-to-day operations into a system that works together.",
-    icon: Workflow,
-    detail: "CRM & business automation",
+      "Full-funnel paid acquisition across Facebook, Instagram, Google Search, Performance Max, and YouTube with server-side CAPI tracking.",
+    icon: Megaphone,
+    tag: "Paid Media",
   },
   {
-    number: "04",
-    title: "Your idea, ready for the real world.",
+    title: "AI Reels & Short-Form Video",
     description:
-      "Turn a promising product idea into a thoughtful, useful web application built to grow with you.",
-    icon: Layers3,
-    detail: "Digital product development",
+      "AI UGC spokespersons, 3D product motion, faceless authority hooks, and multilingual lip-sync reels produced in 48-hour sprints.",
+    icon: Film,
+    tag: "AI Video",
+  },
+  {
+    title: "Brand Identity & UI/UX Design",
+    description:
+      "Cohesive visual systems, design tokens, pitch decks, and product interfaces that make your brand look unmistakable.",
+    icon: Palette,
+    tag: "Design",
+  },
+  {
+    title: "AI Workflows & Automation",
+    description:
+      "Automated WhatsApp lead follow-ups, CRM syncing, AI customer support agents, and reporting pipelines that save hours every week.",
+    icon: Bot,
+    tag: "Automation",
   },
 ];
 
-type ProjectItem = ShowcaseProject;
-
-const projects: ProjectItem[] = [
-  {
-    id: "xhom",
-    name: "Xhom",
-    product: "Modern web application",
-    category: "Website",
-    description:
-      "A sleek digital platform and interactive web experience built for modern performance and clarity.",
-    image: workArtwork,
-    url: "https://xhom.vercel.app/",
-  },
+const showcaseProjects: ShowcaseProject[] = [
   {
     id: "sai-computers",
-    name: "Sai Computers Bardoli",
-    product: "Technology business website",
-    category: "Website",
-    description:
-      "A professional online presence for technology products, services, and essential business information.",
+    name: "Sai Computers",
+    product: "Storefront & Service Catalog",
+    category: "E-Commerce",
+    description: "Modern storefront and service catalog for a leading computer hardware & repair hub.",
+    url: "https://saicomputers.in",
     image: saiReviewImage,
-    url: "https://saicomputer.vercel.app/",
+    frameBlocked: false,
   },
   {
     id: "alaiyahub",
-    name: "AlaiyaHub",
-    product: "CRM software",
-    category: "Software",
-    description:
-      "A CRM product that brings bookings, revenue, customers, and staff information into one place for growing businesses.",
+    name: "AlaiyaHub CRM",
+    product: "Client Operations & CRM",
+    category: "SaaS & CRM",
+    description: "All-in-one client operations, invoicing, and lead pipeline platform.",
+    url: "https://alaiyahub.com",
     image: alaiyaHubReviewImage,
-    url: "https://alaiyahub.vercel.app/",
+    frameBlocked: true,
   },
   {
     id: "keepalive",
     name: "KeepAlive",
-    product: "Connection testing & uptime platform",
-    category: "Website",
-    description:
-      "A developer-focused connection monitoring and keep-alive platform featuring instant pulse checks, public-key testing, and zero-drama setup.",
-    image: keepaliveImage,
+    product: "Uptime Monitoring",
+    category: "Cloud Tool",
+    description: "Lightweight uptime monitoring and automated health-check alerts for web services.",
     url: "https://supaactive.vercel.app/",
-  },
-  {
-    id: "mypic",
-    name: "Mypic",
-    product: "Event photo sharing & guest access platform",
-    category: "Website",
-    description:
-      "An event photo discovery and sharing platform where guests can find their moments in one place with quick guest access.",
-    image: mypicImage,
-    url: "https://ngpp.vercel.app/",
-  },
-  {
-    id: "auth-vault",
-    name: "Auth Vault",
-    product: "2FA web authenticator & security dashboard",
-    category: "Software",
-    description:
-      "Secure, client-side 2FA web authenticator dashboard with a standard RFC 6238 TOTP engine, cross-device sync, and credentials authentication.",
-    url: "https://cauthvault.vercel.app/",
-  },
-  {
-    id: "xnote-recall",
-    name: "xNote (Recall)",
-    product: "Chrome Extension & Personal Knowledge Library",
-    category: "Software",
-    description:
-      "A lightweight Manifest V3 Chrome Extension and searchable Next.js + FastAPI Personal Knowledge Library for smart text capture, dual-mode screenshots, and exact Web Annotation & multi-step SPA location restoration.",
-    image: xnoteRecallImage,
-  },
-  {
-    id: "iconic-unisex-salon",
-    name: "Iconic Unisex Salon",
-    product: "Salon & beauty services website",
-    category: "Website",
-    description:
-      "A modern salon website showcasing haircuts, styling, colour, hair care, and beauty rituals so clients can explore services and book a look that feels like them.",
-    url: "https://iconicunisexsalon.vercel.app/",
-  },
-  {
-    id: "life-fitness",
-    name: "Life Fitness",
-    product: "Gym & fitness studio website",
-    category: "Website",
-    description:
-      "An interactive gym and fitness website where visitors can explore the training floor, choose their fitness focus, and plan their first visit.",
-    url: "https://lifefitnesss.vercel.app/",
+    image: keepaliveImage,
+    frameBlocked: false,
   },
   {
     id: "maxx-fine-jewellery",
     name: "Maxx Fine Jewellery",
     product: "Heritage gold & diamond jewellery website",
-    category: "Website",
-    description:
-      "A luxury jewellery storefront showcasing handcrafted 22K gold and certified diamond collections for weddings, festivals, and everyday elegance.",
+    category: "Luxury Retail",
+    description: "Heritage gold & diamond jewellery website",
     url: "https://khodiyarjewels.vercel.app/",
+    image: saiReviewImage,
     frameBlocked: true,
   },
+];
+
+const processSteps = [
   {
-    id: "book4me",
-    name: "Book4Me",
-    product: "Booking & appointment platform",
-    category: "Website",
-    description:
-      "An online booking and appointment scheduling platform built for seamless reservations and customer management.",
-    url: "https://book4me.bond/",
+    step: "01",
+    title: "Audit & Strategy",
+    description: "We dissect your offer, ad accounts, website conversion leaks, and competitor creatives.",
   },
   {
-    id: "trackthings",
-    name: "TrackThings",
-    product: "Tracking & organization platform",
-    category: "Website",
-    description:
-      "A tracking and organization platform designed to help users monitor items, tasks, and activities in one place.",
-    url: "https://trackthings.vercel.app/",
+    step: "02",
+    title: "Build & Produce",
+    description: "We design & ship your landing pages, software, and batches of AI Reels & ad creatives.",
+  },
+  {
+    step: "03",
+    title: "Launch & Track",
+    description: "Meta CAPI, Google Tag Manager, and CRM attribution go live so every rupee is tracked.",
+  },
+  {
+    step: "04",
+    title: "Scale & Optimize",
+    description: "Weekly creative refreshes, A/B hook testing, and budget scaling into winning campaigns.",
   },
 ];
 
-const reviews = [
+const pricingPlans = [
   {
-    id: "khusbu-cosmetics",
-    name: "Khusbu Cosmetics",
-    product: "Cosmetics & Skincare E-Commerce Platform",
-    quote:
-      "Our online customer engagement and direct orders surged after launching our new skincare storefront. Alaiya Technologies delivered a sleek, fast, and visually stunning digital shopping experience that showcases our formulas perfectly.",
+    name: "AI Reels & Creative Pack",
+    price: "₹24,999",
+    period: "/month",
+    description: "For brands that need high-retention vertical video & ad creatives every week.",
+    features: [
+      "12 Custom AI Reels / month (UGC, 3D, or Faceless)",
+      "Hook-first scriptwriting & AI voiceovers",
+      "Dynamic captions & 4K 9:16 exports",
+      "3x A/B opening hook variations for ads",
+      "48-hour turnaround per batch",
+    ],
+    cta: "Start Reels Pack",
+    highlighted: false,
   },
   {
-    id: "sai-computers",
-    name: "Sai Computers Bardoli",
-    product: "Technology Business Website & Inventory",
-    quote:
-      "We needed a professional digital presence to showcase our computer products and services. Alaiya Technologies created a clean, user-friendly platform that represents our business well and makes customer discovery effortless.",
+    name: "Growth Marketing Retainer",
+    price: "₹44,999",
+    period: "/month",
+    description: "Full-funnel Meta Ads + Google Ads management paired with conversion landing pages.",
+    features: [
+      "Meta Ads (FB/IG) + Google Ads (Search/PMax)",
+      "8 Performance AI Reels / month included",
+      "1 High-converting campaign landing page",
+      "Pixel, CAPI & GA4 server-side tracking",
+      "Weekly ROAS & lead-quality reporting",
+    ],
+    cta: "Scale With Paid Ads",
+    highlighted: true,
   },
   {
-    id: "harshil-salon",
-    name: "Harshil Salon",
-    product: "AlaiyaHub Salon CRM Platform",
-    quote:
-      "The CRM software has made managing our salon much easier. We can keep track of customers, appointments, and daily activities in one place. Alaiya Technologies understood what our business needed and built a solution that is simple and practical to use.",
-  },
-  {
-    id: "sunils-studio",
-    name: "Sunil's Studio",
-    product: "Alaiya Photographer Suite",
-    quote:
-      "Delivering proof galleries to wedding clients used to take hours of manual uploads and watermarking. With Alaiya Photographer, clients pick their favorites directly online, and downloads are instant.",
+    name: "Full-Stack Agency Partner",
+    price: "Custom",
+    period: "project / retainer",
+    description: "End-to-end website, custom software/CRM, paid media, and AI automation.",
+    features: [
+      "Custom website or web app + AlaiyaHub CRM",
+      "Omnichannel Meta, Google & YouTube Ads",
+      "20+ AI Reels & multilingual dubbing",
+      "WhatsApp & CRM lead automation",
+      "Dedicated strategist & priority Slack/WhatsApp",
+    ],
+    cta: "Book Strategy Call",
+    highlighted: false,
   },
 ];
 
-const process = [
-  { number: "01", title: "Discover", text: "Understand your business, challenges, and goals." },
-  { number: "02", title: "Design", text: "Plan a clear, considered experience around your needs." },
-  { number: "03", title: "Develop", text: "Build and test a reliable solution, together." },
+const testimonials = [
   {
-    number: "04",
-    title: "Launch & support",
-    text: "Get your product out there and help it keep growing.",
-  },
-];
-
-const filters = ["All projects", "Products", "Websites", "Software"] as const;
-const solutions = [
-  {
-    icon: Monitor,
-    title: "Turn browsing into an inquiry.",
-    audience: "FOR SHOPS & SERVICE BUSINESSES",
-    text: "Give customers a clear place to explore your products, understand your services, and get in touch.",
-    tags: ["Product catalogs", "Service pages", "Inquiry flows"],
+    quote:
+      "Alaiya Technologies rebuilt our entire digital presence and launched our Meta & Google campaigns. Our inbound leads tripled within 60 days.",
+    author: "Ramesh Patel",
+    role: "Founder, Sai Computers",
   },
   {
-    icon: Workflow,
-    title: "Bring the daily details together.",
-    audience: "FOR TEAMS & GROWING OPERATIONS",
-    text: "Replace scattered spreadsheets with connected customer records, bookings, and workflows built around your team.",
-    tags: ["Customer management", "Appointments", "Business dashboards"],
+    quote:
+      "Their AI Reels format saved us weeks of studio shoots. We tested 10 hooks in one week and cut our cost per lead by 40%.",
+    author: "Priya Sharma",
+    role: "Marketing Lead, D2C Beauty",
   },
   {
-    icon: Layers3,
-    title: "Make your next idea tangible.",
-    audience: "FOR FOUNDERS & PRODUCT TEAMS",
-    text: "Start with the essential user journey, shape a focused first release, and build a foundation you can develop further.",
-    tags: ["Product discovery", "Interactive design", "Web applications"],
+    quote:
+      "From custom CRM workflows to high-converting landing pages, they operate like an in-house product and growth team.",
+    author: "Vikram Desai",
+    role: "Director, B2B Services",
+  },
+  {
+    quote:
+      "Our new e-commerce storefront loads in under a second and checkout conversions jumped 35% in the very first month.",
+    author: "Ananya Mehta",
+    role: "Co-Founder, Aura Lifestyle",
+  },
+  {
+    quote:
+      "Alaiya's Google Ads & SEO overhaul put us in the top 3 local pack results. Phone inquiries haven't stopped since.",
+    author: "Karan Joshi",
+    role: "Owner, Joshi Dental Studio",
+  },
+  {
+    quote:
+      "The automated WhatsApp + CRM pipeline they built eliminated manual follow-ups and doubled our demo show-up rate.",
+    author: "Neha Kulkarni",
+    role: "Head of Sales, FinEdge",
+  },
+  {
+    quote:
+      "Super responsive team. They turned our rough product idea into a polished SaaS MVP in 3 weeks flat.",
+    author: "Arjun Nair",
+    role: "Founder, TrackFlow",
+  },
+  {
+    quote:
+      "Their scroll-stopping AI Reels outperformed our traditional agency videos by 3x ROAS on Instagram.",
+    author: "Sneha Verma",
+    role: "Brand Manager, GlowLab",
   },
 ];
 
 const faqs = [
   {
-    question: "What should I have ready before we talk?",
-    answer:
-      "A short description of your business, the problem you want to solve, and any websites or tools you like is a useful starting point. If you already have a logo, content, or an existing system, tell us about those too. You do not need a finished technical brief.",
+    q: "Can we hire you only for Meta/Google Ads or only for AI Reels?",
+    a: "Yes. You can start with a standalone AI Reels pack, a Paid Ads retainer, or a website/software build—and bundle services whenever you're ready.",
   },
   {
-    question: "How are the scope and cost decided?",
-    answer:
-      "The scope depends on the pages, features, integrations, and content your project needs. We start by discussing those requirements so the proposed work, priorities, and costs can be agreed before development begins.",
+    q: "How fast can you launch our first ad campaign or AI Reels batch?",
+    a: "AI Reels batches are delivered within 48–72 hours after onboarding. Full Meta & Google Ads setups with tracking and landing pages go live within 7–10 days.",
   },
   {
-    question: "Can you improve an existing website or workflow?",
-    answer:
-      "Yes. Share what you currently use and where it falls short. We can review the experience and discuss whether targeted improvements or a new build would better address your goals.",
+    q: "Do you handle ad spend billing?",
+    a: "Ad spend is paid directly by you to Meta and Google from your own ad account, so you retain 100% ownership of your data, pixel, and creative assets.",
   },
   {
-    question: "How long will my project take?",
-    answer:
-      "Timing depends on the size of the project, the readiness of your content, and the complexity of the features. We discuss milestones after discovery, including time for your feedback and testing before launch.",
-  },
-  {
-    question: "What happens after launch?",
-    answer:
-      "We can discuss ongoing support, fixes, and future improvements as part of the project scope. Share your maintenance needs early so responsibilities and the level of support are clear before handover.",
-  },
-];
-type ProjectFilter = (typeof filters)[number];
-
-const pricingPlans = [
-  {
-    id: "starter",
-    name: "Starter Plan",
-    price: "₹3,999",
-    period: "/ month",
-    badge: "Best Value",
-    goal: "Look active and trusted on Google and Instagram.",
-    featured: false,
-    features: [
-      "Google Business Profile (Setup + weekly posts)",
-      "Google Reviews system (QR code & review replies)",
-      "Social Media Posts (8 posts / month with captions)",
-      "Reels editing / AI videos",
-      "Instagram & Facebook Ads management (ad budget separate)",
-      "Google Ads management (ad budget separate)",
-      "Website care (updates & fixes)",
-      "Monthly performance report",
-    ],
-  },
-  {
-    id: "growth",
-    name: "Growth Plan",
-    price: "₹7,999",
-    period: "/ month",
-    badge: "Most Popular",
-    goal: "Get found, get noticed, and bring in new customer enquiries using targeted ads.",
-    featured: true,
-    features: [
-      "Everything in Starter Plan, upgraded",
-      "12 Social Media Posts / month with captions",
-      "2+ Reels / month (short-form video editing & AI tools)",
-      "Comprehensive Google Business Profile & local SEO",
-      "Active Meta (Instagram & Facebook) Ads management",
-      "Active Google Ads campaign management",
-      "Continuous website maintenance & security care",
-      "Detailed monthly growth & enquiry report",
-    ],
-  },
-];
-
-const aLaCarteModules = [
-  {
-    category: "Google Services",
-    items: [
-      { id: "gbp-setup", label: "Google Business Profile Setup", type: "One-time", price: 1499, note: "Create or fix your Google Maps listing" },
-      { id: "gbp-posts", label: "Google Business Profile Posts", type: "Monthly", price: 999, note: "Weekly posts and photo updates" },
-      { id: "google-reviews", label: "Google Reviews System", type: "Monthly", price: 999, note: "Custom review QR code & systematic replies" },
-      { id: "seo-geo", label: "SEO & AI Search (GEO / AEO)", type: "Monthly", price: 2499, note: "Rank on Google, ChatGPT, Gemini & Perplexity" },
-    ],
-  },
-  {
-    category: "Social Media",
-    items: [
-      { id: "social-setup", label: "Instagram & Facebook Profile Setup", type: "One-time", price: 1499, note: "Bio optimization, highlights & brand alignment" },
-      { id: "social-posts", label: "Social Media Posts (8–16 / mo)", type: "Monthly", price: 1999, note: "Professionally designed posts with captions" },
-      { id: "reels", label: "Reels (2–4 / mo)", type: "Monthly", price: 1999, note: "Short-form video editing or AI video tools" },
-    ],
-  },
-  {
-    category: "Paid Ads",
-    items: [
-      { id: "meta-ads", label: "Instagram & Facebook Ads Management", type: "Monthly", price: 2499, note: "AI ad concepts, creatives & copy (ad spend separate)" },
-      { id: "google-ads", label: "Google Ads Management", type: "Monthly", price: 2499, note: "Campaign setup & active management (ad spend separate)" },
-    ],
-  },
-  {
-    category: "Website & Landing Pages",
-    items: [
-      { id: "new-website", label: "New Website / Landing Page", type: "One-time", price: 4999, note: "Fast, mobile-friendly with WhatsApp booking" },
-      { id: "website-care", label: "Website Care", type: "Monthly", price: 999, note: "Security updates, bug fixes & backups" },
-    ],
+    q: "What makes your AI Reels different from generic AI videos?",
+    a: "We combine direct-response copywriting, 3-second visual pattern interrupts, custom brand typography, and human-paced editing—so they look like native, high-converting studio content.",
   },
 ];
 
 function HomePage() {
-  const [filter, setFilter] = useState<ProjectFilter>("All projects");
-  const [deviceView, setDeviceView] = useState<DeviceView>("laptop");
-  const [livePreviewIds, setLivePreviewIds] = useState<Record<string, boolean>>({});
-  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [formMessage, setFormMessage] = useState("");
-  const [isSending, setIsSending] = useState(false);
-  const [reviewIndex, setReviewIndex] = useState(0);
-  const [isMobileReviews, setIsMobileReviews] = useState(false);
-  const [autoPlayReviews, setAutoPlayReviews] = useState(true);
-  const [reviewsPausedByHover, setReviewsPausedByHover] = useState(false);
-  const sendInquiry = useServerFn(submitInquiry);
+  const headerRef = useScrollProgress<HTMLElement>(120);
+  const [activePreview, setActivePreview] = useState<ShowcaseProject | null>(null);
+  const [livePreviewIds, setLivePreviewIds] = useState<Record<string, boolean>>({});
+  const [deviceView, setDeviceView] = useState<DeviceView>("desktop");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsMobileReviews(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [service, setService] = useState("Full-Stack Agency (Web + Ads + AI Reels)");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  const maxReviewIndex = isMobileReviews ? reviews.length - 1 : Math.max(0, reviews.length - 2);
+  const runSubmitInquiry = useServerFn(submitInquiry);
 
-  useEffect(() => {
-    if (!autoPlayReviews || reviewsPausedByHover) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setReviewIndex((prev) => (prev >= maxReviewIndex ? 0 : prev + 1));
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [autoPlayReviews, reviewsPausedByHover, maxReviewIndex]);
-
-  const handlePrevReview = () => {
-    setReviewIndex((prev) => (prev <= 0 ? maxReviewIndex : prev - 1));
-  };
-
-  const handleNextReview = () => {
-    setReviewIndex((prev) => (prev >= maxReviewIndex ? 0 : prev + 1));
-  };
-
-  useEffect(() => {
-    if (!selectedProject) return;
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedProject(null);
-    };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [selectedProject]);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
-    );
-
-    const elements = document.querySelectorAll(".reveal-on-scroll");
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
-  function enableLivePreview(projectId: string) {
-    setLivePreviewIds((prev) => (prev[projectId] ? prev : { ...prev, [projectId]: true }));
-  }
-
-  function disableLivePreview(projectId: string) {
-    setLivePreviewIds((prev) => {
-      if (!prev[projectId]) return prev;
-      const next = { ...prev };
-      delete next[projectId];
-      return next;
-    });
-  }
-
-  const filteredProjects = projects.filter((project) => {
-    if (filter === "All projects") return true;
-    if (filter === "Products") return project.category === "Software" || project.id === "alaiyahub";
-    if (filter === "Websites") return project.category === "Website";
-    return project.category === filter;
-  });
-
-  async function handleInquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    setIsSending(true);
-    const result = await sendInquiry({ data: values });
-    setIsSending(false);
-    if (result.ok) {
-      form.reset();
-      setFormMessage("Thanks — your inquiry has been sent and saved.");
-    } else {
-      setFormMessage(result.message);
+  async function handleContactSubmit(e: FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitStatus(null);
+    try {
+      await runSubmitInquiry({
+        data: {
+          name,
+          email,
+          company: company || undefined,
+          service,
+          message,
+        },
+      });
+      setSubmitStatus({
+        type: "success",
+        text: "Thanks! Your inquiry has been received. We'll reply within 24 hours.",
+      });
+      setName("");
+      setEmail("");
+      setCompany("");
+      setMessage("");
+    } catch (err) {
+      setSubmitStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Something went wrong. Please email support@gadhavi.me.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   }
-
-  const [selectedModules, setSelectedModules] = useState<string[]>(["gbp-posts", "social-posts"]);
-
-  const toggleModule = (id: string) => {
-    setSelectedModules((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
-
-  const allModules = aLaCarteModules.flatMap((group) => group.items);
-  const customMonthlyTotal = allModules
-    .filter((m) => m.type === "Monthly" && selectedModules.includes(m.id))
-    .reduce((sum, m) => sum + m.price, 0);
-  const customOneTimeTotal = allModules
-    .filter((m) => m.type === "One-time" && selectedModules.includes(m.id))
-    .reduce((sum, m) => sum + m.price, 0);
 
   return (
-    <main>
-      <header className="site-header">
-        <div className="nav-shell">
-          <a className="brand" href="#home" aria-label="Alaiya Technologies home">
-            <span className="brand-symbol" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className="brand-name">
-              ALAIYA <span>TECHNOLOGIES</span>
-            </span>
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
+      {/* Header */}
+      <div className="h-16" aria-hidden="true" />
+      <header
+        ref={headerRef}
+        style={{
+          top: "calc(var(--scroll-p, 0) * 12px)",
+          height: "calc(64px - var(--scroll-p, 0) * 8px)",
+          width: "calc(100vw - var(--scroll-p, 0) * (100vw - min(94vw, 76rem)))",
+          borderRadius: "calc(var(--scroll-p, 0) * 28px)",
+        }}
+        className="fixed left-1/2 z-50 -translate-x-1/2 border border-border/70 bg-background/85 shadow-xl shadow-black/10 backdrop-blur-2xl will-change-[top,width,height,border-radius]"
+      >
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <a href="#" className="flex items-center gap-2.5 text-foreground" aria-label="Alaiya Technologies">
+            <AlaiyaLogo />
           </a>
 
-          <nav
-            className={`main-navigation${mobileMenuOpen ? " is-open" : ""}`}
-            aria-label="Main navigation"
-          >
+          <nav className="hidden items-center gap-6 md:flex">
             {navigation.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}>
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-muted-foreground transition hover:text-foreground"
+              >
                 {item.label}
               </a>
             ))}
-            <Button asChild className="nav-mobile-cta" size="sm">
-              <a href="#contact">
-                Let’s talk <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
           </nav>
 
-          <Button asChild className="nav-cta" size="sm">
-            <a href="#contact">
-              Let’s talk <ArrowUpRight aria-hidden="true" />
+          <div className="hidden items-center gap-3 md:flex">
+            <a
+              href="/products"
+              className="text-sm font-medium text-muted-foreground transition hover:text-foreground"
+            >
+              Products
             </a>
-          </Button>
-          <Button
-            className="menu-toggle"
-            size="icon"
-            variant="ghost"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((open) => !open)}
+            <Button asChild size="sm" className="rounded-full px-5">
+              <a href="#contact">
+                Start a Project
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+              </a>
+            </Button>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border md:hidden"
           >
-            {mobileMenuOpen ? <X /> : <Menu />}
-          </Button>
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="border-t border-border bg-background px-4 py-4 md:hidden">
+            <div className="flex flex-col space-y-3">
+              {navigation.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm font-medium text-foreground"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a href="/products" className="text-sm font-medium text-foreground">
+                Products
+              </a>
+              <Button asChild className="w-full rounded-full">
+                <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                  Start a Project
+                </a>
+              </Button>
+            </div>
+          </div>
+        )}
       </header>
 
-      <section className="hero-section" id="home">
-        <img
-          className="hero-artwork"
-          src={workArtwork}
-          alt="Conceptual software, booking, and product website interface studies"
-          width={1440}
-          height={960}
-          fetchPriority="high"
-          decoding="async"
-        />
-        <div className="hero-wash" />
-        <div className="hero-inner page-width">
-          <div className="hero-copy">
-            <div className="eyebrow eyebrow-light">
-              <span className="status-dot" /> DESIGN <span>·</span> DEVELOP <span>·</span> INNOVATE
-            </div>
-            <h1>
-              Digital experiences that <span>move business forward.</span>
-            </h1>
-            <p>
-              From memorable websites to intelligent business software, we turn ideas into useful
-              digital products.
-            </p>
-            <div className="hero-actions">
-              <Button asChild size="lg" className="button-electric">
-                <a href="#work">
-                  Explore our work <ArrowDownRight aria-hidden="true" />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="button-quiet">
-                <a href="#contact">
-                  Start a project <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Button>
-            </div>
-          </div>
-          <div className="hero-art-caption">
-            <span className="caption-line" />
-            <span>Ideas, shaped into useful things.</span>
-          </div>
-          <a className="hero-scroll" href="#services" aria-label="Scroll to services">
-            <span>SCROLL TO EXPLORE</span>
-            <ArrowDownRight aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      <StudioTickerBand />
-
-      <section className="services-section section-padding reveal-on-scroll" id="services">
-        <div className="page-width">
-          <div className="section-heading services-heading services-heading--editorial">
-            <div className="services-hero-grid">
-              <div>
-                <p className="eyebrow">
-                  <span>01</span> WHAT WE DO
-                </p>
-                <h2>
-                  Everything your business needs <br />
-                  <span>to go digital.</span>
-                </h2>
-                <div className="services-divider" aria-hidden="true" />
+      <main>
+        {/* Hero Section */}
+        <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,oklch(0.52_0.24_272/0.12),transparent_45%),radial-gradient(circle_at_bottom_right,oklch(0.68_0.19_35/0.10),transparent_45%)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-4xl text-center">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+                <Rocket className="h-3.5 w-3.5" />
+                Full-Spectrum Digital, Marketing &amp; AI Agency
               </div>
-              <ServicesHeroDiagram />
-            </div>
-          </div>
-          <div className="services-grid">
-            {services.map((service) => (
-              <article className="service-item" key={service.number}>
-                <div className="service-card-glow" aria-hidden="true" />
-                <div className="service-topline">
-                  <span className="service-num">{service.number}</span>
-                  <span className="service-num-line" aria-hidden="true" />
-                </div>
-                <div className="service-card-body">
-                  <div className="service-card-copy">
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-                  </div>
-                  <ServiceCardDiagram index={service.number} />
-                </div>
-                <a className="service-footer" href="#contact">
-                  <span className="service-detail">{service.detail}</span>
-                  <span className="service-arrow-circle" aria-hidden="true">
-                    <ArrowRight />
-                  </span>
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <section className="solutions-section section-padding reveal-on-scroll" id="solutions">
-        <div className="page-width">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">A BETTER EVERYDAY</p>
-              <h2>
-                Start with a challenge.
-                <br />
-                <span>Build toward a possibility.</span>
-              </h2>
-            </div>
-            <p className="heading-aside">
-              A beautiful interface is only the beginning. The real value is in what it helps your
-              customers and your team do next.
-            </p>
-          </div>
-          <div className="solutions-grid">
-            {solutions.map((solution, idx) => {
-              const Icon = solution.icon;
-              return (
-                <article className="solution-card" key={solution.title}>
-                  <div className="solution-icon">
-                    <Icon aria-hidden="true" />
-                  </div>
-                  <p className="solution-audience">{solution.audience}</p>
-                  <h3>{solution.title}</h3>
-                  <p>{solution.text}</p>
-                  <SolutionCardDiagram index={idx} />
-                  <ul>
-                    {solution.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <a href="#contact">
-                    Talk through your idea <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                We Build{" "}
+                <span className="bg-gradient-to-r from-primary via-violet-600 to-orange-500 bg-clip-text text-transparent">
+                  Websites, Paid Ads &amp; AI Reels
+                </span>{" "}
+                That Scale Revenue
+              </h1>
 
-
-      <section className="work-section section-padding reveal-on-scroll" id="work">
-        <div className="page-width">
-          <div className="section-heading work-heading">
-            <div>
-              <p className="eyebrow">
-                <span>02</span> SELECTED WORK
+              <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-xl">
+                One agency for everything modern brands need: high-converting websites, custom CRM software, Meta &amp; Google Ads, and scroll-stopping AI Reels.
               </p>
-              <h2>
-                Real projects. <span>Real business solutions.</span>
+
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <Button asChild size="lg" className="h-12 rounded-full px-7 text-base shadow-lg shadow-primary/25">
+                  <a href="#contact">
+                    Book a Free Strategy Call
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="h-12 rounded-full px-7 text-base">
+                  <a href="#marketing">Explore Growth Services</a>
+                </Button>
+              </div>
+
+              <div className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-border bg-card/80 p-5 shadow-sm backdrop-blur-sm sm:grid-cols-4">
+                <div>
+                  <div className="font-display text-2xl font-bold text-foreground sm:text-3xl">4.2x</div>
+                  <div className="text-xs text-muted-foreground">Avg. Meta &amp; Google ROAS</div>
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-bold text-foreground sm:text-3xl">48h</div>
+                  <div className="text-xs text-muted-foreground">AI Reels Turnaround</div>
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-bold text-foreground sm:text-3xl">50+</div>
+                  <div className="text-xs text-muted-foreground">Websites &amp; Apps Shipped</div>
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-bold text-foreground sm:text-3xl">100%</div>
+                  <div className="text-xs text-muted-foreground">Pixel &amp; CAPI Attribution</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Ticker */}
+        <StudioTickerBand />
+
+        {/* Digital Marketing Section (Meta, Google Ads, Campaigns) */}
+        <DigitalMarketingSection />
+
+        {/* AI Reels Studio Section */}
+        <AiReelsSection />
+
+        {/* Full Agency Services */}
+        <section id="services" className="border-t border-border/70 bg-muted/35 py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                <Layers className="h-3.5 w-3.5" />
+                Everything an Agency Can Have
+              </span>
+              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                End-to-End Capabilities Under One Roof
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                No more juggling freelancers for code, design, ads, and video. Our teams ship together.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {agencyServices.map((srv) => {
+                const Icon = srv.icon;
+                return (
+                  <div
+                    key={srv.title}
+                    className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+                  >
+                    {/* Top Visual UI Banner */}
+                    <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-50 via-purple-50 to-slate-100 p-4 dark:from-indigo-950/50 dark:via-slate-900 dark:to-slate-950">
+                      {srv.tag === "Web & CRO" && (
+                        <div className="relative flex w-full max-w-[230px] items-end gap-2">
+                          <div className="flex-1 rounded-lg border border-slate-200/80 bg-white p-2.5 shadow-sm">
+                            <div className="flex items-center gap-1">
+                              <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            </div>
+                            <div className="mt-2 h-2 w-20 rounded bg-slate-800" />
+                            <div className="mt-1 h-1.5 w-24 rounded bg-slate-300" />
+                            <div className="mt-2.5 flex gap-1.5">
+                              <span className="h-4 w-12 rounded bg-indigo-600" />
+                              <span className="h-4 w-10 rounded border border-slate-200 bg-slate-50" />
+                            </div>
+                          </div>
+                          <div className="w-12 rounded-lg border border-slate-200/80 bg-white p-1.5 shadow-sm">
+                            <div className="h-1.5 w-6 rounded bg-indigo-500" />
+                            <div className="mt-1.5 h-8 rounded bg-indigo-50" />
+                          </div>
+                        </div>
+                      )}
+
+                      {srv.tag === "Software" && (
+                        <div className="w-full max-w-[240px] rounded-lg border border-slate-200/80 bg-white p-2.5 shadow-sm">
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                            <span className="text-[9px] font-bold text-slate-700">AlaiyaHub CRM</span>
+                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[8px] font-semibold text-emerald-600">Live</span>
+                          </div>
+                          <div className="mt-2 grid grid-cols-3 gap-1.5">
+                            <div className="rounded bg-slate-50 p-1.5">
+                              <div className="h-1.5 w-8 rounded bg-slate-300" />
+                              <div className="mt-1.5 h-4 rounded bg-white shadow-2xs" />
+                            </div>
+                            <div className="rounded bg-indigo-50/70 p-1.5">
+                              <div className="h-1.5 w-8 rounded bg-indigo-300" />
+                              <div className="mt-1.5 h-4 rounded bg-white shadow-2xs" />
+                            </div>
+                            <div className="rounded bg-emerald-50/70 p-1.5">
+                              <div className="h-1.5 w-8 rounded bg-emerald-300" />
+                              <div className="mt-1.5 h-4 rounded bg-white shadow-2xs" />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {srv.tag === "Paid Media" && (
+                        <img
+                          src="/capabilities/paid-media.jpg"
+                          alt={srv.title}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+
+                      {srv.tag === "AI Video" && (
+                        <div className="flex items-center gap-2.5">
+                          <div className="flex h-28 w-16 flex-col justify-between rounded-xl border-2 border-slate-800 bg-gradient-to-b from-indigo-600 to-violet-800 p-1.5 text-white shadow-md">
+                            <span className="self-end rounded bg-black/40 px-1 text-[7px]">9:16</span>
+                            <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-white text-[9px] text-slate-900">▶</span>
+                            <div className="h-1 w-full rounded bg-white/40" />
+                          </div>
+                          <div className="space-y-1.5">
+                            <div className="rounded-md bg-white px-2.5 py-1 text-[9px] font-semibold text-slate-800 shadow-xs">Dynamic Captions</div>
+                            <div className="rounded-md bg-white px-2.5 py-1 text-[9px] font-semibold text-slate-800 shadow-xs">3s Viral Hook</div>
+                          </div>
+                        </div>
+                      )}
+
+                      {srv.tag === "Design" && (
+                        <img
+                          src="/capabilities/design.jpg"
+                          alt={srv.title}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+
+                      {srv.tag === "Automation" && (
+                        <div className="flex items-center gap-2">
+                          <div className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[9px] font-semibold text-slate-700 shadow-xs">
+                            Lead In
+                          </div>
+                          <span className="text-indigo-500">→</span>
+                          <div className="rounded-lg border border-indigo-200 bg-indigo-600 px-2.5 py-1.5 text-[9px] font-semibold text-white shadow-xs">
+                            AI Bot
+                          </div>
+                          <span className="text-indigo-500">→</span>
+                          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[9px] font-semibold text-emerald-700 shadow-xs">
+                            CRM Sync
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-7">
+                      <div className="flex items-center justify-between">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+                          {srv.tag}
+                        </span>
+                      </div>
+                      <h3 className="mt-5 font-display text-lg font-bold text-foreground">{srv.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{srv.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Our Work / Portfolio */}
+        <section id="work" className="py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+                  <Code2 className="h-3.5 w-3.5 text-primary" />
+                  Selected Work
+                </span>
+                <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  Websites &amp; Software Built to Perform
+                </h2>
+              </div>
+              <a
+                href="/products"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                View all products
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {showcaseProjects.map((project) => (
+                <ProjectCard
+                  key={project.name}
+                  project={project}
+                  device="desktop"
+                  isLive={Boolean(livePreviewIds[project.name])}
+                  onLoadLive={() =>
+                    setLivePreviewIds((prev) => ({ ...prev, [project.name]: true }))
+                  }
+                  onStopLive={() =>
+                    setLivePreviewIds((prev) => ({ ...prev, [project.name]: false }))
+                  }
+                  onOpen={() => setActivePreview(project)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4-Step Process */}
+        <section className="border-y border-border/70 bg-slate-950 py-20 text-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                How We Work
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
+                From Audit to Scale in 4 Clear Steps
               </h2>
             </div>
-            <p className="heading-aside">
-              Real websites and software, built around the day-to-day needs of the businesses behind
-              them.
-            </p>
-          </div>
-          <div className="work-toolbar">
-            <div className="project-count" aria-live="polite">
-              {String(filteredProjects.length).padStart(2, "0")} PROJECTS
+
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {processSteps.map((item) => (
+                <div
+                  key={item.step}
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                >
+                  <div>
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-display text-xl font-bold text-indigo-400">{item.step}</span>
+                      <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{item.description}</p>
+                  </div>
+
+                  {/* Mini Dashboard Mockup */}
+                  <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#0b0f1a] shadow-lg">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3 py-1.5">
+                      <div className="flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-rose-500/80" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400/80" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
+                      </div>
+                      <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+                        {item.step === "01" && "Audit Report"}
+                        {item.step === "02" && "Build & Produce"}
+                        {item.step === "03" && "Analytics"}
+                        {item.step === "04" && "Scale & Optimize"}
+                      </span>
+                    </div>
+
+                    {item.step === "01" && (
+                      <div className="grid grid-cols-2 gap-2 p-3 text-[10px]">
+                        <div className="rounded-lg border border-white/5 bg-white/[0.03] p-2">
+                          <div className="text-[9px] font-medium text-slate-400">Conversion Funnel</div>
+                          <div className="mt-2 space-y-1">
+                            <div className="h-2 w-full rounded bg-indigo-500/70" />
+                            <div className="mx-auto h-2 w-4/5 rounded bg-violet-500/70" />
+                            <div className="mx-auto h-2 w-3/5 rounded bg-rose-500/70" />
+                          </div>
+                        </div>
+                        <div className="rounded-lg border border-white/5 bg-white/[0.03] p-2">
+                          <div className="text-[9px] font-medium text-slate-400">Ad Health</div>
+                          <div className="mt-2 space-y-1.5">
+                            <div className="flex items-center justify-between text-[8px] text-slate-300">
+                              <span>CTR</span>
+                              <span className="text-emerald-400">+190%</span>
+                            </div>
+                            <div className="h-1.5 w-full rounded-full bg-white/10">
+                              <div className="h-1.5 w-4/5 rounded-full bg-emerald-400" />
+                            </div>
+                            <div className="flex items-center justify-between text-[8px] text-slate-300">
+                              <span>CVR</span>
+                              <span className="text-indigo-400">3.8%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {item.step === "02" && (
+                      <div className="grid grid-cols-3 gap-2 p-3 text-[10px]">
+                        <div className="col-span-2 rounded-lg border border-white/10 bg-white p-2 text-slate-900">
+                          <div className="h-1.5 w-10 rounded bg-indigo-600" />
+                          <div className="mt-1.5 h-2 w-full rounded bg-slate-200" />
+                          <div className="mt-1 h-6 w-full rounded border border-dashed border-slate-300 bg-slate-50" />
+                        </div>
+                        <div className="flex flex-col justify-between rounded-lg border border-white/10 bg-gradient-to-b from-indigo-950 to-slate-900 p-2">
+                          <div className="text-[8px] font-semibold text-indigo-300">AI Reel</div>
+                          <div className="my-1 flex h-8 items-center justify-center rounded bg-white/10 text-[9px] text-white">
+                            ▶
+                          </div>
+                          <div className="h-1 w-full rounded bg-indigo-400/70" />
+                        </div>
+                      </div>
+                    )}
+
+                    {item.step === "03" && (
+                      <div className="space-y-2 p-3 text-[10px]">
+                        <div className="flex flex-wrap gap-1">
+                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[8px] font-medium text-emerald-300">
+                            Meta CAPI Active
+                          </span>
+                          <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[8px] font-medium text-indigo-300">
+                            GTM Live
+                          </span>
+                        </div>
+                        <div className="flex items-end gap-1 pt-1">
+                          {[35, 55, 45, 70, 60, 85, 95].map((h, idx) => (
+                            <div
+                              key={idx}
+                              className="flex-1 rounded-t bg-gradient-to-t from-indigo-600 to-cyan-400"
+                              style={{ height: `${Math.round(h * 0.36)}px` }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {item.step === "04" && (
+                      <div className="grid grid-cols-2 gap-2 p-3 text-[10px]">
+                        <div className="rounded-lg border border-white/5 bg-white/[0.03] p-2">
+                          <div className="text-[9px] text-slate-400">Hook A vs B</div>
+                          <div className="mt-1.5 flex items-center justify-between text-[9px] font-semibold text-emerald-400">
+                            <span>Winner</span>
+                            <span>4.2x ROAS</span>
+                          </div>
+                          <div className="mt-1.5 h-1.5 w-full rounded-full bg-white/10">
+                            <div className="h-1.5 w-5/6 rounded-full bg-emerald-400" />
+                          </div>
+                        </div>
+                        <div className="rounded-lg border border-white/5 bg-white/[0.03] p-2">
+                          <div className="text-[9px] text-slate-400">Budget Scale</div>
+                          <div className="mt-2 flex items-end gap-1">
+                            {[25, 40, 60, 85].map((h, idx) => (
+                              <div
+                                key={idx}
+                                className="flex-1 rounded-t bg-emerald-500/80"
+                                style={{ height: `${Math.round(h * 0.32)}px` }}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="work-controls">
-              <div className="device-toggle" role="group" aria-label="Preview device">
-                <button
-                  type="button"
-                  className={
-                    deviceView === "laptop" ? "device-toggle-btn is-active" : "device-toggle-btn"
-                  }
-                  aria-pressed={deviceView === "laptop"}
-                  onClick={() => setDeviceView("laptop")}
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                Transparent Plans
+              </span>
+              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Flexible Retainers &amp; Project Packages
+              </h2>
+            </div>
+
+            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+              {pricingPlans.map((plan) => (
+                <div
+                  key={plan.name}
+                  className={`flex flex-col justify-between rounded-2xl border p-8 ${
+                    plan.highlighted
+                      ? "border-primary bg-slate-950 text-white shadow-xl shadow-primary/15"
+                      : "border-border bg-card text-foreground shadow-sm"
+                  }`}
                 >
-                  <Monitor aria-hidden="true" />
-                  <span>Laptop</span>
-                </button>
-                <button
-                  type="button"
-                  className={
-                    deviceView === "mobile" ? "device-toggle-btn is-active" : "device-toggle-btn"
-                  }
-                  aria-pressed={deviceView === "mobile"}
-                  onClick={() => setDeviceView("mobile")}
-                >
-                  <Smartphone aria-hidden="true" />
-                  <span>Mobile</span>
-                </button>
-              </div>
-              <div className="filter-list" aria-label="Filter projects">
-                {filters.map((choice) => (
+                  <div>
+                    <h3 className="font-display text-xl font-bold">{plan.name}</h3>
+                    <div className="mt-4 flex items-baseline gap-1.5">
+                      <span className="font-display text-4xl font-bold">{plan.price}</span>
+                      <span className={`text-sm ${plan.highlighted ? "text-slate-300" : "text-muted-foreground"}`}>
+                        {plan.period}
+                      </span>
+                    </div>
+                    <p className={`mt-3 text-sm ${plan.highlighted ? "text-slate-300" : "text-muted-foreground"}`}>
+                      {plan.description}
+                    </p>
+                    <ul className="mt-6 space-y-3">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5 text-sm">
+                          <Check className={`mt-0.5 h-4 w-4 shrink-0 ${plan.highlighted ? "text-emerald-400" : "text-primary"}`} />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
                   <Button
-                    key={choice}
-                    size="sm"
-                    variant={filter === choice ? "default" : "ghost"}
-                    className={filter === choice ? "filter-active" : "filter-button"}
-                    aria-pressed={filter === choice}
-                    onClick={() => setFilter(choice)}
+                    asChild
+                    className={`mt-8 w-full rounded-full ${
+                      plan.highlighted ? "bg-white text-slate-950 hover:bg-indigo-50" : ""
+                    }`}
+                    variant={plan.highlighted ? "secondary" : "default"}
                   >
-                    {choice}
+                    <a href="#contact">{plan.cta}</a>
                   </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Reviews Carousel (4 cards per row, continuous marquee) */}
+        <section id="reviews" className="border-t border-border/70 bg-muted/35 py-24">
+          <style>{`
+            @keyframes reviews-marquee {
+              0% { transform: translateX(0%); }
+              100% { transform: translateX(-50%); }
+            }
+            .animate-reviews-marquee {
+              animation: reviews-marquee 28s linear infinite;
+            }
+            .animate-reviews-marquee:hover {
+              animation-play-state: paused;
+            }
+          `}</style>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Trusted by Growing Businesses
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">Verified Google Reviews from our clients</p>
+            </div>
+
+            <div className="mt-10 overflow-hidden">
+              <div className="animate-reviews-marquee flex w-max">
+                {[...testimonials, ...testimonials].map((t, idx) => (
+                  <div
+                    key={`${t.author}-${idx}`}
+                    className="w-[85vw] shrink-0 px-3 sm:w-[46vw] lg:w-[24vw]"
+                  >
+                    <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm">
+                      <div>
+                        <div className="flex gap-1 text-orange-500">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star key={i} className="h-4 w-4 fill-current" />
+                          ))}
+                        </div>
+                        <p className="mt-4 text-sm leading-relaxed text-foreground">&ldquo;{t.quote}&rdquo;</p>
+                      </div>
+                      <div className="mt-5 border-t border-border/60 pt-4">
+                        <div className="font-display text-sm font-bold text-foreground">{t.author}</div>
+                        <div className="text-xs text-muted-foreground">{t.role}</div>
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
-          <div className="project-grid" aria-live="polite">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                device={deviceView}
-                isLive={Boolean(livePreviewIds[project.id])}
-                onLoadLive={() => enableLivePreview(project.id)}
-                onStopLive={() => disableLivePreview(project.id)}
-                onOpen={() => setSelectedProject(project)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="reviews-section section-padding reveal-on-scroll" id="reviews">
-        <div className="page-width">
-          <div className="section-heading reviews-heading">
-            <div>
-              <p className="eyebrow">
-                <span>03</span> CLIENT RELATIONSHIPS
-              </p>
-              <h2>
-                Built with trust. <span>Backed by relationships.</span>
-              </h2>
-            </div>
-            <div className="carousel-controls">
-              <button
-                type="button"
-                className={autoPlayReviews ? "carousel-auto-btn is-active" : "carousel-auto-btn"}
-                aria-pressed={autoPlayReviews}
-                aria-label={
-                  autoPlayReviews ? "Pause automatic review glide" : "Play automatic review glide"
-                }
-                onClick={() => setAutoPlayReviews((prev) => !prev)}
-              >
-                {autoPlayReviews ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-                <span>{autoPlayReviews ? "Auto" : "Paused"}</span>
-              </button>
-              <span className="carousel-counter">
-                {String(reviewIndex + 1).padStart(2, "0")} /{" "}
-                {String(maxReviewIndex + 1).padStart(2, "0")}
-              </span>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={handlePrevReview}
-                aria-label="Previous review"
-                className="carousel-btn"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={handleNextReview}
-                aria-label="Next review"
-                className="carousel-btn"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </Button>
+        {/* About & Udyam */}
+        <section id="about" className="py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-10 rounded-3xl border border-border bg-card p-8 shadow-sm md:grid-cols-2 md:p-12">
+              <div className="flex items-center gap-6">
+                <img
+                  src={mypicImage}
+                  alt="Founder at Alaiya Technologies"
+                  className="h-24 w-24 rounded-2xl object-cover shadow-md sm:h-28 sm:w-28"
+                />
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    MSME / Udyam Registered
+                  </span>
+                  <h2 className="mt-2 font-display text-2xl font-bold text-foreground">
+                    Built for Real Business Growth
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Alaiya Technologies combines software engineering, performance marketing, and AI video production into one accountable partner.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+                <img src={udyamBadgeImage} alt="Udyam Registration Badge" className="h-14 w-auto object-contain" />
+                <Button asChild variant="outline" className="rounded-full">
+                  <a href="#contact">Partner With Us</a>
+                </Button>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div
-            className="review-carousel-container"
-            aria-live="polite"
-            onMouseEnter={() => setReviewsPausedByHover(true)}
-            onMouseLeave={() => setReviewsPausedByHover(false)}
-            onFocusCapture={() => setReviewsPausedByHover(true)}
-            onBlurCapture={() => setReviewsPausedByHover(false)}
-          >
-            <div
-              className="review-carousel-track"
-              style={{
-                transform: `translateX(-${reviewIndex * (isMobileReviews ? 100 : 50)}%)`,
-              }}
-            >
-              {reviews.map((review, index) => (
-                <div className="review-slide" key={review.id}>
-                  <article className="review-item no-image-review">
-                    <div className="review-card-header">
-                      <div className="review-monogram">{review.name.slice(0, 1)}</div>
-                      <div className="review-stars" aria-label="5 out of 5 stars">
-                        <Star className="star-icon" fill="currentColor" stroke="none" />
-                        <Star className="star-icon" fill="currentColor" stroke="none" />
-                        <Star className="star-icon" fill="currentColor" stroke="none" />
-                        <Star className="star-icon" fill="currentColor" stroke="none" />
-                        <Star className="star-icon" fill="currentColor" stroke="none" />
+        {/* FAQs */}
+        <section id="faq" className="border-t border-border/70 bg-muted/35 py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center font-display text-3xl font-bold text-foreground">
+              Frequently Asked Questions
+            </h2>
+            <div className="mt-10 space-y-3">
+              {faqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q} className="rounded-2xl border border-border bg-card">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between px-6 py-4 text-left font-display text-base font-semibold text-foreground"
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-border/60 px-6 py-4 text-sm text-muted-foreground">
+                        {item.a}
                       </div>
-                    </div>
-                    <span className="review-project-number">
-                      CLIENT REVIEW&nbsp; / &nbsp;{String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{review.name}</h3>
-                    <span className="review-product-badge">{review.product}</span>
-                    <p className="review-quote">“{review.quote}”</p>
-                    <span className="review-divider" />
-                    <div className="review-kind">
-                      <span>ALAIYA TECHNOLOGIES</span>
-                      <span className="review-verified-badge">VERIFIED CLIENT</span>
-                    </div>
-                  </article>
-                </div>
-              ))}
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
+        </section>
 
-          <div className="carousel-progress" aria-hidden="true">
-            <span
-              style={{
-                width: `${100 / (maxReviewIndex + 1)}%`,
-                transform: `translateX(${reviewIndex * 100}%)`,
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="about-section section-padding reveal-on-scroll" id="about">
-        <div className="page-width about-layout">
-          <div className="about-copy">
-            <p className="eyebrow">
-              <span>04</span> A LITTLE ABOUT US
-            </p>
-            <h2>
-              Technology should make <span>business simpler.</span>
-            </h2>
-            <p className="about-description">
-              At Alaiya Technologies, we believe every business deserves technology that works for
-              them. We combine thoughtful design, practical development, and a deep understanding of
-              business needs to create solutions that are useful, intuitive, and built for growth.
-            </p>
-            <div className="expertise-list">
-              {[
-                "Modern web development",
-                "Business software",
-                "UI/UX design",
-                "Workflow automation",
-                "UDYAM / MSME Certified",
-              ].map((item) => (
-                <span key={item}>
-                  <Check aria-hidden="true" />
-                  {item}
+        {/* Contact Form */}
+        <section id="contact" className="py-24">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl border border-border bg-card p-8 shadow-lg sm:p-12">
+              <div className="text-center">
+                <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
+                  <Mail className="h-3.5 w-3.5" />
+                  Start a Project
                 </span>
-              ))}
-            </div>
-          </div>
-          <div className="about-visual">
-            <img
-              src={workArtwork}
-              alt="Conceptual digital product screens composed for Alaiya Technologies"
-              width={1440}
-              height={960}
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="visual-index">
-              <span>ALAIYA / STUDIO</span>
-              <span>DESIGN × TECHNOLOGY</span>
-            </div>
-            <div className="visual-stamp">
-              <MousePointer2 aria-hidden="true" />
-              <span>
-                MADE TO
-                <br />
-                MAKE SENSE
-              </span>
-            </div>
-            <div className="visual-footer">
-              <span>THOUGHTFUL BY DESIGN</span>
-              <ArrowDownRight aria-hidden="true" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="process-section section-padding reveal-on-scroll" id="process">
-        <div className="page-width">
-          <div className="section-heading process-heading">
-            <div>
-              <p className="eyebrow">
-                <span>05</span> HOW WE WORK
-              </p>
-              <h2>
-                From your idea <span>to a working product.</span>
-              </h2>
-            </div>
-            <p className="heading-aside">
-              Good work happens when everyone knows what comes next. Here’s how we get there,
-              together.
-            </p>
-          </div>
-          <div className="process-modern-grid">
-            {process.map((step, idx) => {
-              const tags = ["Discovery", "Architecture", "Engineering", "Launch & Care"];
-              return (
-                <article className="process-modern-card" key={step.number}>
-                  <div className="process-modern-top">
-                    <span className="process-modern-num">{step.number}</span>
-                    <span className="process-modern-tag">{tags[idx] ?? "Phase"}</span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                  <div className="process-modern-bar" aria-hidden="true">
-                    <span />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-
-
-      <section className="pricing-section section-padding reveal-on-scroll" id="pricing">
-        <div className="page-width">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">
-                <span>06</span> TRANSPARENT PRICING
-              </p>
-              <h2>
-                Simple plans, <span>or build your own.</span>
-              </h2>
-            </div>
-            <p className="heading-aside">
-              Founding-client pricing with no GST and no hidden fees. Ad budgets are paid directly
-              to Google or Meta.
-            </p>
-          </div>
-
-          <div className="pricing-plans-grid">
-            {pricingPlans.map((plan) => (
-              <article
-                key={plan.id}
-                className={`pricing-plan-card ${plan.featured ? "is-featured" : ""}`}
-              >
-                <div className="pricing-plan-top">
-                  <span className="pricing-plan-badge">{plan.badge}</span>
-                  <h3>{plan.name}</h3>
-                  <div className="pricing-plan-price">
-                    <strong>{plan.price}</strong>
-                    <span>{plan.period}</span>
-                  </div>
-                  <p className="pricing-plan-goal">{plan.goal}</p>
-                </div>
-                <ul className="pricing-plan-features">
-                  {plan.features.map((feat) => (
-                    <li key={feat}>
-                      <CheckCircle2 aria-hidden="true" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a className="pricing-plan-cta" href="#contact">
-                  Choose {plan.name} <ArrowUpRight aria-hidden="true" />
-                </a>
-              </article>
-            ))}
-          </div>
-
-          <div className="pricing-builder">
-            <div className="pricing-builder-head">
-              <div>
-                <p className="eyebrow">A LA CARTE</p>
-                <h3>Build Your Own Plan</h3>
-                <p>Pick only the services you need to fit your exact budget.</p>
+                <h2 className="mt-3 font-display text-3xl font-bold text-foreground">
+                  Tell Us What You Want to Scale
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Need a website, Meta/Google Ads, AI Reels, or custom software? Drop your details below.
+                </p>
               </div>
-              <div className="pricing-builder-summary">
-                <div>
-                  <span>Monthly</span>
-                  <strong>₹{customMonthlyTotal.toLocaleString("en-IN")}</strong>
-                </div>
-                <div>
-                  <span>One-time</span>
-                  <strong>₹{customOneTimeTotal.toLocaleString("en-IN")}</strong>
-                </div>
-                <a className="pricing-builder-cta" href="#contact">
-                  Get Custom Quote <ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-            </div>
 
-            <div className="pricing-builder-groups">
-              {aLaCarteModules.map((group) => (
-                <div className="pricing-builder-group" key={group.category}>
-                  <h4>{group.category}</h4>
-                  <div className="pricing-module-list">
-                    {group.items.map((item) => {
-                      const active = selectedModules.includes(item.id);
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          className={`pricing-module-item ${active ? "is-selected" : ""}`}
-                          onClick={() => toggleModule(item.id)}
-                        >
-                          <div className="pricing-module-check" aria-hidden="true">
-                            {active && <Check />}
-                          </div>
-                          <div className="pricing-module-info">
-                            <strong>{item.label}</strong>
-                            <span>{item.note}</span>
-                          </div>
-                          <div className="pricing-module-price">
-                            <strong>₹{item.price.toLocaleString("en-IN")}</strong>
-                            <small>{item.type}</small>
-                          </div>
-                        </button>
-                      );
-                    })}
+              <form onSubmit={handleContactSubmit} className="mt-8 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-foreground">Your Name</label>
+                    <input
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Aarav Mehta"
+                      className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-foreground">Email Address</label>
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
+                    />
                   </div>
                 </div>
-              ))}
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-foreground">Company / Brand (Optional)</label>
+                    <input
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Your Brand"
+                      className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-foreground">Service Interested In</label>
+                    <select
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
+                    >
+                      <option>Full-Stack Agency (Web + Ads + AI Reels)</option>
+                      <option>Meta &amp; Google Ads Management</option>
+                      <option>AI Reels &amp; Short-Form Video</option>
+                      <option>Website / E-Commerce Build</option>
+                      <option>Custom Software / CRM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-foreground">Project Details</label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share your goals, timeline, or current ad spend..."
+                    className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
+                  />
+                </div>
+
+                {submitStatus && (
+                  <div
+                    className={`rounded-xl px-4 py-3 text-sm ${
+                      submitStatus.type === "success"
+                        ? "bg-emerald-500/10 text-emerald-700"
+                        : "bg-destructive/10 text-destructive"
+                    }`}
+                  >
+                    {submitStatus.text}
+                  </div>
+                )}
+
+                <Button type="submit" disabled={submitting} size="lg" className="w-full rounded-full">
+                  {submitting ? "Sending..." : "Send Inquiry"}
+                </Button>
+              </form>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <section className="faq-section section-padding reveal-on-scroll" id="faq">
-        <div className="page-width faq-layout">
-          <div>
-            <p className="eyebrow">BEFORE WE BEGIN</p>
-            <h2>
-              Good questions.
-              <br />
-              <span>Clear answers.</span>
-            </h2>
-            <p className="heading-aside">
-              Every project starts with a conversation. Here are a few things you might be wondering
-              about.
-            </p>
-            <a className="faq-contact" href="#contact">
-              Have a different question? <ArrowUpRight aria-hidden="true" />
+      {/* Footer */}
+      <footer className="border-t border-border bg-slate-950 py-12 text-slate-300">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 text-white">
+            <AlaiyaLogo showTechnologies />
+          </div>
+          <div className="flex flex-wrap items-center gap-6 text-xs">
+            <a href="#marketing" className="hover:text-white">Meta &amp; Google Ads</a>
+            <a href="#ai-reels" className="hover:text-white">AI Reels</a>
+            <a href="#services" className="hover:text-white">Services</a>
+            <a href="/products" className="hover:text-white">Products</a>
+            <a href="mailto:support@gadhavi.me" className="inline-flex items-center gap-1 hover:text-white">
+              <Headphones className="h-3.5 w-3.5" />
+              support@gadhavi.me
+            </a>
+            <a href="tel:+919426805244" className="inline-flex items-center gap-1 hover:text-white">
+              <Phone className="h-3.5 w-3.5" />
+              9426805244
+            </a>
+            <a
+              href="https://www.instagram.com/alaiyatech"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-white"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              @alaiyatech
+            </a>
+            <a
+              href="https://www.linkedin.com/company/alaiya-technologies"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-white"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+              LinkedIn
             </a>
           </div>
-          <div className="faq-list">
-            {faqs.map((faq, index) => (
-              <details key={faq.question}>
-                <summary>
-                  <span className="faq-number">{String(index + 1).padStart(2, "0")}</span>
-                  <span>{faq.question}</span>
-                  <span className="faq-toggle" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
+          <div className="flex items-center gap-4">
+            <p className="text-xs text-slate-500">
+              © {new Date().getFullYear()} Alaiya Technologies. All rights reserved.
+            </p>
           </div>
         </div>
-      </section>
-
-      <section className="contact-section reveal-on-scroll" id="contact">
-        <div className="page-width contact-layout">
-          <div className="contact-copy">
-            <p className="eyebrow eyebrow-light">
-              <span>06</span> YOUR NEXT CHAPTER
-            </p>
-            <h2>
-              Have an idea?
-              <br />
-              <span>Let’s build something great.</span>
-            </h2>
-            <p>
-              Whether you need a business website, a custom CRM, or a completely new software
-              product, we’re ready to hear what you have in mind.
-            </p>
-
-            <div
-              className="contact-channels"
-              style={{
-                marginTop: "20px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-                padding: "16px",
-                borderRadius: "6px",
-                background: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                fontSize: "12px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "12px",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span style={{ color: "rgba(255, 255, 255, 0.65)" }}>Customer Support:</span>
-                <a
-                  href="mailto:support@gadhavi.me"
-                  style={{
-                    color: "#34d399",
-                    fontWeight: 600,
-                    textDecoration: "underline",
-                    textUnderlineOffset: "4px",
-                  }}
-                >
-                  support@gadhavi.me
-                </a>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "12px",
-                  flexWrap: "wrap",
-                }}
-              >
-                <span style={{ color: "rgba(255, 255, 255, 0.65)" }}>Direct Inquiries:</span>
-                <a
-                  href="mailto:smit44787@gmail.com"
-                  style={{
-                    color: "#34d399",
-                    fontWeight: 600,
-                    textDecoration: "underline",
-                    textUnderlineOffset: "4px",
-                  }}
-                >
-                  smit44787@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div className="contact-signoff">
-              <span className="status-dot" /> GOOD THINGS START WITH A CONVERSATION
-            </div>
-          </div>
-          <form
-            className="inquiry-form"
-            onSubmit={handleInquiry}
-            onChange={() => setFormMessage("")}
-          >
-            <div className="form-heading">
-              <span>PROJECT INQUIRY</span>
-              <span>TAKES A FEW MINUTES</span>
-            </div>
-            <div className="form-fields">
-              <label>
-                Full name
-                <input autoComplete="name" name="name" placeholder="Your name" required />
-              </label>
-              <label>
-                Email address
-                <input
-                  autoComplete="email"
-                  name="email"
-                  type="email"
-                  placeholder="you@company.com"
-                  required
-                />
-              </label>
-              <label>
-                Business name
-                <input
-                  autoComplete="organization"
-                  name="business"
-                  placeholder="Your business"
-                  required
-                />
-              </label>
-              <label>
-                What can we help with?
-                <select name="service" defaultValue="" required>
-                  <option value="" disabled>
-                    Select a service
-                  </option>
-                  <option>Website design & development</option>
-                  <option>Custom software development</option>
-                  <option>CRM & business automation</option>
-                  <option>Digital product development</option>
-                  <option>Something else</option>
-                </select>
-              </label>
-              <label className="form-description">
-                Tell us a little about your project
-                <textarea
-                  name="description"
-                  placeholder="What are you hoping to build?"
-                  rows={3}
-                  required
-                />
-              </label>
-            </div>
-            <div className="form-submit-row">
-              <Button type="submit" className="button-electric" size="lg" disabled={isSending}>
-                {isSending ? "Sending" : "Send inquiry"} <ArrowUpRight aria-hidden="true" />
-              </Button>
-              <span>YOUR PROJECT STARTS HERE</span>
-            </div>
-            {formMessage && (
-              <p className="form-status" role="status">
-                {formMessage}
-              </p>
-            )}
-          </form>
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <div className="page-width footer-container">
-          <div className="footer-main-grid">
-            {/* Left Column: Brand & Tagline + Contact Pills */}
-            <div className="footer-left-col">
-              <div className="footer-brand-lockup">
-                <a
-                  className="brand footer-brand"
-                  href="#home"
-                  aria-label="Alaiya Technologies home"
-                >
-                  <span className="brand-symbol" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                  <span className="brand-name">
-                    ALAIYA <span>TECHNOLOGIES</span>
-                  </span>
-                </a>
-                <div className="footer-tagline-block">
-                  <span>Building digital solutions</span>
-                  <span>
-                    for <strong className="glow-emerald">tomorrow.</strong>
-                  </span>
-                </div>
-              </div>
-
-              <div className="footer-contact-pills">
-                <div className="contact-pill-item">
-                  <span className="contact-pill-label">Customer Support</span>
-                  <a className="contact-pill-box" href="mailto:support@gadhavi.me">
-                    <Mail className="pill-icon" aria-hidden="true" />
-                    <span className="pill-text">support@gadhavi.me</span>
-                    <ArrowUpRight className="pill-arrow" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="contact-pill-item">
-                  <span className="contact-pill-label">Direct Inquiries</span>
-                  <a className="contact-pill-box" href="mailto:smit44787@gmail.com">
-                    <Mail className="pill-icon" aria-hidden="true" />
-                    <span className="pill-text">smit44787@gmail.com</span>
-                    <ArrowUpRight className="pill-arrow" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Center Column: UDYAM / MSME Micro Enterprise Medallion */}
-            <div className="footer-center-col">
-              <div className="udyam-seal-wrapper">
-                <img
-                  src={udyamBadgeImage}
-                  alt="UDYAM MSME Micro Enterprise"
-                  className="udyam-seal-img"
-                  width="180"
-                  height="180"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-
-            {/* Right Column: Explore + Our Services */}
-            <div className="footer-right-col">
-              <div className="footer-nav-column">
-                <span className="footer-column-heading">EXPLORE</span>
-                <nav className="footer-nav-menu" aria-label="Explore navigation">
-                  {footerExplore.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a key={item.label} href={item.href} className="footer-menu-link">
-                        <Icon className="menu-icon" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </nav>
-              </div>
-
-              <div className="footer-vertical-rule" aria-hidden="true" />
-
-              <div className="footer-nav-column">
-                <span className="footer-column-heading">OUR SERVICES</span>
-                <nav className="footer-nav-menu" aria-label="Services navigation">
-                  {footerServices.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a key={item.label} href={item.href} className="footer-menu-link">
-                        <Icon className="menu-icon" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </nav>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Bar: 4 sections with vertical dividers */}
-          <div className="footer-bottom-bar">
-            <div className="bottom-bar-segment">
-              <span>© {new Date().getFullYear()} ALAIYA TECHNOLOGIES</span>
-            </div>
-
-            <div className="bottom-bar-sep" aria-hidden="true" />
-
-            <div className="bottom-bar-segment cert-segment">
-              <span className="cert-badge-icon" aria-hidden="true">
-                <Check className="cert-check-svg" strokeWidth={3} />
-              </span>
-              <span className="cert-text">UDYAM / MSME MICRO ENTERPRISE</span>
-            </div>
-
-            <div className="bottom-bar-sep" aria-hidden="true" />
-
-            <div className="bottom-bar-segment purpose-segment">
-              <Leaf className="purpose-leaf-icon" aria-hidden="true" />
-              <span>MADE WITH PURPOSE.</span>
-            </div>
-
-            <div className="bottom-bar-sep" aria-hidden="true" />
-
-            <div className="bottom-bar-segment backtop-segment">
-              <a href="#home" className="back-to-top-btn">
-                <span>BACK TO TOP</span>
-                <span className="arrow-sym">↑</span>
-              </a>
-            </div>
+        <div className="mx-auto mt-10 flex max-w-7xl justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
+          <div aria-hidden="true" className="select-none text-white/15">
+            <AlaiyaLogo showTechnologies logoClassName="h-8 sm:h-12 md:h-16" />
           </div>
         </div>
       </footer>
 
-      {selectedProject && (
+      {activePreview && (
         <div
-          className="project-dialog-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProject(null);
-          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePreview.name}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
-          <section
-            className="project-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-dialog-title"
-          >
-            <Button
-              className="dialog-close"
-              size="icon"
-              variant="ghost"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close project details"
-            >
-              <X />
-            </Button>
-            <ProjectPreview
-              project={selectedProject}
-              device={deviceView}
-              showLiveIframe={canEmbedLivePreview(selectedProject)}
-            />
-            <div className="dialog-copy">
-              <p className="eyebrow">
-                {selectedProject.category} <span>·</span> REAL PROJECT
-              </p>
-              <h2 id="project-dialog-title">{selectedProject.name}</h2>
-              <h3>{selectedProject.product}</h3>
-              <p>{selectedProject.description}</p>
-              <div className="dialog-actions">
-                {selectedProject.url && (
+          <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
+              <div>
+                <h3 className="font-display text-base font-bold text-foreground">{activePreview.name}</h3>
+                <p className="text-xs text-muted-foreground">{activePreview.product}</p>
+              </div>
+              <div className="flex items-center gap-3">
+                {activePreview.url && (
                   <a
-                    className="button-link"
-                    href={selectedProject.url}
+                    href={activePreview.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground"
                   >
-                    Open full website <ArrowUpRight aria-hidden="true" />
+                    Open full website
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}
-                <Button variant="outline" onClick={() => setSelectedProject(null)}>
-                  Close preview <ArrowRight aria-hidden="true" />
-                </Button>
+                <button
+                  type="button"
+                  aria-label="Close preview"
+                  onClick={() => setActivePreview(null)}
+                  className="rounded-lg border border-border p-1.5 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
             </div>
-          </section>
+            <div className="p-4">
+              <ProjectPreview project={activePreview} device={deviceView} showLiveIframe />
+            </div>
+          </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

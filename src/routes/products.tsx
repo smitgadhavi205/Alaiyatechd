@@ -1,32 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowUpRight,
-  Box,
+  ArrowRight,
   Camera,
   Check,
-  FileText,
   Headphones,
-  Home,
-  Info,
   Landmark,
   Layers,
   LayoutGrid,
-  Leaf,
-  Mail,
   Menu,
-  MessageCircle,
   MessageSquareCode,
-  Monitor,
   Scissors,
   Shield,
-  ShieldCheck,
   Sparkles,
-  Users,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import udyamBadgeImage from "@/assets/udyam-badge-2x.webp";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { AlaiyaLogo } from "@/components/AlaiyaLogo";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -49,12 +40,13 @@ export const Route = createFileRoute("/products")({
 });
 
 const navigation = [
+  { label: "Meta & Google Ads", href: "/#marketing" },
+  { label: "AI Reels", href: "/#ai-reels" },
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/products" },
-  { label: "Our work", href: "/#work" },
+  { label: "Work", href: "/#work" },
   { label: "Reviews", href: "/#reviews" },
-  { label: "About", href: "/#about" },
-  { label: "FAQs", href: "/#faq" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 const productCategories = [
@@ -101,35 +93,35 @@ const productsData: ProductItem[] = [
     id: "alaiya-photographer",
     name: "Alaiya Photographer",
     category: "Industry Suites",
-    badge: "CREATIVE & STUDIO",
+    badge: "PHOTOGRAPHY SUITE",
     icon: Camera,
-    subtitle: "Client proofing galleries & shoot management",
+    subtitle: "Client galleries, AI selection & studio workflows",
     description:
-      "Smart photo delivery platform where clients and event guests access their personalized photos instantly via a QR code scanner, alongside full proofing galleries and contracts.",
+      "Built for wedding, portrait, and commercial photographers. Deliver branded high-res galleries, streamline photo selection, and automate client approvals.",
     checklist: [
-      "QR code instant scanner to access client photos",
-      "Fast proofing & client-favorite galleries",
-      "Digital contracts & e-signatures",
-      "Booking calendar with blocked workflows",
+      "Branded client proofing & download galleries",
+      "Smart face-matching & favorite selection",
+      "Automated print & album order workflows",
+      "Integrated contract & milestone invoicing",
     ],
-    buttonText: "Explore Photographer",
+    buttonText: "Request Demo",
   },
   {
-    id: "alaiya-hospitality-salon",
-    name: "Alaiya Hospitality / Salon",
+    id: "book4me-salon",
+    name: "Book4Me Salon",
     category: "Industry Suites",
-    badge: "APPOINTMENT & SALON",
+    badge: "SALON & SPA SUITE",
     icon: Scissors,
-    subtitle: "Real-time booking, stylist rosters & salon CRM",
+    subtitle: "Appointments, POS & loyalty for salons",
     description:
-      "Powered by Book4Me — the dedicated salon, spa, and hospitality platform for real-time chair/room bookings, stylist schedules, service records, and point-of-sale billing.",
+      "A complete salon and spa management platform with online booking, stylist calendars, GST-ready billing, and automated WhatsApp appointment reminders.",
     checklist: [
-      "Book4Me smart slot & chair scheduling",
-      "Salon & hospitality real-time booking engine",
-      "Client treatment notes, formula records & visit logs",
-      "Package billing, POS & WhatsApp appointment reminders",
+      "24/7 online booking & stylist calendar sync",
+      "Fast POS billing, packages & memberships",
+      "Automated WhatsApp reminders & no-show control",
+      "Inventory tracking & staff commission reports",
     ],
-    buttonText: "Explore Hospitality",
+    buttonText: "Request Demo",
   },
   {
     id: "alaiya-auth",
@@ -137,73 +129,61 @@ const productsData: ProductItem[] = [
     category: "Security",
     badge: "IDENTITY & SECURITY",
     icon: Shield,
-    subtitle: "Developer-first identity & session security",
+    subtitle: "Enterprise authentication & role-based access",
     description:
-      "Modern web application security suite that stores client-side encryption and TOTP authenticators securely in local storage, complete with passwordless magic links and RBAC.",
+      "Drop-in authentication, SSO, and granular role-based access control (RBAC) engineered for modern web and mobile applications.",
     checklist: [
-      "Encrypted local storage vault for TOTP authenticator",
-      "Client-side encryption for secure web apps",
-      "Passwordless magic links & biometric Passkeys",
-      "Role-based access control (RBAC) & fast session verify",
+      "Multi-tenant SSO, OTP & magic-link login",
+      "Granular role & permission management",
+      "Audit logs & session security controls",
+      "Developer-friendly SDKs & REST APIs",
     ],
-    buttonText: "Explore Auth",
+    buttonText: "Request Demo",
   },
   {
     id: "alaiya-ca-firm",
     name: "Alaiya CA-Firm",
     category: "Industry Suites",
-    badge: "PRACTICE & COMPLIANCE",
+    badge: "CA & TAX PRACTICE",
     icon: Landmark,
-    subtitle: "Client document vault & statutory tracker",
+    subtitle: "Client document vault, GST & compliance tracker",
     description:
-      "Tailored practice management portal for Chartered Accountants and tax consultants to manage GST filings, income tax returns, client document vaults, and compliance calendars.",
+      "Purpose-built for Chartered Accountants and tax advisory firms to manage client filings, recurring compliance deadlines, and secure document collection.",
     checklist: [
-      "CA practice portal for GST & tax return filings",
-      "Statutory compliance calendar & deadline monitor",
-      "End-to-end encrypted document vault & tally sync",
-      "Automated client retainer billing & fee reminders",
+      "Automated GST, ITR & ROC deadline tracking",
+      "Encrypted client document upload portal",
+      "Task assignment & partner review workflows",
+      "Client billing & retainer management",
     ],
-    buttonText: "Explore CA-Firm",
+    buttonText: "Request Demo",
   },
   {
-    id: "alaiya-whatsapp-crm",
-    name: "Alaiya WhatsApp CRM",
+    id: "whatsapp-crm",
+    name: "WhatsApp CRM",
     category: "Operations & CRM",
     badge: "CONVERSATIONAL CRM",
-    icon: MessageCircle,
-    subtitle: "Official WhatsApp Cloud API & team inbox",
+    icon: MessageSquareCode,
+    subtitle: "Official WhatsApp automation & lead pipelines",
     description:
-      "Direct WhatsApp Business automation powered by the official Meta WhatsApp Cloud API with multi-agent shared inboxes, automated customer replies, broadcast campaigns, and CRM sync.",
+      "Turn WhatsApp conversations into tracked sales pipelines with automated replies, broadcast campaigns, and shared team inboxes.",
     checklist: [
-      "Official Meta WhatsApp Business Cloud API integration",
-      "Multi-agent shared team inbox & conversation routing",
-      "Automated lead capture & custom no-code reply bots",
-      "Broadcast campaigns & instant CRM profile sync",
+      "Shared multi-agent WhatsApp team inbox",
+      "Automated lead capture & drip follow-ups",
+      "Template broadcasts & order notifications",
+      "CRM sync with Meta & Google Ads attribution",
     ],
-    buttonText: "Explore WhatsApp CRM",
+    buttonText: "Request Demo",
   },
-];
-
-const footerExplore = [
-  { label: "Services", href: "/#services", icon: Home },
-  { label: "Products", href: "/products", icon: Box },
-  { label: "Our Work", href: "/#work", icon: Layers },
-  { label: "Reviews", href: "/#reviews", icon: Users },
-  { label: "About", href: "/#about", icon: Info },
-  { label: "FAQs", href: "/#faq", icon: FileText },
-  { label: "Help & Support", href: "mailto:support@gadhavi.me", icon: Headphones },
-];
-
-const footerServices = [
-  { label: "AlaiyaHub & Custom CRM", href: "/products", icon: LayoutGrid },
-  { label: "Industry Portals (Salon, CA, Photo)", href: "/products", icon: Sparkles },
-  { label: "Alaiya Auth & Security", href: "/products", icon: ShieldCheck },
-  { label: "WhatsApp CRM & Automation", href: "/products", icon: MessageSquareCode },
 ];
 
 function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("All Products");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useScrollProgress<HTMLElement>(140);
+
+  useEffect(() => {
+    document.documentElement.classList.remove("dark");
+  }, []);
 
   const filteredProducts = productsData.filter((item) => {
     if (activeCategory === "All Products") return true;
@@ -211,334 +191,270 @@ function ProductsPage() {
   });
 
   return (
-    <div className="products-page-container">
-      {/* EXACT STANDARD SITE-HEADER */}
-      <header className="site-header">
-        <div className="nav-shell">
-          <Link to="/" className="brand" aria-label="Alaiya Technologies home">
-            <span className="brand-symbol" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className="brand-name">
-              ALAIYA <span>TECHNOLOGIES</span>
-            </span>
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
+      {/* Header */}
+      <div className="h-16" aria-hidden="true" />
+      <header
+        ref={headerRef}
+        style={{
+          top: "calc(var(--scroll-p, 0) * 12px)",
+          height: "calc(64px - var(--scroll-p, 0) * 8px)",
+          width: "calc(100vw - var(--scroll-p, 0) * (100vw - min(94vw, 76rem)))",
+          borderRadius: "calc(var(--scroll-p, 0) * 28px)",
+        }}
+        className="fixed left-1/2 z-50 -translate-x-1/2 border border-border/70 bg-background/85 shadow-xl shadow-black/10 backdrop-blur-2xl will-change-[top,width,height,border-radius]"
+      >
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link to="/" className="flex items-center gap-2.5 text-foreground" aria-label="Alaiya Technologies">
+            <AlaiyaLogo />
           </Link>
 
-          <nav
-            className={`main-navigation${mobileMenuOpen ? " is-open" : ""}`}
-            aria-label="Main navigation"
-          >
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={item.href === "/products" ? "is-current-page" : ""}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <Button asChild className="nav-mobile-cta" size="sm">
-              <a href="/#contact">
-                Let’s talk <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
+            {navigation.map((item) => {
+              const isActive = item.href === "/products";
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className={`text-sm font-medium transition ${
+                    isActive ? "text-primary font-semibold" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          <Button asChild className="nav-cta" size="sm">
-            <a href="/#contact">
-              Let’s talk <ArrowUpRight aria-hidden="true" />
-            </a>
-          </Button>
+          <div className="hidden items-center gap-3 md:flex">
+            <Button asChild size="sm" className="rounded-full px-5">
+              <a href="/#contact">
+                Start a Project
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+              </a>
+            </Button>
+          </div>
 
-          <Button
-            className="menu-toggle"
-            size="icon"
-            variant="ghost"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((open) => !open)}
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border md:hidden"
+            onClick={() => setMobileMenuOpen((v) => !v)}
           >
-            {mobileMenuOpen ? <X /> : <Menu />}
-          </Button>
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="border-t border-border bg-background/95 px-4 py-4 backdrop-blur-xl md:hidden">
+            <div className="flex flex-col gap-3">
+              {navigation.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-sm font-medium ${
+                    item.href === "/products" ? "text-primary font-semibold" : "text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <Button asChild size="sm" className="mt-1 rounded-full">
+                <a href="/#contact" onClick={() => setMobileMenuOpen(false)}>
+                  Start a Project
+                </a>
+              </Button>
+            </div>
+          </div>
+        )}
       </header>
 
       <main>
-        {/* Hero Section matching reference image style */}
-        <section className="suite-hero-section">
-          <div className="page-width suite-hero-grid">
-            <div className="suite-hero-copy">
-              <p className="suite-eyebrow">— ALAIYA PRODUCT SUITE</p>
-              <h1 className="suite-hero-title">
-                Specialized software products
-                <br />
-                built for <span className="suite-accent-word">your industry.</span>
+        {/* Hero Section */}
+        <section className="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,oklch(0.52_0.24_272/0.12),transparent_45%),radial-gradient(circle_at_bottom_right,oklch(0.68_0.19_35/0.10),transparent_45%)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+                <Sparkles className="h-3.5 w-3.5" />
+                Alaiya Product Suite
+              </div>
+
+              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Specialized software products{" "}
+                <span className="bg-gradient-to-r from-primary via-violet-600 to-orange-500 bg-clip-text text-transparent">
+                  built for your industry.
+                </span>
               </h1>
-              <p className="suite-hero-desc">
+
+              <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
                 Pre-built, customizable digital platforms engineered by Alaiya Technologies to solve
                 everyday operations, client communication, and growth.
               </p>
             </div>
-
-            {/* 3D Glass Tiles visual matching reference image */}
-            <div className="suite-hero-visual" aria-hidden="true">
-              <div className="suite-glass-stage">
-                <div className="suite-glass-radial-glow" />
-                <div className="suite-glass-tile suite-glass-back" />
-                <div className="suite-glass-tile suite-glass-mid" />
-                <div className="suite-glass-tile suite-glass-front">
-                  <div className="suite-glass-logo">
-                    <span className="glass-bar" />
-                    <span className="glass-bar" />
-                    <span className="glass-bar" />
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* Mid-page Divider & Heading WITH CATEGORY FILTER PILLS IN THE BODY */}
-        <section className="suite-products-section">
-          <div className="page-width">
-            <div className="suite-divider-row">
-              <div className="suite-divider-left">
-                <h2 className="suite-divider-heading">Our Products</h2>
-                <span className="suite-divider-pipe" aria-hidden="true">
-                  |
-                </span>
-                <span className="suite-divider-desc">
+        {/* Products Filter + Grid Section */}
+        <section className="pb-20 sm:pb-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Filter Bar */}
+            <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
+                  Our Products
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
                   {String(filteredProducts.length).padStart(2, "0")} specialized solutions for
                   operations, client management, and industry workflows.
-                </span>
+                </p>
               </div>
 
-              {/* Category Filter Pills Placed Directly in the Body Section */}
               <div
-                className="suite-pills-list body-pills-list"
+                className="flex flex-wrap items-center gap-2"
                 role="tablist"
                 aria-label="Filter products by category"
               >
-                {productCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    role="tab"
-                    aria-selected={activeCategory === cat}
-                    className={`suite-pill-btn${activeCategory === cat ? " is-active" : ""}`}
-                    onClick={() => setActiveCategory(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
+                {productCategories.map((cat) => {
+                  const isActive = activeCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                        isActive
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* 3x2 Grid of 6 Product Cards matching reference image */}
-            <div className="suite-cards-grid">
+            {/* Product Cards Grid */}
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((prod) => {
                 const IconComponent = prod.icon;
                 return (
                   <article
-                    className={`suite-card${prod.isPrimary ? " is-featured-card" : ""}`}
                     key={prod.id}
+                    className={`flex flex-col justify-between rounded-2xl border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+                      prod.isPrimary
+                        ? "border-primary/40 ring-1 ring-primary/15"
+                        : "border-border"
+                    }`}
                   >
-                    <div className="suite-card-top">
-                      <div className="suite-card-icon-box">
-                        <IconComponent aria-hidden="true" />
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                          <IconComponent className="h-5 w-5" aria-hidden="true" />
+                        </div>
+                        <span className="rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-muted-foreground">
+                          {prod.badge}
+                        </span>
                       </div>
-                      <span className="suite-card-badge">{prod.badge}</span>
+
+                      <h3 className="mt-5 font-display text-xl font-bold text-foreground">
+                        {prod.name}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-primary">{prod.subtitle}</p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                        {prod.description}
+                      </p>
+
+                      <ul className="mt-5 space-y-2.5" aria-label={`${prod.name} capabilities`}>
+                        {prod.checklist.map((point) => (
+                          <li key={point} className="flex items-start gap-2.5 text-sm text-foreground/90">
+                            <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                            </span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <h3 className="suite-card-title">{prod.name}</h3>
-                    <p className="suite-card-subtitle">{prod.subtitle}</p>
-
-                    <ul className="suite-card-checklist" aria-label={`${prod.name} capabilities`}>
-                      {prod.checklist.map((point) => (
-                        <li key={point}>
-                          <span className="suite-check-sym" aria-hidden="true">
-                            ✓
-                          </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="suite-card-action">
-                      <a
-                        href="/#contact"
-                        className={`suite-card-btn${prod.isPrimary ? " btn-primary" : " btn-outline"}`}
+                    <div className="mt-6 pt-4 border-t border-border/60">
+                      <Button
+                        asChild
+                        variant={prod.isPrimary ? "default" : "outline"}
+                        className="w-full rounded-full"
                       >
-                        <span>{prod.buttonText}</span>
-                        <span className="suite-btn-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      </a>
+                        <a href="/#contact">
+                          {prod.buttonText}
+                          <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                        </a>
+                      </Button>
                     </div>
                   </article>
                 );
               })}
             </div>
 
-            {/* Bottom Custom Product Banner matching reference image */}
-            <div className="suite-bottom-banner">
-              <div className="suite-banner-icon-col">
-                <div className="suite-banner-icon-box">
-                  <Layers aria-hidden="true" />
+            {/* Bottom Custom Product Banner */}
+            <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-border bg-gradient-to-br from-slate-950 via-slate-900 to-primary/90 p-8 text-white shadow-xl sm:flex-row sm:items-center sm:p-10">
+              <div className="flex items-start gap-4">
+                <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white sm:flex">
+                  <Layers className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <div>
+                  <h4 className="font-display text-xl font-bold sm:text-2xl">
+                    Need a custom product or a tailored workflow?
+                  </h4>
+                  <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
+                    We can customize any Alaiya product for your exact business process or build a
+                    completely bespoke platform from discovery to launch.
+                  </p>
                 </div>
               </div>
-              <div className="suite-banner-text-col">
-                <h4 className="suite-banner-title">
-                  Need a custom product or a tailored workflow?
-                </h4>
-                <p className="suite-banner-desc">
-                  We can customize any Alaiya product for your exact business process or build a
-                  completely bespoke platform from discovery to launch.
-                </p>
-              </div>
-              <div className="suite-banner-btn-col">
-                <a href="/#contact" className="suite-banner-white-btn">
-                  <span>Discuss Your Requirement</span>
-                  <span aria-hidden="true">→</span>
+
+              <Button
+                asChild
+                size="lg"
+                className="shrink-0 rounded-full bg-white text-slate-950 hover:bg-slate-100"
+              >
+                <a href="/#contact">
+                  Discuss Your Requirement
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </a>
-              </div>
+              </Button>
             </div>
           </div>
         </section>
       </main>
 
-      {/* EXACT STANDARD SITE-FOOTER */}
-      <footer className="site-footer">
-        <div className="page-width footer-container">
-          <div className="footer-main-grid">
-            {/* Left Column: Brand & Tagline + Contact Pills */}
-            <div className="footer-left-col">
-              <div className="footer-brand-lockup">
-                <Link to="/" className="brand footer-brand" aria-label="Alaiya Technologies home">
-                  <span className="brand-symbol" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                  <span className="brand-name">
-                    ALAIYA <span>TECHNOLOGIES</span>
-                  </span>
-                </Link>
-                <div className="footer-tagline-block">
-                  <span>Building digital solutions</span>
-                  <span>
-                    for <strong className="glow-emerald">tomorrow.</strong>
-                  </span>
-                </div>
-              </div>
-
-              <div className="footer-contact-pills">
-                <div className="contact-pill-item">
-                  <span className="contact-pill-label">Customer Support</span>
-                  <a className="contact-pill-box" href="mailto:support@gadhavi.me">
-                    <Mail className="pill-icon" aria-hidden="true" />
-                    <span className="pill-text">support@gadhavi.me</span>
-                    <ArrowUpRight className="pill-arrow" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="contact-pill-item">
-                  <span className="contact-pill-label">Direct Inquiries</span>
-                  <a className="contact-pill-box" href="mailto:smit44787@gmail.com">
-                    <Mail className="pill-icon" aria-hidden="true" />
-                    <span className="pill-text">smit44787@gmail.com</span>
-                    <ArrowUpRight className="pill-arrow" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Center Column: UDYAM / MSME Micro Enterprise Medallion */}
-            <div className="footer-center-col">
-              <div className="udyam-seal-wrapper">
-                <img
-                  src={udyamBadgeImage}
-                  alt="UDYAM MSME Micro Enterprise"
-                  className="udyam-seal-img"
-                  width="180"
-                  height="180"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-
-            {/* Right Column: Explore + Our Services */}
-            <div className="footer-right-col">
-              <div className="footer-nav-column">
-                <span className="footer-column-heading">EXPLORE</span>
-                <nav className="footer-nav-menu" aria-label="Explore navigation">
-                  {footerExplore.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a key={item.label} href={item.href} className="footer-menu-link">
-                        <Icon className="menu-icon" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </nav>
-              </div>
-
-              <div className="footer-vertical-rule" aria-hidden="true" />
-
-              <div className="footer-nav-column">
-                <span className="footer-column-heading">OUR SERVICES</span>
-                <nav className="footer-nav-menu" aria-label="Services navigation">
-                  {footerServices.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a key={item.label} href={item.href} className="footer-menu-link">
-                        <Icon className="menu-icon" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </nav>
-              </div>
-            </div>
+      {/* Footer */}
+      <footer className="border-t border-border bg-slate-950 py-12 text-slate-300">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 text-white">
+            <AlaiyaLogo showTechnologies />
           </div>
-
-          {/* Bottom Bar: 4 sections with vertical dividers */}
-          <div className="footer-bottom-bar">
-            <div className="bottom-bar-segment">
-              <span>© {new Date().getFullYear()} ALAIYA TECHNOLOGIES</span>
-            </div>
-
-            <div className="bottom-bar-sep" aria-hidden="true" />
-
-            <div className="bottom-bar-segment cert-segment">
-              <span className="cert-badge-icon" aria-hidden="true">
-                <Check className="cert-check-svg" strokeWidth={3} />
-              </span>
-              <span className="cert-text">UDYAM / MSME MICRO ENTERPRISE</span>
-            </div>
-
-            <div className="bottom-bar-sep" aria-hidden="true" />
-
-            <div className="bottom-bar-segment purpose-segment">
-              <Leaf className="purpose-leaf-icon" aria-hidden="true" />
-              <span>MADE WITH PURPOSE.</span>
-            </div>
-
-            <div className="bottom-bar-sep" aria-hidden="true" />
-
-            <div className="bottom-bar-segment backtop-segment">
-              <a
-                href="#"
-                className="back-to-top-btn"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              >
-                <span>BACK TO TOP</span>
-                <span className="arrow-sym">↑</span>
-              </a>
-            </div>
+          <div className="flex flex-wrap items-center gap-6 text-xs">
+            <a href="/#marketing" className="hover:text-white">Meta &amp; Google Ads</a>
+            <a href="/#ai-reels" className="hover:text-white">AI Reels</a>
+            <a href="/#services" className="hover:text-white">Services</a>
+            <a href="/products" className="hover:text-white">Products</a>
+            <a href="mailto:support@gadhavi.me" className="inline-flex items-center gap-1 hover:text-white">
+              <Headphones className="h-3.5 w-3.5" />
+              support@gadhavi.me
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            <p className="text-xs text-slate-500">
+              © {new Date().getFullYear()} Alaiya Technologies. All rights reserved.
+            </p>
+          </div>
+        </div>
+        <div className="mx-auto mt-10 flex max-w-7xl justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
+          <div aria-hidden="true" className="select-none text-white/15">
+            <AlaiyaLogo showTechnologies logoClassName="h-8 sm:h-12 md:h-16" />
           </div>
         </div>
       </footer>
