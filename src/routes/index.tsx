@@ -237,6 +237,146 @@ const pricingPlans = [
   },
 ];
 
+const morePricingPlans = [
+  {
+    name: "Starter Plan",
+    price: "₹3,999",
+    period: "/ month",
+    description: "Look active and trusted on Google and Instagram.",
+    features: [
+      "Google Business Profile (Setup + weekly posts)",
+      "Google Reviews system (QR code & review replies)",
+      "Social Media Posts (8 posts / month with captions)",
+      "Reels editing / AI videos",
+      "Instagram & Facebook Ads management (ad budget separate)",
+      "Google Ads management (ad budget separate)",
+      "Website care (updates & fixes)",
+      "Monthly performance report",
+    ],
+    cta: "Choose Starter Plan",
+    highlighted: false,
+  },
+  {
+    name: "Growth Plan",
+    badge: "Most Popular",
+    price: "₹7,999",
+    period: "/ month",
+    description: "Get found, get noticed, and bring in new customer enquiries using targeted ads.",
+    features: [
+      "Everything in Starter Plan, upgraded",
+      "12 Social Media Posts / month with captions",
+      "2+ Reels / month (short-form video editing & AI tools)",
+      "Comprehensive Google Business Profile & local SEO",
+      "Active Meta (Instagram & Facebook) Ads management",
+      "Active Google Ads campaign management",
+      "Continuous website maintenance & security care",
+      "Detailed monthly growth & enquiry report",
+    ],
+    cta: "Choose Growth Plan",
+    highlighted: true,
+  },
+];
+
+const alaCarteGroups = [
+  {
+    category: "Google Services",
+    items: [
+      {
+        id: "gbp-setup",
+        name: "Google Business Profile Setup",
+        description: "Create or fix your Google Maps listing",
+        price: 1499,
+        billing: "One-time" as const,
+      },
+      {
+        id: "gbp-posts",
+        name: "Google Business Profile Posts",
+        description: "Weekly posts and photo updates",
+        price: 999,
+        billing: "Monthly" as const,
+      },
+      {
+        id: "google-reviews",
+        name: "Google Reviews System",
+        description: "Custom review QR code & systematic replies",
+        price: 999,
+        billing: "Monthly" as const,
+      },
+      {
+        id: "seo-geo-aeo",
+        name: "SEO & AI Search (GEO / AEO)",
+        description: "Rank on Google, ChatGPT, Gemini & Perplexity",
+        price: 2499,
+        billing: "Monthly" as const,
+      },
+    ],
+  },
+  {
+    category: "Social Media",
+    items: [
+      {
+        id: "social-setup",
+        name: "Instagram & Facebook Profile Setup",
+        description: "Bio optimization, highlights & brand alignment",
+        price: 1499,
+        billing: "One-time" as const,
+      },
+      {
+        id: "social-posts",
+        name: "Social Media Posts (8–16 / mo)",
+        description: "Professionally designed posts with captions",
+        price: 1999,
+        billing: "Monthly" as const,
+      },
+      {
+        id: "reels",
+        name: "Reels (2–4 / mo)",
+        description: "Short-form video editing or AI video tools",
+        price: 1999,
+        billing: "Monthly" as const,
+      },
+    ],
+  },
+  {
+    category: "Paid Ads",
+    items: [
+      {
+        id: "meta-ads",
+        name: "Instagram & Facebook Ads Management",
+        description: "AI ad concepts, creatives & copy (ad spend separate)",
+        price: 2499,
+        billing: "Monthly" as const,
+      },
+      {
+        id: "google-ads",
+        name: "Google Ads Management",
+        description: "Campaign setup & active management (ad spend separate)",
+        price: 2499,
+        billing: "Monthly" as const,
+      },
+    ],
+  },
+  {
+    category: "Website & Landing Pages",
+    items: [
+      {
+        id: "new-website",
+        name: "New Website / Landing Page",
+        description: "Fast, mobile-friendly with WhatsApp booking",
+        price: 4999,
+        billing: "One-time" as const,
+      },
+      {
+        id: "website-care",
+        name: "Website Care",
+        description: "Security updates, bug fixes & backups",
+        price: 999,
+        billing: "Monthly" as const,
+      },
+    ],
+  },
+];
+
 const testimonials = [
   {
     quote:
@@ -319,6 +459,24 @@ function HomePage() {
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [service, setService] = useState("Full-Stack Agency (Web + Ads + AI Reels)");
+  const [showMorePlans, setShowMorePlans] = useState(false);
+  const [selectedAlaCarte, setSelectedAlaCarte] = useState<string[]>([]);
+
+  const toggleAlaCarteItem = (id: string) => {
+    setSelectedAlaCarte((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const alaCarteMonthlyTotal = alaCarteGroups
+    .flatMap((g) => g.items)
+    .filter((item) => selectedAlaCarte.includes(item.id) && item.billing === "Monthly")
+    .reduce((sum, item) => sum + item.price, 0);
+
+  const alaCarteOneTimeTotal = alaCarteGroups
+    .flatMap((g) => g.items)
+    .filter((item) => selectedAlaCarte.includes(item.id) && item.billing === "One-time")
+    .reduce((sum, item) => sum + item.price, 0);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -882,6 +1040,172 @@ function HomePage() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-10 flex justify-center">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowMorePlans((prev) => !prev)}
+                className="rounded-full px-6"
+              >
+                {showMorePlans ? "Show Less" : "More"}
+                <ChevronDown
+                  className={`ml-2 h-4 w-4 transition-transform duration-200 ${
+                    showMorePlans ? "rotate-180" : ""
+                  }`}
+                />
+              </Button>
+            </div>
+
+            {showMorePlans && (
+              <div className="mt-12 space-y-12">
+                {/* Starter (₹3,999) & Growth (₹7,999) in a single row */}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {morePricingPlans.map((plan) => (
+                    <div
+                      key={plan.name}
+                      className={`relative flex flex-col justify-between rounded-2xl border p-8 ${
+                        plan.highlighted
+                          ? "border-primary bg-slate-950 text-white shadow-xl shadow-primary/15"
+                          : "border-border bg-card text-foreground shadow-sm"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-display text-xl font-bold">{plan.name}</h3>
+                          {"badge" in plan && plan.badge && (
+                            <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                              {plan.badge}
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-4 flex items-baseline gap-1.5">
+                          <span className="font-display text-4xl font-bold">{plan.price}</span>
+                          <span className={`text-sm ${plan.highlighted ? "text-slate-300" : "text-muted-foreground"}`}>
+                            {plan.period}
+                          </span>
+                        </div>
+                        <p className={`mt-3 text-sm ${plan.highlighted ? "text-slate-300" : "text-muted-foreground"}`}>
+                          {plan.description}
+                        </p>
+                        <ul className="mt-6 space-y-3">
+                          {plan.features.map((feat) => (
+                            <li key={feat} className="flex items-start gap-2.5 text-sm">
+                              <Check className={`mt-0.5 h-4 w-4 shrink-0 ${plan.highlighted ? "text-emerald-400" : "text-primary"}`} />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <Button
+                        asChild
+                        className={`mt-8 w-full rounded-full ${
+                          plan.highlighted ? "bg-white text-slate-950 hover:bg-indigo-50" : ""
+                        }`}
+                        variant={plan.highlighted ? "secondary" : "default"}
+                      >
+                        <a href="#contact">{plan.cta}</a>
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+
+                {/* A La Carte: Build Your Own Plan */}
+                <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+                  <div className="flex flex-col gap-6 border-b border-border pb-6 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                      <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                        A La Carte
+                      </span>
+                      <h3 className="mt-3 font-display text-2xl font-bold text-foreground">
+                        Build Your Own Plan
+                      </h3>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Pick only the services you need to fit your exact budget.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-6">
+                      <div>
+                        <span className="block text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                          Monthly
+                        </span>
+                        <strong className="font-display text-2xl font-bold text-foreground">
+                          ₹{alaCarteMonthlyTotal.toLocaleString("en-IN")}
+                        </strong>
+                      </div>
+                      <div>
+                        <span className="block text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                          One-time
+                        </span>
+                        <strong className="font-display text-2xl font-bold text-foreground">
+                          ₹{alaCarteOneTimeTotal.toLocaleString("en-IN")}
+                        </strong>
+                      </div>
+                      <Button asChild className="rounded-full">
+                        <a href="#contact">Get Custom Quote</a>
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 grid gap-8 md:grid-cols-2">
+                    {alaCarteGroups.map((group) => (
+                      <div key={group.category} className="space-y-3">
+                        <h4 className="font-display text-base font-semibold text-foreground">
+                          {group.category}
+                        </h4>
+                        <div className="space-y-2.5">
+                          {group.items.map((item) => {
+                            const isSelected = selectedAlaCarte.includes(item.id);
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => toggleAlaCarteItem(item.id)}
+                                className={`flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition-colors ${
+                                  isSelected
+                                    ? "border-primary bg-primary/5"
+                                    : "border-border bg-background hover:border-primary/40"
+                                }`}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <span
+                                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                                      isSelected
+                                        ? "border-primary bg-primary text-primary-foreground"
+                                        : "border-muted-foreground/40"
+                                    }`}
+                                  >
+                                    {isSelected && <Check className="h-3.5 w-3.5" />}
+                                  </span>
+                                  <div>
+                                    <div className="text-sm font-semibold text-foreground">
+                                      {item.name}
+                                    </div>
+                                    <div className="mt-0.5 text-xs text-muted-foreground">
+                                      {item.description}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="shrink-0 text-right">
+                                  <div className="text-sm font-bold text-foreground">
+                                    ₹{item.price.toLocaleString("en-IN")}
+                                  </div>
+                                  <div className="text-[11px] text-muted-foreground">
+                                    {item.billing}
+                                  </div>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
