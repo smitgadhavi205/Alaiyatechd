@@ -483,24 +483,42 @@ function HomePage() {
 
   const runSubmitInquiry = useServerFn(submitInquiry);
 
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbzBEh3ImVJC8mFTEfwEMaoTlWo79ae7IsMxpo2kk0h1mqdVv7sBiuv31Y2moHACEAHSiA/exec";
+
   async function handleContactSubmit(e: FormEvent) {
     e.preventDefault();
     setSubmitting(true);
     setSubmitStatus(null);
     try {
-      await runSubmitInquiry({
-        data: {
-          name,
-          email,
-          company: company || undefined,
-          service,
-          message,
-        },
-      });
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("email", email);
+      formData.append("company", company || "");
+      formData.append("service", service);
+      formData.append("message", message);
+
+      await Promise.all([
+        runSubmitInquiry({
+          data: {
+            name,
+            email,
+            company: company || undefined,
+            service,
+            message,
+          },
+        }),
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        }),
+      ]);
       setSubmitStatus({
         type: "success",
         text: "Thanks! Your inquiry has been received. We'll reply within 24 hours.",
       });
+      setTimeout(() => setSubmitStatus(null), 2000);
       setName("");
       setEmail("");
       setCompany("");
@@ -526,8 +544,16 @@ function HomePage() {
           height: "calc(64px - var(--scroll-p, 0) * 8px)",
           width: "calc(100vw - var(--scroll-p, 0) * (100vw - min(94vw, 76rem)))",
           borderRadius: "calc(var(--scroll-p, 0) * 28px)",
+          backgroundColor:
+            "color-mix(in oklab, var(--background) calc(88% - var(--scroll-p, 0) * 24%), transparent)",
+          backdropFilter:
+            "blur(calc(12px + var(--scroll-p, 0) * 8px)) saturate(calc(100% + var(--scroll-p, 0) * 50%))",
+          WebkitBackdropFilter:
+            "blur(calc(12px + var(--scroll-p, 0) * 8px)) saturate(calc(100% + var(--scroll-p, 0) * 50%))",
+          boxShadow:
+            "inset 0 1px 0 0 rgba(255, 255, 255, calc(var(--scroll-p, 0) * 0.25)), 0 20px 25px -5px rgba(0, 0, 0, 0.1)",
         }}
-        className="fixed left-1/2 z-50 -translate-x-1/2 border border-border/70 bg-background/85 shadow-xl shadow-black/10 backdrop-blur-2xl will-change-[top,width,height,border-radius]"
+        className="fixed left-1/2 z-50 -translate-x-1/2 border border-border/50 will-change-[top,width,height,border-radius,background-color,backdrop-filter]"
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#" className="flex items-center gap-2.5 text-foreground" aria-label="Alaiya Technologies">
