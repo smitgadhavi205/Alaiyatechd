@@ -2,52 +2,22 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { Bot, MessageSquare, RotateCcw, Send, Sparkles, X } from "lucide-react";
 
-interface ChatMessage {
-  id: number;
-  sender: "bot" | "user";
-  text: string;
-}
+import {
+  createInitialContext,
+  generateBotResponse,
+  getMatchingSuggestions,
+  INITIAL_QUICK_REPLIES,
+  type ChatContext,
+  type ChatMessage,
+} from "@/lib/chatbot-engine";
 
-const QUICK_REPLIES = [
-  "Pricing & Packages",
-  "Web & App Development",
-  "AI Reels & Ads",
-  "Start a Project",
-];
+const STORAGE_KEY = "alaiya_rani_chat_v1";
 
-const KEYWORD_SUGGESTIONS: Array<{ keywords: string[]; label: string }> = [
-  { keywords: ["price", "pricing", "cost", "package", "quote", "budget"], label: "Pricing & Packages" },
-  { keywords: ["web", "website", "app", "mobile", "crm", "software", "dev"], label: "Web & App Development" },
-  { keywords: ["reel", "reels", "ad", "ads", "marketing", "meta", "google", "ai"], label: "AI Reels & Ads" },
-  { keywords: ["start", "project", "contact", "book", "call", "hire"], label: "Start a Project" },
-];
-
-function getMatchingSuggestions(query: string): string[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  return KEYWORD_SUGGESTIONS.filter(
-    (item) =>
-      item.label.toLowerCase().includes(q) ||
-      item.keywords.some((kw) => kw.includes(q) || q.includes(kw))
-  ).map((item) => item.label);
-}
-
-function getBotReply(input: string): string {
-  const q = input.toLowerCase();
-  if (q.includes("price") || q.includes("cost") || q.includes("package")) {
-    return "Our packages are tailored to your scope—whether it's a high-converting website, custom CRM, or full-stack growth (Web + Ads + AI Reels). Share your goals in the Contact section and we'll send a clear quote within 24 hours!";
-  }
-  if (q.includes("web") || q.includes("app") || q.includes("crm")) {
-    return "We build responsive websites, mobile apps, and custom CRM & automation systems designed around your business workflows.";
-  }
-  if (q.includes("reel") || q.includes("ad") || q.includes("marketing")) {
-    return "Our AI Reels & performance ads combine direct-response copywriting, 3-second visual hooks, and Meta/Google campaign management.";
-  }
-  if (q.includes("start") || q.includes("contact") || q.includes("project")) {
-    return "Awesome! Click 'Start a Project' or scroll to the Contact form below to tell us about your project, and we'll get right back to you.";
-  }
-  return "Thanks for reaching out to Alaiya Technologies! Ask me about our Web & App Development, Custom CRM, AI Reels & Ads, or Pricing.";
-}
+const INITIAL_MESSAGE: ChatMessage = {
+  id: 1,
+  sender: "bot",
+  text: "Hi! I'm Rani. How can we help grow your business today?",
+};
 
 interface SphereChatbotProps {
   open?: boolean;
@@ -60,9 +30,6 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
   const handleToggle = () => {
-    if (open) {
-      resetChat();
-    }
     if (onToggle) {
       onToggle();
     } else {
@@ -70,20 +37,15 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
     }
   };
   const handleClose = () => {
-    resetChat();
     if (onClose) {
       onClose();
     } else {
       setInternalOpen(false);
     }
   };
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 1,
-      sender: "bot",
-      text: "Hi! I'm Rani. How can we help grow your business today?",
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const [chatContext, setChatContext] = useState<ChatContext>(createInitialContext);
+  const [followUps, setFollowUps] = useState<string[]>(INITIAL_QUICK_REPLIES);
   const [input, setInput] = useState("");
   const [mounted, setMounted] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -92,7 +54,40 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
 
   useEffect(() => {
     setMounted(true);
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as {
+          messages?: ChatMessage[];
+          chatContext?: ChatContext;
+          followUps?: string[];
+        };
+        if (Array.isArray(parsed.messages) && parsed.messages.length > 0) {
+          setMessages(parsed.messages);
+        }
+        if (parsed.chatContext) {
+          setChatContext(parsed.chatContext);
+        }
+        if (Array.isArray(parsed.followUps) && parsed.followUps.length > 0) {
+          setFollowUps(parsed.followUps);
+        }
+      }
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
   }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    try {
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ messages, chatContext, followUps })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [messages, chatContext, followUps, mounted]);
 
   useEffect(() => {
     if (open) {
@@ -112,14 +107,15 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
   }, [messages, isTyping, open]);
 
   function resetChat() {
-    setMessages([
-      {
-        id: 1,
-        sender: "bot",
-        text: "Hi! I'm Rani. How can we help grow your business today?",
-      },
-    ]);
+    setMessages([INITIAL_MESSAGE]);
+    setChatContext(createInitialContext());
+    setFollowUps(INITIAL_QUICK_REPLIES);
     setIsTyping(false);
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   function sendMessage(raw: string) {
@@ -129,9 +125,12 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setIsTyping(true);
+    const { reply, nextContext, followUps: nextFollowUps } = generateBotResponse(trimmed, chatContext);
     setTimeout(() => {
-      const botMsg: ChatMessage = { id: Date.now() + 1, sender: "bot", text: getBotReply(trimmed) };
+      const botMsg: ChatMessage = { id: Date.now() + 1, sender: "bot", text: reply };
       setMessages((prev) => [...prev, botMsg]);
+      setChatContext(nextContext);
+      setFollowUps(nextFollowUps);
       setIsTyping(false);
     }, 350);
   }
@@ -222,7 +221,9 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
           </div>
           <div>
             <p className="text-sm font-semibold leading-tight text-white">Rani</p>
-            <p className="text-xs text-zinc-400" style={{ color: "#a1a1aa" }}>Typically replies instantly</p>
+            <p className="text-xs text-zinc-400" style={{ color: "#a1a1aa" }}>
+              {chatContext.userName ? `Chatting with ${chatContext.userName}` : "Typically replies instantly"}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
@@ -291,20 +292,20 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
         <div ref={messagesEndRef} />
       </div>
 
-      {messages.length === 1 && !input.trim() && (
+      {!isTyping && !input.trim() && followUps.length > 0 && (
         <div
-          className="flex flex-col gap-2 border-t border-slate-100 bg-white px-4 py-3"
+          className="flex flex-wrap gap-1.5 border-t border-slate-100 bg-white px-4 py-2.5"
           style={{ backgroundColor: "#ffffff", borderTop: "1px solid #f1f5f9" }}
         >
-          {QUICK_REPLIES.map((label) => (
+          {followUps.map((label) => (
             <button
               key={label}
               type="button"
               onClick={() => sendMessage(label)}
               style={{ backgroundColor: "#ffffff", color: "#0f172a", border: "1px solid #e2e8f0" }}
-              className="flex w-full items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-left text-sm font-medium text-slate-900 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-900 transition hover:bg-slate-50"
             >
-              <Sparkles className="h-4 w-4 shrink-0 text-slate-700" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-slate-700" />
               <span>{label}</span>
             </button>
           ))}
