@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   BarChart3,
@@ -9,6 +9,7 @@ import {
   Layers,
   Megaphone,
   MousePointerClick,
+  Pause,
   Play,
   Sparkles,
   Target,
@@ -295,7 +296,11 @@ const SAMPLE_REELS = [
 
 export function AiReelsSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [playingReelId, setPlayingReelId] = useState<string | null>(null);
   const [unmutedId, setUnmutedId] = useState<string | null>(null);
+  const [hoveredSampleId, setHoveredSampleId] = useState<string | null>(null);
+  const [pausedSamples, setPausedSamples] = useState<Record<string, boolean>>({});
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const categories = ["All", ...Array.from(new Set(REEL_FORMATS.map((r) => r.category)))];
 
   const visibleReels =
@@ -306,7 +311,7 @@ export function AiReelsSection() {
   return (
     <section id="ai-reels" className="bg-background py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
               <Wand2 className="h-3.5 w-3.5" />
@@ -339,26 +344,46 @@ export function AiReelsSection() {
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleReels.map((reel) => (
-            <div
-              key={reel.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
-            >
-              <div>
-                <div className={`relative flex h-44 flex-col justify-end overflow-hidden bg-gradient-to-br ${reel.gradient} p-5 text-white`}>
-                  {reel.image && (
-                    <img
-                      src={reel.image}
-                      alt={reel.title}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-end justify-end">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-950 shadow-md transition-transform group-hover:scale-110">
-                      <Play className="h-4 w-4 fill-current ml-0.5" />
-                    </span>
+          {visibleReels.map((reel) => {
+            const isPlaying = playingReelId === reel.id;
+            return (
+              <div
+                key={reel.id}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              >
+                <div>
+                  <div className={`relative flex h-44 flex-col justify-end overflow-hidden bg-gradient-to-br ${reel.gradient} p-5 text-white`}>
+                    {reel.image && (
+                      <img
+                        src={reel.image}
+                        alt={reel.title}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center justify-between">
+                      {isPlaying ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                          Playing
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPlayingReelId(isPlaying ? null : reel.id)}
+                        aria-label={isPlaying ? `Stop ${reel.title}` : `Start ${reel.title}`}
+                        aria-pressed={isPlaying}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-950 shadow-md transition-transform hover:scale-110 active:scale-95"
+                      >
+                        {isPlaying ? (
+                          <Pause className="h-4 w-4 fill-current" />
+                        ) : (
+                          <Play className="h-4 w-4 fill-current ml-0.5" />
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </div>
 
                 <div className="p-6">
                   <div className="flex items-center justify-between text-xs font-semibold text-primary">
@@ -394,7 +419,8 @@ export function AiReelsSection() {
                 </a>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-12">
@@ -407,36 +433,65 @@ export function AiReelsSection() {
           <div className="sample-reels-grid">
             {SAMPLE_REELS.map((sample) => {
               const isUnmuted = unmutedId === sample.id;
+              const isPaused = !!pausedSamples[sample.id];
+              const isHovered = hoveredSampleId === sample.id;
+              const togglePlay = () => {
+                const video = videoRefs.current[sample.id];
+                if (!video) return;
+                if (video.paused) {
+                  video.play();
+                  setPausedSamples((prev) => ({ ...prev, [sample.id]: false }));
+                } else {
+                  video.pause();
+                  setPausedSamples((prev) => ({ ...prev, [sample.id]: true }));
+                }
+              };
               return (
                 <div
                   key={sample.id}
+                  onMouseEnter={() => setHoveredSampleId(sample.id)}
+                  onMouseLeave={() => setHoveredSampleId(null)}
                   className="sample-reel-card group relative overflow-hidden rounded-2xl bg-black shadow-md"
                 >
                   <video
+                    ref={(el) => {
+                      videoRefs.current[sample.id] = el;
+                    }}
                     src={sample.src}
                     autoPlay
                     loop
                     playsInline
                     muted={!isUnmuted}
                     preload="metadata"
-                    className="h-full w-full object-cover"
+                    onClick={togglePlay}
+                    className="h-full w-full cursor-pointer object-cover"
                   />
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    aria-label={isPaused ? `Play ${sample.title}` : `Pause ${sample.title}`}
+                    className={`absolute top-1/2 left-1/2 z-20 inline-flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-opacity duration-200 hover:bg-black/65 focus-visible:opacity-100 ${
+                      isPaused || isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
+                  >
+                    {isPaused ? (
+                      <Play className="h-6 w-6 fill-current ml-0.5" />
+                    ) : (
+                      <Pause className="h-6 w-6 fill-current" />
+                    )}
+                  </button>
                   <button
                     type="button"
                     onClick={() => setUnmutedId(isUnmuted ? null : sample.id)}
                     aria-label={isUnmuted ? "Mute sound" : "Unmute sound"}
-                    className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 rounded-lg bg-black/65 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-md transition hover:bg-black/80"
+                    className={`absolute top-3 right-3 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-opacity duration-200 hover:bg-black/75 focus-visible:opacity-100 ${
+                      isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
                   >
                     {isUnmuted ? (
-                      <>
-                        <Volume2 className="h-3 w-3" />
-                        <span>Sound on</span>
-                      </>
+                      <Volume2 className="h-4 w-4" />
                     ) : (
-                      <>
-                        <VolumeX className="h-3 w-3" />
-                        <span>Sound off</span>
-                      </>
+                      <VolumeX className="h-4 w-4" />
                     )}
                   </button>
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-3 pt-10">

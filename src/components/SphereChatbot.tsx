@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { Bot, MessageSquare, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { Bot, ChevronRight, MessageSquare, RotateCcw, Send, Sparkles, X } from "lucide-react";
 
 import {
   createInitialContext,
@@ -51,6 +51,19 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
   const [isTyping, setIsTyping] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const quickRepliesRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0, moved: false });
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollRight = () => {
+    const el = quickRepliesRef.current;
+    if (!el) return;
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  };
+
+  useEffect(() => {
+    updateScrollRight();
+  }, [followUps, open, isTyping, input]);
 
   useEffect(() => {
     setMounted(true);
@@ -197,7 +210,7 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
             position: "absolute",
             bottom: "4rem",
             right: 0,
-            width: "min(36rem, calc(100vw - 2rem))",
+            width: "min(24rem, calc(100vw - 2rem))",
             maxHeight: "calc(100dvh - 6rem)",
             backgroundColor: "#ffffff",
             color: "#0f172a",
@@ -221,9 +234,11 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
           </div>
           <div>
             <p className="text-sm font-semibold leading-tight text-white">Rani</p>
-            <p className="text-xs text-zinc-400" style={{ color: "#a1a1aa" }}>
-              {chatContext.userName ? `Chatting with ${chatContext.userName}` : "Typically replies instantly"}
-            </p>
+            {chatContext.userName && (
+              <p className="text-xs text-zinc-400" style={{ color: "#a1a1aa" }}>
+                {`Chatting with ${chatContext.userName}`}
+              </p>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-1.5">
@@ -261,32 +276,45 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
       </div>
 
       <div
-        className="flex max-h-64 flex-col gap-2.5 overflow-y-auto bg-white p-4 text-sm"
+        className="flex max-h-64 flex-col gap-3 overflow-y-auto bg-white p-4 text-sm"
         style={{ maxHeight: "24rem", overflowY: "auto", backgroundColor: "#ffffff" }}
       >
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            style={
-              msg.sender === "user"
-                ? { backgroundColor: "#000000", color: "#ffffff" }
-                : { backgroundColor: "#f1f5f9", color: "#0f172a" }
-            }
-            className={`max-w-[85%] rounded-2xl px-4 py-2.5 leading-relaxed ${
-              msg.sender === "user"
-                ? "self-end bg-black text-white"
-                : "self-start bg-slate-100 text-slate-900"
-            }`}
-          >
-            {msg.text}
-          </div>
-        ))}
+        {messages.map((msg) =>
+          msg.sender === "user" ? (
+            <div
+              key={msg.id}
+              style={{ backgroundColor: "#000000", color: "#ffffff" }}
+              className="max-w-[82%] self-end rounded-full bg-black px-4 py-2.5 leading-relaxed text-white shadow-sm"
+            >
+              {msg.text}
+            </div>
+          ) : (
+            <div key={msg.id} className="flex items-end gap-2 self-start max-w-[88%]">
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-700">
+                <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+              </div>
+              <div
+                style={{ backgroundColor: "#f1f5f9", color: "#0f172a" }}
+                className="rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-2.5 leading-relaxed text-slate-900"
+              >
+                {msg.text}
+              </div>
+            </div>
+          )
+        )}
         {isTyping && (
-          <div
-            className="self-start rounded-2xl bg-slate-100 px-4 py-2 text-xs text-slate-500"
-            style={{ backgroundColor: "#f1f5f9", color: "#64748b" }}
-          >
-            Typing...
+          <div className="flex items-end gap-2 self-start">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-700">
+              <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+            </div>
+            <div
+              className="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-3 text-slate-500"
+              style={{ backgroundColor: "#f1f5f9", color: "#64748b" }}
+            >
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.3s]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.15s]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
+            </div>
           </div>
         )}
         <div ref={messagesEndRef} />
@@ -294,21 +322,65 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
 
       {!isTyping && !input.trim() && followUps.length > 0 && (
         <div
-          className="flex flex-wrap gap-1.5 border-t border-slate-100 bg-white px-4 py-2.5"
+          className="flex w-full items-center gap-2 border-t border-slate-100 bg-white px-4 py-2.5"
           style={{ backgroundColor: "#ffffff", borderTop: "1px solid #f1f5f9" }}
         >
-          {followUps.map((label) => (
+          <div
+            ref={quickRepliesRef}
+            onScroll={updateScrollRight}
+            onMouseDown={(e) => {
+              const el = quickRepliesRef.current;
+              if (!el) return;
+              dragStateRef.current = {
+                isDown: true,
+                startX: e.pageX - el.offsetLeft,
+                scrollLeft: el.scrollLeft,
+                moved: false,
+              };
+            }}
+            onMouseLeave={() => {
+              dragStateRef.current.isDown = false;
+            }}
+            onMouseUp={() => {
+              dragStateRef.current.isDown = false;
+            }}
+            onMouseMove={(e) => {
+              const el = quickRepliesRef.current;
+              if (!el || !dragStateRef.current.isDown) return;
+              e.preventDefault();
+              const x = e.pageX - el.offsetLeft;
+              const walk = (x - dragStateRef.current.startX) * 1.2;
+              if (Math.abs(walk) > 4) dragStateRef.current.moved = true;
+              el.scrollLeft = dragStateRef.current.scrollLeft - walk;
+            }}
+            className="flex min-w-0 flex-1 cursor-grab flex-nowrap gap-2 overflow-x-auto active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {followUps.map((label) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => {
+                  if (!dragStateRef.current.moved) sendMessage(label);
+                }}
+                style={{ backgroundColor: "#ffffff", color: "#0f172a", border: "1px solid #e2e8f0" }}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-900 transition hover:bg-slate-50"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-slate-700" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+          {canScrollRight && (
             <button
-              key={label}
               type="button"
-              onClick={() => sendMessage(label)}
-              style={{ backgroundColor: "#ffffff", color: "#0f172a", border: "1px solid #e2e8f0" }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-900 transition hover:bg-slate-50"
+              aria-label="Scroll options right"
+              onClick={() => quickRepliesRef.current?.scrollBy({ left: 160, behavior: "smooth" })}
+              style={{ color: "#334155", backgroundColor: "#ffffff", border: "1px solid #e2e8f0" }}
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-100"
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-slate-700" />
-              <span>{label}</span>
+              <ChevronRight className="h-3.5 w-3.5" />
             </button>
-          ))}
+          )}
         </div>
       )}
 
@@ -334,11 +406,11 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white px-4 pb-3.5 pt-1"
+        className="shrink-0 bg-white px-4 pb-2.5 pt-2"
         style={{ backgroundColor: "#ffffff" }}
       >
         <div
-          className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:border-slate-400"
+          className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 focus-within:border-slate-400"
           style={{ border: "1px solid #e2e8f0", backgroundColor: "#ffffff" }}
         >
           <input
@@ -347,17 +419,27 @@ export function SphereChatbot({ open: controlledOpen, onToggle, onClose, onOpenM
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything..."
             style={{ backgroundColor: "transparent", color: "#0f172a" }}
-            className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
+            className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
           />
           <button
             type="submit"
             aria-label="Send message"
             style={{ color: "#334155" }}
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-700 transition hover:bg-slate-100"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100"
           >
             <Send className="h-4 w-4" />
           </button>
         </div>
+        <p className="mt-1.5 text-center text-[11px] text-slate-400">
+          AI can make mistakes.{" "}
+          <a href="/terms" className="underline hover:text-slate-600">
+            Terms
+          </a>{" "}
+          &middot;{" "}
+          <a href="/privacy" className="underline hover:text-slate-600">
+            Privacy
+          </a>
+        </p>
       </form>
         </div>
       )}

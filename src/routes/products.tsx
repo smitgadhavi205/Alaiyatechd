@@ -67,6 +67,7 @@ interface ProductItem {
   description: string;
   checklist: string[];
   buttonText: string;
+  href?: string;
   isPrimary?: boolean;
 }
 
@@ -87,6 +88,7 @@ const productsData: ProductItem[] = [
       "Staff shift, commissions & multi-branch sync",
     ],
     buttonText: "Explore AlaiyaHub",
+    href: "https://alaiyahub.vercel.app/",
     isPrimary: true,
   },
   {
@@ -105,6 +107,7 @@ const productsData: ProductItem[] = [
       "Integrated contract & milestone invoicing",
     ],
     buttonText: "Request Demo",
+    href: "https://happycap.vercel.app/",
   },
   {
     id: "book4me-salon",
@@ -122,6 +125,7 @@ const productsData: ProductItem[] = [
       "Inventory tracking & staff commission reports",
     ],
     buttonText: "Request Demo",
+    href: "https://book4me.bond",
   },
   {
     id: "alaiya-auth",
@@ -139,6 +143,7 @@ const productsData: ProductItem[] = [
       "Developer-friendly SDKs & REST APIs",
     ],
     buttonText: "Request Demo",
+    href: "https://cauthvault.vercel.app/",
   },
   {
     id: "alaiya-ca-firm",
@@ -156,6 +161,7 @@ const productsData: ProductItem[] = [
       "Client billing & retainer management",
     ],
     buttonText: "Request Demo",
+    href: "https://cafastapi.vercel.app/",
   },
   {
     id: "whatsapp-crm",
@@ -201,8 +207,16 @@ function ProductsPage() {
           height: "calc(64px - var(--scroll-p, 0) * 8px)",
           width: "calc(100vw - var(--scroll-p, 0) * (100vw - min(94vw, 76rem)))",
           borderRadius: "calc(var(--scroll-p, 0) * 28px)",
+          backgroundColor:
+            "color-mix(in oklab, var(--background) calc(88% - var(--scroll-p, 0) * 24%), transparent)",
+          backdropFilter:
+            "blur(calc(12px + var(--scroll-p, 0) * 8px)) saturate(calc(100% + var(--scroll-p, 0) * 50%))",
+          WebkitBackdropFilter:
+            "blur(calc(12px + var(--scroll-p, 0) * 8px)) saturate(calc(100% + var(--scroll-p, 0) * 50%))",
+          boxShadow:
+            "inset 0 1px 0 0 rgba(255, 255, 255, calc(var(--scroll-p, 0) * 0.25)), 0 20px 25px -5px rgba(0, 0, 0, 0.1)",
         }}
-        className="fixed left-1/2 z-50 -translate-x-1/2 border border-border/70 bg-background/85 shadow-xl shadow-black/10 backdrop-blur-2xl will-change-[top,width,height,border-radius]"
+        className="fixed left-1/2 z-50 -translate-x-1/2 border border-border/50 will-change-[top,width,height,border-radius,background-color,backdrop-filter]"
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5 text-foreground" aria-label="Alaiya Technologies">
@@ -217,7 +231,7 @@ function ProductsPage() {
                   key={item.label}
                   href={item.href}
                   className={`text-sm font-medium transition ${
-                    isActive ? "text-primary font-semibold" : "text-muted-foreground hover:text-foreground"
+                    isActive ? "text-primary font-semibold" : "text-foreground/80 hover:text-foreground"
                   }`}
                 >
                   {item.label}
@@ -381,14 +395,26 @@ function ProductsPage() {
                       </ul>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-border/60">
+                    <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-3">
                       <Button
                         asChild
-                        variant={prod.isPrimary ? "default" : "outline"}
-                        className="w-full rounded-full"
+                        variant="outline"
+                        className="flex-1 rounded-full"
                       >
                         <a href="/#contact">
-                          {prod.buttonText}
+                          Request
+                        </a>
+                      </Button>
+                      <Button
+                        asChild
+                        variant={prod.isPrimary ? "default" : "secondary"}
+                        className="flex-1 rounded-full"
+                      >
+                        <a
+                          href={prod.href ?? "/#contact"}
+                          {...(prod.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          Demo
                           <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                         </a>
                       </Button>
@@ -441,6 +467,8 @@ function ProductsPage() {
             <a href="/#ai-reels" className="hover:text-white">AI Reels</a>
             <a href="/#services" className="hover:text-white">Services</a>
             <a href="/products" className="hover:text-white">Products</a>
+            <a href="/terms" className="hover:text-white">Terms &amp; Conditions</a>
+            <a href="/privacy" className="hover:text-white">Privacy Policy</a>
             <a href="mailto:support@gadhavi.me" className="inline-flex items-center gap-1 hover:text-white">
               <Headphones className="h-3.5 w-3.5" />
               support@gadhavi.me
