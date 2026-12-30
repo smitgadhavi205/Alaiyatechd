@@ -865,6 +865,16 @@ function HomePage() {
                 />
               ))}
             </div>
+
+            <div className="mt-10 flex justify-center">
+              <a
+                href="/products"
+                className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-muted"
+              >
+                See more work
+                <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -884,7 +894,7 @@ function HomePage() {
               {processSteps.map((item) => (
                 <div
                   key={item.step}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                  className="flex flex-col justify-between rounded-2xl border border-indigo-500/30 bg-white/[0.04] p-6 transition-colors hover:border-indigo-400/50"
                 >
                   <div>
                     <div className="flex items-baseline gap-2.5">
@@ -1461,6 +1471,8 @@ function HomePage() {
             <a href="#ai-reels" className="hover:text-white">AI Reels</a>
             <a href="#services" className="hover:text-white">Services</a>
             <a href="/products" className="hover:text-white">Products</a>
+            <a href="/terms" className="hover:text-white">Terms &amp; Conditions</a>
+            <a href="/privacy" className="hover:text-white">Privacy Policy</a>
             <a href="mailto:support@gadhavi.me" className="inline-flex items-center gap-1 hover:text-white">
               <Headphones className="h-3.5 w-3.5" />
               support@gadhavi.me
