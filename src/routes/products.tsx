@@ -44,7 +44,6 @@ const navigation = [
   { label: "AI Reels", href: "/#ai-reels" },
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/products" },
-  { label: "Internships", href: "/internships" },
   { label: "Work", href: "/#work" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQ", href: "/#faq" },

@@ -580,12 +580,6 @@ function HomePage() {
             >
               Products
             </a>
-            <a
-              href="/internships"
-              className="text-sm font-medium text-muted-foreground transition hover:text-foreground"
-            >
-              Internships
-            </a>
             <Button asChild size="sm" className="rounded-full px-5">
               <a href="#contact">
                 Start a Project
@@ -619,9 +613,6 @@ function HomePage() {
               ))}
               <a href="/products" className="text-sm font-medium text-foreground">
                 Products
-              </a>
-              <a href="/internships" className="text-sm font-medium text-foreground">
-                Internships
               </a>
               <Button asChild className="w-full rounded-full">
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
@@ -1481,7 +1472,6 @@ function HomePage() {
             <a href="#ai-reels" className="hover:text-white">AI Reels</a>
             <a href="#services" className="hover:text-white">Services</a>
             <a href="/products" className="hover:text-white">Products</a>
-            <a href="/internships" className="hover:text-white">Internships</a>
             <a href="/terms" className="hover:text-white">Terms &amp; Conditions</a>
             <a href="/privacy" className="hover:text-white">Privacy Policy</a>
             <span className="inline-flex items-center gap-1 text-slate-300">
