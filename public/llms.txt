@@ -1,13 +1,35 @@
-# Alaiya Technologies — Bardoli, Surat, Gujarat, India
+# Alaiya Technologies
 
-> Alaiya Technologies is a software engineering, AI automation, and digital growth studio situated in Bardoli, Surat, Gujarat, India. We build custom websites, SaaS products, AI agents, and performance marketing systems.
+> Alaiya Technologies is a full-spectrum digital, performance marketing, and AI agency based in Bardoli, Surat, Gujarat, India. We combine custom software engineering, Meta & Google Ads management, and AI Reels video production into one accountable growth partner.
 
-## Location & Contact
-- **Company:** Alaiya Technologies (Government Registered under MSME / UDYAM)
-- **Address:** Bardoli, Surat, Gujarat, India
-- **Website:** https://alaiya.tech (local/production)
-- **Products Page:** /products
+Company details:
+- **Legal Name:** Alaiya Technologies (Government Registered under MSME / UDYAM)
+- **Location:** Bardoli, Surat, Gujarat, India
+- **Website:** https://alaiya.tech
 - **Email:** support@gadhavi.me
 - **Phone / WhatsApp:** +91 9426805244
-- **Instagram:** @alaiyatech
+- **Instagram:** https://www.instagram.com/alaiyatech (@alaiyatech)
 - **LinkedIn:** https://www.linkedin.com/company/alaiya-technologies
+
+## Core Pages
+- [Home](https://alaiya.tech/): Full-spectrum agency overview, capabilities, selected work, testimonials, pricing/plans, FAQs, and project inquiry form.
+- [Products](https://alaiya.tech/products): Suite of SaaS products and industry-specific software solutions built by Alaiya Technologies.
+
+## Services & Capabilities
+- **Custom Web & SaaS Engineering:** Full-stack websites, web applications, and SaaS platforms built with React, TypeScript, Tailwind CSS, and modern cloud/edge architectures.
+- **Meta & Google Ads:** End-to-end paid media strategy, pixel & conversion tracking, landing pages, A/B testing, and ROAS-focused campaign management (ad spend is billed directly to the client's own ad account).
+- **AI Reels & Brand Video Production:** Direct-response short-form video ads, AI spokesperson/founder twin reels, multilingual dubbing, and 3D product reels delivered within 48–72 hours.
+- **AI Automation & Agents:** Custom LLM workflows, chatbots, and CRM/WhatsApp integrations.
+
+## Products
+- [AlaiyaHub](https://alaiyahub.vercel.app/): Central business operations & CRM platform with 360° customer records, lead pipelines, staff schedules, commissions, and revenue analytics.
+- **Alaiya Photographer:** Industry suite for photography studios featuring client galleries, AI photo selection, and studio workflows.
+
+## Frequently Asked Questions
+- **Can we hire Alaiya Technologies only for Meta/Google Ads or only for AI Reels?** Yes. Clients can start with a standalone AI Reels pack, a Paid Ads retainer, or a website/software build, and bundle services whenever ready.
+- **How fast do campaigns or AI Reels launch?** AI Reels batches are delivered within 48–72 hours after onboarding. Full Meta & Google Ads setups with tracking and landing pages go live within 7–10 days.
+- **Who owns the ad account and data?** Ad spend is paid directly by the client to Meta and Google from their own ad account, so clients retain 100% ownership of their data, pixel, and creative assets.
+
+## Optional
+- [Privacy Policy](https://alaiya.tech/privacy): Privacy policy and data handling practices for Alaiya Technologies.
+- [Terms & Conditions](https://alaiya.tech/terms): Terms of service and conditions for using Alaiya Technologies websites and services.
