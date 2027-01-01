@@ -44,6 +44,7 @@ const navigation = [
   { label: "AI Reels", href: "/#ai-reels" },
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/products" },
+  { label: "Internships", href: "/internships" },
   { label: "Work", href: "/#work" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQ", href: "/#faq" },
@@ -220,7 +221,7 @@ function ProductsPage() {
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5 text-foreground" aria-label="Alaiya Technologies">
-            <AlaiyaLogo />
+            <AlaiyaLogo animateOnHover />
           </Link>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">

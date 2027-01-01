@@ -1,0 +1,26 @@
+[
+  {
+    "id": "live-1",
+    "title": "Live Code Review & Sprint 2 Architecture Q&A",
+    "instructor": "Rohan Patel",
+    "schedule": "Today • Live Now",
+    "status": "Live Now",
+    "meetingCode": "alaiya-sprint-2-live"
+  },
+  {
+    "id": "live-2",
+    "title": "AI Agent Debugging & Production Deployment",
+    "instructor": "Priya Desai",
+    "schedule": "Tomorrow • 5:00 PM IST",
+    "status": "Upcoming",
+    "meetingCode": "alaiya-ai-deploy-02"
+  },
+  {
+    "id": "live-3",
+    "title": "Mock Technical Interview & System Design",
+    "instructor": "Rohan Patel",
+    "schedule": "Sat • 11:00 AM IST",
+    "status": "Upcoming",
+    "meetingCode": "alaiya-mock-interview-03"
+  }
+]

@@ -4,15 +4,21 @@ interface AlaiyaLogoProps {
   className?: string;
   showTechnologies?: boolean;
   logoClassName?: string;
+  animateOnHover?: boolean;
 }
 
 /**
  * Custom geometric ALAIYA wordmark SVG matching the brand's arch-A, rounded-L,
  * and sharp geometric I-Y-A letterforms. Uses `currentColor` for light/dark adaptability.
  */
-export function AlaiyaLogo({ className, showTechnologies = false, logoClassName }: AlaiyaLogoProps) {
+export function AlaiyaLogo({
+  className,
+  showTechnologies = false,
+  logoClassName,
+  animateOnHover = false,
+}: AlaiyaLogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn(animateOnHover && "alaiya-logo-hover", "inline-flex items-center gap-2.5", className)}>
       <svg
         viewBox="0 0 264 40"
         fill="none"
@@ -22,28 +28,43 @@ export function AlaiyaLogo({ className, showTechnologies = false, logoClassName 
       >
         {/* A (arch without crossbar) */}
         <path
+          className="alaiya-letter"
+          style={{ animationDelay: "0ms" }}
           d="M4 36L15.5 8.5C17.2 4.5 22.8 4.5 24.5 8.5L36 36H29.2L20 13.5L10.8 36H4Z"
           fill="currentColor"
         />
         {/* L (rounded bottom-left corner) */}
         <path
+          className="alaiya-letter"
+          style={{ animationDelay: "65ms" }}
           d="M46 5H52.5V27.5C52.5 29.1569 53.8431 30.5 55.5 30.5H76V36H55C50.0294 36 46 31.9706 46 27V5Z"
           fill="currentColor"
         />
         {/* A (arch without crossbar) */}
         <path
+          className="alaiya-letter"
+          style={{ animationDelay: "130ms" }}
           d="M84 36L95.5 8.5C97.2 4.5 102.8 4.5 104.5 8.5L116 36H109.2L100 13.5L90.8 36H84Z"
           fill="currentColor"
         />
         {/* I */}
-        <path d="M128 5H134.5V36H128V5Z" fill="currentColor" />
+        <path
+          className="alaiya-letter"
+          style={{ animationDelay: "195ms" }}
+          d="M128 5H134.5V36H128V5Z"
+          fill="currentColor"
+        />
         {/* Y */}
         <path
+          className="alaiya-letter"
+          style={{ animationDelay: "260ms" }}
           d="M145 5H152.5L163 20.5L173.5 5H181L166.2 26.2V36H159.8V26.2L145 5Z"
           fill="currentColor"
         />
         {/* A (arch without crossbar) */}
         <path
+          className="alaiya-letter"
+          style={{ animationDelay: "325ms" }}
           d="M188 36L199.5 8.5C201.2 4.5 206.8 4.5 208.5 8.5L220 36H213.2L204 13.5L194.8 36H188Z"
           fill="currentColor"
         />

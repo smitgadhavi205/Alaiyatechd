@@ -558,7 +558,7 @@ function HomePage() {
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#" className="flex items-center gap-2.5 text-foreground" aria-label="Alaiya Technologies">
-            <AlaiyaLogo />
+            <AlaiyaLogo animateOnHover />
           </a>
 
           <nav className="hidden items-center gap-6 md:flex">

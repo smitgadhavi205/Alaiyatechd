@@ -4432,3 +4432,27 @@ html {
     padding-bottom: 0;
   }
 }
+
+@keyframes alaiya-letter-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alaiya-logo-hover .alaiya-letter {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.alaiya-logo-hover:hover .alaiya-letter {
+  animation: alaiya-letter-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

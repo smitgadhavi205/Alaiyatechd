@@ -10,13 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as InternPortalRouteImport } from './routes/intern-portal'
+import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VerifyInternRouteImport } from './routes/verify-intern'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternPortalRoute = InternPortalRouteImport.update({
+  id: '/intern-portal',
+  path: '/intern-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternshipsRoute = InternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -29,44 +43,95 @@ const ProductsRoute = ProductsRouteImport.update({
   path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyInternRoute = VerifyInternRouteImport.update({
+  id: '/verify-intern',
+  path: '/verify-intern',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/intern-portal': typeof InternPortalRoute
+  '/internships': typeof InternshipsRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/terms': typeof TermsRoute
+  '/verify-intern': typeof VerifyInternRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/intern-portal': typeof InternPortalRoute
+  '/internships': typeof InternshipsRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/terms': typeof TermsRoute
+  '/verify-intern': typeof VerifyInternRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/intern-portal': typeof InternPortalRoute
+  '/internships': typeof InternshipsRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/terms': typeof TermsRoute
+  '/verify-intern': typeof VerifyInternRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/products' | '/terms'
+  fullPaths:
+    | '/'
+    | '/intern-portal'
+    | '/internships'
+    | '/privacy'
+    | '/products'
+    | '/resume-builder'
+    | '/terms'
+    | '/verify-intern'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/products' | '/terms'
-  id: '__root__' | '/' | '/privacy' | '/products' | '/terms'
+  to:
+    | '/'
+    | '/intern-portal'
+    | '/internships'
+    | '/privacy'
+    | '/products'
+    | '/resume-builder'
+    | '/terms'
+    | '/verify-intern'
+  id:
+    | '__root__'
+    | '/'
+    | '/intern-portal'
+    | '/internships'
+    | '/privacy'
+    | '/products'
+    | '/resume-builder'
+    | '/terms'
+    | '/verify-intern'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  InternPortalRoute: typeof InternPortalRoute
+  InternshipsRoute: typeof InternshipsRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
+  ResumeBuilderRoute: typeof ResumeBuilderRoute
   TermsRoute: typeof TermsRoute
+  VerifyInternRoute: typeof VerifyInternRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +141,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intern-portal': {
+      id: '/intern-portal'
+      path: '/intern-portal'
+      fullPath: '/intern-portal'
+      preLoaderRoute: typeof InternPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internships': {
+      id: '/internships'
+      path: '/internships'
+      fullPath: '/internships'
+      preLoaderRoute: typeof InternshipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -92,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume-builder': {
+      id: '/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof ResumeBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -99,14 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify-intern': {
+      id: '/verify-intern'
+      path: '/verify-intern'
+      fullPath: '/verify-intern'
+      preLoaderRoute: typeof VerifyInternRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  InternPortalRoute: InternPortalRoute,
+  InternshipsRoute: InternshipsRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
+  ResumeBuilderRoute: ResumeBuilderRoute,
   TermsRoute: TermsRoute,
+  VerifyInternRoute: VerifyInternRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
