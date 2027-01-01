@@ -1,56 +1,13 @@
 # Alaiya Technologies — Bardoli, Surat, Gujarat, India
 
-> Alaiya Technologies is a software engineering, AI automation, and digital growth studio situated in Bardoli, Surat, Gujarat, India. We build custom websites, SaaS products, AI agents, and performance marketing systems, and we offer hands-on internships across multiple technical and creative domains.
+> Alaiya Technologies is a software engineering, AI automation, and digital growth studio situated in Bardoli, Surat, Gujarat, India. We build custom websites, SaaS products, AI agents, and performance marketing systems.
 
 ## Location & Contact
 - **Company:** Alaiya Technologies (Government Registered under MSME / UDYAM)
 - **Address:** Bardoli, Surat, Gujarat, India
 - **Website:** https://alaiya.tech (local/production)
-- **Internships Page:** /internships
 - **Products Page:** /products
 - **Email:** support@gadhavi.me
 - **Phone / WhatsApp:** +91 9426805244
 - **Instagram:** @alaiyatech
 - **LinkedIn:** https://www.linkedin.com/company/alaiya-technologies
-
-## Internship Opportunities in Bardoli, Surat, India
-Alaiya Technologies offers on-site (Bardoli, Surat) and hybrid internships for students, freshers, and self-taught builders looking for real-world experience in South Gujarat.
-- **Durations:** 15 Days, 3 Months, or 6 Months
-- **Stipend:** Up to ₹3,000/month based on performance
-- **Perks:** Completion Certificate, Letter of Recommendation (LOR), and Pre-Placement Offer (PPO) opportunities
-
-### Available Internship Domains & Syllabus
-1. **AI / ML & LLM Engineering**
-   - **Duration:** 15 Days / 3 Months / 6 Months
-   - **Skills:** Python, Machine Learning, LLM APIs, RAG, Prompt Engineering, TypeScript
-   - **Syllabus:** Python & data preprocessing, supervised/unsupervised ML, LLM structured outputs & tool calling, RAG & vector databases, deploying AI agents with CRM/WhatsApp.
-
-2. **Full-Stack Web & SaaS Engineering**
-   - **Duration:** 15 Days / 3 Months / 6 Months
-   - **Skills:** React, TypeScript, TanStack Router/Query, Tailwind CSS, Drizzle ORM, PostgreSQL
-   - **Syllabus:** Modern React 19 & TypeScript, Tailwind CSS, TanStack Router/Query, PostgreSQL & Drizzle ORM, authentication & edge deployment.
-
-3. **UI/UX & Product Design**
-   - **Duration:** 15 Days / 3 Months / 6 Months
-   - **Skills:** Figma, Design Systems, Wireframing, Micro-interactions, User Flows
-   - **Syllabus:** UX research & user flows, wireframing, Figma design systems & tokens, interactive prototyping, developer handoff.
-
-4. **Performance Marketing & Growth**
-   - **Duration:** 15 Days / 3 Months / 6 Months
-   - **Skills:** Meta Ads, Google Ads, GA4, Copywriting, A/B Testing, Lead Funnels
-   - **Syllabus:** Funnel mapping, Meta Ads Manager & pixel setup, Google Search/Display Ads, ad copywriting & A/B testing, GA4 & ROAS reporting.
-
-5. **AI Reels & Brand Video Production**
-   - **Duration:** 15 Days / 3 Months / 6 Months
-   - **Skills:** AI Video Tools, Premiere / CapCut, Scriptwriting, Motion Graphics, Sound Design
-   - **Syllabus:** Short-form hook writing, AI video & voiceover workflows, kinetic typography, sound design & color grading, Reels/Shorts optimization.
-
-6. **Mobile & Cross-Platform Apps**
-   - **Duration:** 15 Days / 3 Months / 6 Months
-   - **Skills:** React Native, PWA, TypeScript, REST / GraphQL, Push Notifications
-   - **Syllabus:** Cross-platform mobile UI, offline-first state, REST/GraphQL API sync, device capabilities, release build preparation.
-
-## Why Intern at Alaiya Technologies (Bardoli, Surat)?
-- Work directly with engineers, designers, and growth strategists on live client and SaaS projects.
-- Completion Certificate, Letter of Recommendation (LOR), and Pre-Placement Offer (PPO) opportunities.
-- Conveniently located in Bardoli, Surat, Gujarat — ideal for students from Bardoli, Surat, Navsari, and nearby South Gujarat colleges.
