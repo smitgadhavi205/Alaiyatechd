@@ -90,7 +90,7 @@ function PrivacyPage() {
       <footer className="border-t border-border bg-slate-950 py-10 text-slate-300">
         <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} Alaiya Technologies. All rights reserved.
+            © 2026–2027 Alaiya Technologies. All Rights Reserved.
           </p>
           <div className="flex items-center gap-5 text-xs">
             <Link to="/terms" className="hover:text-white">Terms &amp; Conditions</Link>

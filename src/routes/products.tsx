@@ -44,6 +44,7 @@ const navigation = [
   { label: "AI Reels", href: "/#ai-reels" },
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/products" },
+  { label: "Internships", href: "/internships" },
   { label: "Work", href: "/#work" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQ", href: "/#faq" },
@@ -476,7 +477,7 @@ function ProductsPage() {
           </div>
           <div className="flex items-center gap-4">
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} Alaiya Technologies. All rights reserved.
+              © 2026–2027 Alaiya Technologies. All Rights Reserved.
             </p>
           </div>
         </div>

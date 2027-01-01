@@ -18,6 +18,7 @@ import {
   LayoutGrid,
   Linkedin,
   Mail,
+  MapPin,
   Megaphone,
   Menu,
   Palette,
@@ -579,6 +580,12 @@ function HomePage() {
             >
               Products
             </a>
+            <a
+              href="/internships"
+              className="text-sm font-medium text-muted-foreground transition hover:text-foreground"
+            >
+              Internships
+            </a>
             <Button asChild size="sm" className="rounded-full px-5">
               <a href="#contact">
                 Start a Project
@@ -612,6 +619,9 @@ function HomePage() {
               ))}
               <a href="/products" className="text-sm font-medium text-foreground">
                 Products
+              </a>
+              <a href="/internships" className="text-sm font-medium text-foreground">
+                Internships
               </a>
               <Button asChild className="w-full rounded-full">
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
@@ -1471,8 +1481,13 @@ function HomePage() {
             <a href="#ai-reels" className="hover:text-white">AI Reels</a>
             <a href="#services" className="hover:text-white">Services</a>
             <a href="/products" className="hover:text-white">Products</a>
+            <a href="/internships" className="hover:text-white">Internships</a>
             <a href="/terms" className="hover:text-white">Terms &amp; Conditions</a>
             <a href="/privacy" className="hover:text-white">Privacy Policy</a>
+            <span className="inline-flex items-center gap-1 text-slate-300">
+              <MapPin className="h-3.5 w-3.5" />
+              Bardoli, Surat, India
+            </span>
             <a href="mailto:support@gadhavi.me" className="inline-flex items-center gap-1 hover:text-white">
               <Headphones className="h-3.5 w-3.5" />
               support@gadhavi.me
@@ -1502,7 +1517,7 @@ function HomePage() {
           </div>
           <div className="flex items-center gap-4">
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} Alaiya Technologies. All rights reserved.
+              © 2026–2027 Alaiya Technologies. All Rights Reserved.
             </p>
           </div>
         </div>
